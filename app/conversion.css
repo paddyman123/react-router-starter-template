@@ -22,10 +22,10 @@
 .case-points li{border:1px solid #ddd4c4;background:#fff;padding:8px 10px;font-size:12px;color:#3e413c}
 .case-note{font-size:13px;color:#6d7069}
 
-.reviews-empty{max-width:720px;margin-top:28px;background:#fff;border:1px solid #e4ddd0;padding:36px}
-.reviews-empty p{color:#5c5f58;line-height:1.7;font-size:17px}
-.reviews-actions{display:flex;flex-wrap:wrap;gap:16px 22px;align-items:center;margin:4px 0 8px}
-.reviews-note{font-size:13px!important;color:#6d7069!important}
+.reviews-invite{margin:22px 0 0}
+.reviews-invite a{color:inherit;font-weight:650;text-decoration:underline;text-decoration-color:#b99555;text-underline-offset:4px}
+.hero-actions.equal{align-items:stretch}
+.hero-actions.equal .button{flex:1 1 220px;max-width:280px;text-align:center}
 
 .landing{background:#fbfaf7;color:#111310}
 .landing-header{background:#fbfaf7;border-bottom:1px solid #e4dfd5}
@@ -49,11 +49,11 @@
 .check-grid h3{font-family:Georgia,serif;font-weight:400;font-size:22px;margin:0 0 8px;letter-spacing:-.02em}
 .check-grid p{margin:0;color:#5c5f58;font-size:14px;line-height:1.6}
 .honest-line{max-width:640px;margin:28px 0 0;color:#3e413c;font-size:17px;line-height:1.6}
-#quote-check{scroll-margin-top:16px}
+#quote-check,#no-quote{scroll-margin-top:16px}
 .landing .section-intro{margin-top:18px}
-.landing .enquiry-head{max-width:760px;margin-bottom:28px}
+.enquiry-head,.landing .enquiry-head{max-width:760px;margin-bottom:28px}
 .wizard label small{font-weight:600;color:var(--muted)}
-.landing .enquiry-head p:last-child{color:#5c5f58;line-height:1.7;font-size:17px}
+.enquiry-head p:last-child,.landing .enquiry-head p:last-child{color:#5c5f58;line-height:1.7;font-size:17px}
 .case-slot{margin-top:28px;min-height:220px;border:2px dashed #b99555;background:repeating-linear-gradient(-45deg,#f7f3ea,#f7f3ea 14px,#efe6d4 14px,#efe6d4 28px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:36px 28px;color:#6e5a32}
 .case-slot strong{letter-spacing:.16em;font-size:12px;text-transform:uppercase}
 .case-slot p{max-width:460px;font-size:15px;line-height:1.6;margin:12px 0 0}
@@ -115,8 +115,8 @@
  .landing-hero{padding:56px 0 48px}
  .landing-hero h1{font-size:clamp(36px,10vw,48px)}
  .landing .lead{font-size:18px}
- .landing .hero-actions{display:grid;grid-template-columns:1fr}
- .landing .hero-actions .button{width:100%}
+ .landing .hero-actions,.hero-actions.equal{display:grid;grid-template-columns:1fr}
+ .landing .hero-actions .button,.hero-actions.equal .button{width:100%;max-width:none}
  .landing .trust{display:flex!important;grid-template-columns:none!important;flex-direction:row;flex-wrap:wrap;gap:8px 16px}
  .landing-nav{min-height:72px;align-items:center}
  .reviews-empty{padding:24px}
