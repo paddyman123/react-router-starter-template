@@ -1,3 +1,4 @@
+import { NoQuoteForm } from "../components/no-quote-form";
 import { QuoteCheckForm } from "../components/quote-check-form";
 import { Reviews } from "../components/reviews";
 import { Brand } from "../components/site-shell";
@@ -63,7 +64,7 @@ export default function CheckMyQuote() {
    <p className="eyebrow">Free quote check</p>
    <h1>Got a worktop quote?<br/><em>Check it before you pay the deposit.</em></h1>
    <p className="lead">A free, no-obligation like-for-like check, so you know you're getting a fair price and the right spec.</p>
-   <div className="hero-actions"><a className="button gold" href="#quote-check">Check my quote</a></div>
+   <div className="hero-actions equal"><a className="button gold" href="#quote-check">Check my quote</a><a className="button gold" href="#no-quote">No quote yet</a></div>
    <div className="trust"><span>Free</span><span>No obligation</span><span>Like for like</span></div>
   </div></section>
 
@@ -87,16 +88,12 @@ export default function CheckMyQuote() {
    <div className="shell"><QuoteCheckForm /></div>
   </section>
 
-  <Reviews />
+  <section id="no-quote" className="section light" aria-labelledby="no-quote-heading">
+   <div className="shell enquiry-head"><p className="eyebrow dark">No quote yet</p><h2 id="no-quote-heading">No quote yet? <em>Tell us about the kitchen.</em></h2><p>Postcode, the material you have in mind, and a rough size. We'll reply by email.</p></div>
+   <div className="shell"><NoQuoteForm /></div>
+  </section>
 
-  <section className="section cream-band" id="case-studies" aria-labelledby="case-studies-heading"><div className="shell">
-   <p className="eyebrow dark">Case studies</p>
-   <h2 id="case-studies-heading">Real quote checks.<br/><em>Added when they're ready.</em></h2>
-   <div className="case-slot" role="note">
-    <strong>Placeholder — case studies to be added</strong>
-    <p>When a homeowner is happy for us to share a quote check, it will go here. Nothing is filled in until then.</p>
-   </div>
-  </div></section>
+  <Reviews />
 
   <section className="section light" aria-labelledby="faq-heading"><div className="shell narrow">
    <p className="eyebrow dark">Questions</p>

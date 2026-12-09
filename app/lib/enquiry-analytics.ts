@@ -1,11 +1,17 @@
+import { useCallback, useRef } from "react";
+
 declare global {
  interface Window { gtag?: (...args: unknown[]) => void; }
 }
 
+export type EnquiryForm = "match_wizard" | "quick_quote_check" | "check_my_quote" | "no_quote";
+
 type EnquiryEvent = {
- form: "match_wizard" | "quick_quote_check" | "check_my_quote";
+ form: EnquiryForm;
  hasUpload: boolean;
 };
+
+const GA4_MEASUREMENT_ID = "G-044RPZF5DC";
 
 // TODO: Google Ads conversion tag.
 // No AW- ID exists yet. Leave this empty until the Ads account is created.
@@ -25,9 +31,24 @@ export function trackAcceptedEnquiry({ form, hasUpload }: EnquiryEvent): void {
  if (typeof window === "undefined") return;
  try {
   window.gtag?.("event", "generate_lead", {
-   send_to: "G-044RPZF5DC",
+   send_to: GA4_MEASUREMENT_ID,
    form_id: form,
    has_upload: hasUpload,
   });
  } catch { /* A blocked or unavailable tag must not affect the success screen. */ }
+}
+
+// First interaction with a form, once for this page view. A remount is a new page view.
+export function useFormStart(form: EnquiryForm) {
+ const sent = useRef(false);
+ return useCallback(() => {
+  if (sent.current || typeof window === "undefined") return;
+  sent.current = true;
+  try {
+   window.gtag?.("event", "form_start", {
+    send_to: GA4_MEASUREMENT_ID,
+    form_id: form,
+   });
+  } catch { /* A blocked tag must not affect the form. */ }
+ }, [form]);
 }

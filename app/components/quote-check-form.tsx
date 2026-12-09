@@ -1,4 +1,4 @@
-import { trackAcceptedEnquiry, trackGoogleAdsLeadConversion } from "../lib/enquiry-analytics";
+import { trackAcceptedEnquiry, trackGoogleAdsLeadConversion, useFormStart } from "../lib/enquiry-analytics";
 import { getEnquiryAttribution } from "../lib/enquiry-attribution";
 import { useEffect, useState, type FormEvent } from "react";
 
@@ -12,6 +12,7 @@ const UK_POSTCODE = /^(GIR ?0AA|(?:[A-Z]{1,2}\d[A-Z\d]?|[A-Z]{1,2}\d{1,2}) ?\d[A
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function QuoteCheckForm() {
+ const onFormStart = useFormStart("check_my_quote");
  const [attribution, setAttribution] = useState<Record<string, string>>({});
  const [postcode, setPostcode] = useState("");
  const [quotedBy, setQuotedBy] = useState("");
@@ -91,7 +92,7 @@ export function QuoteCheckForm() {
   return <div className="wizard-success" role="status"><span className="eyebrow dark">Quote check received</span><h3>Thanks, {name.trim().split(" ")[0]}.</h3><p>Your quote is with StoneMatch. We'll compare it like for like and come back by email with a straight answer.</p><div className="success-next"><strong>What happens next?</strong><span><b>1</b> We read who quoted you, any price you shared, and any file you attached.</span><span><b>2</b> We compare the material, specification, fabrication and fitting.</span><span><b>3</b> We email you whether the quote holds up, before you pay a deposit.</span></div><p>Free. No obligation. If your current quote is already the best deal, we'll tell you.</p></div>;
  }
 
- return <form className="wizard" id="quote-check-form" onSubmit={submit} noValidate>
+ return <form className="wizard" id="quote-check-form" onSubmit={submit} onFocusCapture={onFormStart} onPointerDownCapture={onFormStart} noValidate>
   <div className="wizard-top"><div><span>Quote check</span><strong>Your details</strong></div></div>
   <section className="wizard-step">
    <p className="eyebrow dark">For a quote you already hold</p>

@@ -1,5 +1,5 @@
-import { ProjectCaseStudy } from "../components/case-study";
 import { MatchWizard } from "../components/match-wizard";
+import { NoQuoteForm } from "../components/no-quote-form";
 import { Reviews } from "../components/reviews";
 import { Brand, PrimaryTabs, Footer } from "../components/site-shell";
 
@@ -12,10 +12,9 @@ const benefits=[
 export function Welcome({message:_message}:{message:string}){return <main>
 <header className="site-header home-header"><nav className="nav shell home-nav"><Brand/><div className="nav-links"><a className="shortlist-nav" href="/shortlist/">Shortlist</a><a className="start-match" href="/check-my-quote/">Check my quote</a></div></nav><div className="shell"><PrimaryTabs/></div></header>
 
-<section id="top" className="hero"><div className="hero-glow"/><div className="shell hero-grid"><div className="hero-copy"><p className="eyebrow">Independent quote check</p><h1>Check your quote<br/><em>before you pay a deposit.</em></h1><p className="lead">An independent, free, like-for-like look at the Quartz, Porcelain, Granite or Marble price you already hold — before it turns into a deposit.</p><div className="hero-actions"><a className="button gold" href="/check-my-quote/">Check my quote →</a><a className="text-link" href="/check-my-quote/">No quote yet? Start here <span>→</span></a></div><div className="trust"><span>✓ Independent</span><span>✓ Free, no deposit</span><span>✓ Like for like</span><span>✓ No obligation</span></div><p className="hero-support">Don't overpay is still the point. It just isn't the whole sentence. The same kitchen can hide a different thickness, a missing splashback or a fitting cost that never made the first page. If we can find a stronger route, we'll show you. If your quote is already fair, we'll say so.</p></div></div></section>
+<section id="top" className="hero"><div className="hero-glow"/><div className="shell hero-grid"><div className="hero-copy"><p className="eyebrow">Independent quote check</p><h1>Check your quote<br/><em>before you pay a deposit.</em></h1><p className="lead">An independent, free, like-for-like look at the Quartz, Porcelain, Granite or Marble price you already hold — before it turns into a deposit.</p><div className="hero-actions equal"><a className="button gold" href="/check-my-quote/">Check my quote →</a><a className="button gold" href="#no-quote">No quote yet →</a></div><div className="trust"><span>✓ Independent</span><span>✓ Free, no deposit</span><span>✓ Like for like</span><span>✓ No obligation</span></div><p className="hero-support">Don't overpay is still the point. It just isn't the whole sentence. The same kitchen can hide a different thickness, a missing splashback or a fitting cost that never made the first page. If we can find a stronger route, we'll show you. If your quote is already fair, we'll say so.</p></div></div></section>
 
 <section id="how" className="section light"><div className="shell"><p className="eyebrow dark">How it works</p><h2>Three steps.<br/><em>Before the deposit.</em></h2><div className="steps">{benefits.map(([n,t,d])=><article className="step" key={n}><span>{n}</span><h3>{t}</h3><p>{d}</p></article>)}</div></div></section>
-<ProjectCaseStudy/>
 <Reviews/>
 
 
@@ -26,6 +25,7 @@ export function Welcome({message:_message}:{message:string}){return <main>
 
 <section className="section light"><div className="shell split"><div><p className="eyebrow dark">Our promise</p><h2>The goal is simple.<br/><em>Keep more of your money.</em></h2></div><div className="reason-copy dark-copy"><p>If we can find a better-value route, we'll show you the difference. If your existing deal is already strong, we'll tell you that too.</p><a className="button gold" href="/check-my-quote/">Check my quote →</a></div></div></section>
 
-<section id="enquire" className="section enquiry"><div className="shell enquiry-head"><p className="eyebrow dark">No quote? No problem.</p><h2>Let us find <em>your best-value route.</em></h2><p>Send us your plans, measurements or ideas and we'll compare suitable options for your project.</p></div><div className="shell"><MatchWizard/></div></section>
+<section id="no-quote" className="section enquiry" aria-labelledby="no-quote-heading"><div className="shell enquiry-head"><p className="eyebrow dark">No quote yet</p><h2 id="no-quote-heading">Tell us about <em>the kitchen.</em></h2><p>Postcode, the material you have in mind, and a rough size. We'll reply by email. Already holding a quote? <a href="/check-my-quote/">Check my quote</a>.</p></div><div className="shell"><NoQuoteForm/></div></section>
+<section id="enquire" className="section light"><div className="shell enquiry-head"><p className="eyebrow dark">No quote? No problem.</p><h2>Let us find <em>your best-value route.</em></h2><p>Send us your plans, measurements or ideas and we'll compare suitable options for your project.</p></div><div className="shell"><MatchWizard/></div></section>
 <Footer/>
 </main>}
