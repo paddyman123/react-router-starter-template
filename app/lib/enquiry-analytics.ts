@@ -9,6 +9,7 @@ export type EnquiryForm = "match_wizard" | "quick_quote_check" | "check_my_quote
 type EnquiryEvent = {
  form: EnquiryForm;
  hasUpload: boolean;
+ stage?: "contact";
 };
 
 const GA4_MEASUREMENT_ID = "G-044RPZF5DC";
@@ -27,15 +28,27 @@ export function trackGoogleAdsLeadConversion(): void {
 }
 
 // Call only after the lead API confirms receipt. Analytics must not interrupt enquiries.
-export function trackAcceptedEnquiry({ form, hasUpload }: EnquiryEvent): void {
+export function trackAcceptedEnquiry({ form, hasUpload, stage }: EnquiryEvent): void {
  if (typeof window === "undefined") return;
  try {
   window.gtag?.("event", "generate_lead", {
    send_to: GA4_MEASUREMENT_ID,
    form_id: form,
    has_upload: hasUpload,
+   ...(stage ? { stage } : {}),
   });
  } catch { /* A blocked or unavailable tag must not affect the success screen. */ }
+}
+
+export function trackFormComplete(form: EnquiryForm): void {
+ if (typeof window === "undefined") return;
+ try {
+  window.gtag?.("event", "form_complete", {
+   send_to: GA4_MEASUREMENT_ID,
+   form_id: form,
+   stage: "complete",
+  });
+ } catch { /* A blocked tag must not affect the success screen. */ }
 }
 
 export function trackCtaClick(location: string, label: string): void {
