@@ -4,7 +4,7 @@ declare global {
  interface Window { gtag?: (...args: unknown[]) => void; }
 }
 
-export type EnquiryForm = "match_wizard" | "quick_quote_check" | "check_my_quote" | "no_quote";
+export type EnquiryForm = "match_wizard" | "quick_quote_check" | "check_my_quote" | "no_quote" | "home";
 
 type EnquiryEvent = {
  form: EnquiryForm;
@@ -36,6 +36,17 @@ export function trackAcceptedEnquiry({ form, hasUpload }: EnquiryEvent): void {
    has_upload: hasUpload,
   });
  } catch { /* A blocked or unavailable tag must not affect the success screen. */ }
+}
+
+export function trackCtaClick(location: string, label: string): void {
+ if (typeof window === "undefined") return;
+ try {
+  window.gtag?.("event", "cta_click", {
+   send_to: GA4_MEASUREMENT_ID,
+   cta_location: location,
+   cta_label: label,
+  });
+ } catch { /* A blocked tag must not stop the link. */ }
 }
 
 // First interaction with a form, once for this page view. A remount is a new page view.

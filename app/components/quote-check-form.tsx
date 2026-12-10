@@ -97,12 +97,14 @@ export function QuoteCheckForm() {
   <section className="wizard-step">
    <p className="eyebrow dark">For a quote you already hold</p>
    <h3>Send it before it becomes a deposit.</h3>
-   <p className="wizard-copy">A photo or PDF of the quote is the most useful thing you can attach. If you don't have the file to hand, paste the key details, or email the quote to enquiries@stonematch.co.uk.</p>
+   <p className="wizard-copy">Your name, email and postcode are enough to start. A photo or a few details help if you have them. You can also email the quote to enquiries@stonematch.co.uk.</p>
    <div className="form-row">
-    <label>Your name<input value={name} onChange={(e) => setName(e.target.value)} placeholder="First and last name" autoComplete="name" required /></label>
-    <label>Email<input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@email.com" autoComplete="email" required /></label>
+    <label>Your name<input value={name} onChange={(e) => setName(e.target.value)} placeholder="First and last name" autoComplete="name" required aria-invalid={Boolean(error) && !name.trim()} /></label>
+    <label>Email<input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@email.com" autoComplete="email" required aria-invalid={Boolean(error) && !email.trim()} /></label>
    </div>
-   <label>Project postcode<input value={postcode} onChange={(e) => setPostcode(e.target.value)} placeholder="e.g. B68 8AB" autoComplete="postal-code" required /></label>
+   <label>Project postcode<input value={postcode} onChange={(e) => setPostcode(e.target.value)} placeholder="e.g. B68 8AB" autoComplete="postal-code" required aria-invalid={Boolean(error) && !postcode.trim()} /></label>
+   <details className="optional-details">
+   <summary>Add the quote or extra details <small>(optional)</small></summary>
    <div className="form-row">
     <label><span>Who the quote is from <small>(optional)</small></span><input value={quotedBy} onChange={(e) => setQuotedBy(e.target.value)} placeholder="Kitchen retailer or factory-direct fabricator" /></label>
     <label><span>Quoted price <small>(optional)</small></span><input value={price} onChange={(e) => setPrice(e.target.value)} placeholder="The total written on the quote" autoComplete="off" /></label>
@@ -118,7 +120,8 @@ export function QuoteCheckForm() {
     }
     setError("");
     setFiles(next);
-   }} /><small>PDF, JPG, PNG or WEBP · up to 5 files · 10MB each</small>{files.length > 0 && <strong>{files.length} {files.length === 1 ? "file" : "files"} ready to send</strong>}</label>
+   }} /><small>PDF, JPG, PNG or WEBP · up to 5 files · 10MB each. The check works without a file.</small>{files.length > 0 && <strong>{files.length} {files.length === 1 ? "file" : "files"} ready to send</strong>}</label>
+   </details>
    <label className="consent"><input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} /><span>I agree that StoneMatch can use my details to respond to this enquiry and, where needed, share relevant project information with suitable suppliers to obtain options. See the <a href="/privacy/">Privacy Notice</a>.</span></label>
   </section>
   {error && <p className="wizard-error" role="alert">{error}</p>}
