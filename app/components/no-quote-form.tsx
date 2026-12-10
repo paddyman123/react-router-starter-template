@@ -94,17 +94,17 @@ export function NoQuoteForm() {
   <section className="wizard-step">
    <p className="eyebrow dark">A short note is enough</p>
    <h3>Tell us about the kitchen.</h3>
-   <p className="wizard-copy">You don't need a quote, a plan or a file. The postcode, a material if you have one in mind, and a rough sense of the size are enough to start.</p>
-   <label>Project postcode<input value={postcode} onChange={(e) => setPostcode(e.target.value)} placeholder="e.g. B68 8AB" autoComplete="postal-code" required /></label>
+   <p className="wizard-copy">Name, email and postcode are enough. Material and size help if you already know them. "Not sure yet" is fine.</p>
+   <div className="form-row">
+    <label>Your name<input value={name} onChange={(e) => setName(e.target.value)} placeholder="First and last name" autoComplete="name" required aria-invalid={Boolean(error) && !name.trim()} /></label>
+    <label>Email<input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@email.com" autoComplete="email" required aria-invalid={Boolean(error) && !email.trim()} /></label>
+   </div>
+   <label>Project postcode<input value={postcode} onChange={(e) => setPostcode(e.target.value)} placeholder="e.g. B68 8AB" autoComplete="postal-code" required aria-invalid={Boolean(error) && !postcode.trim()} /></label>
    <div className="form-row">
     <label>Material interest<select value={material} onChange={(e) => setMaterial(e.target.value)}>{materials.map((option) => <option key={option}>{option}</option>)}</select></label>
     <label>Rough size<select value={size} onChange={(e) => setSize(e.target.value)}>{runs.map((option) => <option key={option}>{option}</option>)}</select></label>
    </div>
    <label>Timing<select value={timing} onChange={(e) => setTiming(e.target.value)}>{timings.map((option) => <option key={option}>{option}</option>)}</select></label>
-   <div className="form-row">
-    <label>Your name<input value={name} onChange={(e) => setName(e.target.value)} placeholder="First and last name" autoComplete="name" required /></label>
-    <label>Email<input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@email.com" autoComplete="email" required /></label>
-   </div>
    <label className="consent"><input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} /><span>I agree that StoneMatch can use my details to respond to this enquiry and, where needed, share relevant project information with suitable suppliers to obtain options. See the <a href="/privacy/">Privacy Notice</a>.</span></label>
   </section>
   {error && <p className="wizard-error" role="alert">{error}</p>}

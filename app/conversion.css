@@ -24,6 +24,31 @@
 
 .reviews-invite{margin:22px 0 0}
 .reviews-invite a{color:inherit;font-weight:650;text-decoration:underline;text-decoration-color:#b99555;text-underline-offset:4px}
+.hero-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:36px;align-items:start;padding:28px 0 48px}
+.hero-layout h1{font-size:clamp(40px,4.4vw,64px)}
+.hero-layout .lead{margin:18px 0 16px}
+.hero-form-card{background:#fff;color:var(--ink);padding:8px 18px 12px;min-width:0}
+.hero-form-card .wizard{background:transparent;border:0;box-shadow:none;padding:8px 0 0;max-width:none}
+.hero-form-card .wizard-step{padding-top:12px}
+.hero-form-card .wizard-step h3{font-size:clamp(26px,3vw,34px);color:var(--ink)}
+.hero-form-card .wizard-copy,.hero-form-card .wizard-note,.hero-form-card label{color:var(--ink)}
+#home-enquiry{scroll-margin-top:12px}
+.intent-choice{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 16px}
+.wizard .intent-choice label{display:flex;align-items:center;gap:8px;margin:0;border:1px solid #d8d2c7;background:#fff;padding:12px;font-size:14px;font-weight:700;color:var(--ink)}
+.wizard .intent-choice input{width:18px;min-width:18px;height:18px;padding:0;accent-color:#8f6f36}
+.intent-choice label:has(input:checked){border-color:#b99555;background:#faf6ed}
+.optional-details{margin:4px 0 16px;border:1px solid #e4ddd0;background:#fff;padding:12px 14px}
+.optional-details summary{cursor:pointer;font-weight:700;font-size:14px}
+.optional-details summary small{font-weight:600;color:var(--muted)}
+.optional-details[open] summary{margin-bottom:12px}
+.section-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.section-ctas .button{min-width:180px}
+.button.quiet.on-dark{color:#fff;border-color:#d5b779;background:transparent}
+.button.quiet.on-dark:hover,.button.quiet.on-dark:focus-visible{border-color:#fff}
+.mobile-enquiry-bar{display:none}
+.wizard input[aria-invalid="true"],.wizard textarea[aria-invalid="true"]{border-color:#8a3b32}
+.home-form .wizard-actions{display:block}
+.home-form .wizard-actions .button{width:100%}
 .hero-actions.equal{align-items:stretch}
 .hero-actions.equal .button{flex:1 1 220px;max-width:280px;text-align:center}
 
@@ -109,6 +134,16 @@
  body:has(.quote-guide) .quote-checklist li::before{color:#111 !important}
 }
 
+@media(max-width:900px){
+ .hero-layout{grid-template-columns:1fr;gap:16px;padding-top:16px!important;padding-bottom:20px!important}
+ .hero .trust{display:flex!important;flex-direction:row!important;flex-wrap:wrap;grid-template-columns:none!important;gap:6px 14px!important}
+ .hero-form-card{padding:4px 14px 8px}
+ .home-form .form-row{grid-template-columns:1fr 1fr;gap:10px}
+ .home-form .wizard-step{padding-top:4px}
+ .mobile-enquiry-bar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#111310;border-top:1px solid #3a3428}
+ .mobile-enquiry-bar .button{width:100%;min-height:48px;padding:12px 8px}
+ body:has(.mobile-enquiry-bar){padding-bottom:76px}
+}
 @media(max-width:800px){
  #how .steps,.case-study,.landing-points,.case-figures,.check-grid{grid-template-columns:1fr}
  .case-photo{min-height:220px}
