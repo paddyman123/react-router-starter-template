@@ -120,6 +120,165 @@ async function emailDesignEnquiry(env, { data, name, email, phone, postcode, fil
   }
 }
 
+function finalLeadTitle(data, name, postcode) {
+  return data.page === "kitchen-design-help" ? `Design help - ${name} - ${postcode}` : `StoneMatch - ${name} - ${postcode}`;
+}
+
+function b64url(bytes) {
+  let text = "";
+  for (const byte of bytes) text += String.fromCharCode(byte);
+  return btoa(text).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
+}
+
+function fromB64url(value) {
+  const padded = value.replaceAll("-", "+").replaceAll("_", "/") + "===".slice((value.length + 3) % 4);
+  const binary = atob(padded);
+  return new Uint8Array([...binary].map((char) => char.charCodeAt(0)));
+}
+
+async function hmacHex(secret, message) {
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const signature = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(message));
+  return [...new Uint8Array(signature)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+function signaturesMatch(left, right) {
+  if (left.length !== right.length) return false;
+  let diff = 0;
+  for (let i = 0; i < left.length; i++) diff |= left.charCodeAt(i) ^ right.charCodeAt(i);
+  return diff === 0;
+}
+
+async function signContinuation(secret, claims) {
+  const body = b64url(new TextEncoder().encode(JSON.stringify(claims)));
+  const signature = await hmacHex(secret, body);
+  return `${body}.${signature}`;
+}
+
+async function readContinuation(secret, token) {
+  const [body, signature] = String(token || "").split(".");
+  if (!body || !signature) return null;
+  const expected = await hmacHex(secret, body);
+  if (!signaturesMatch(signature, expected)) return null;
+  try {
+    const claims = JSON.parse(new TextDecoder().decode(fromB64url(body)));
+    if (!claims?.leadId || !claims?.personId || !claims?.noteId || !claims?.finalTitle || !claims?.exp) return null;
+    if (Number(claims.exp) < Date.now()) return null;
+    return claims;
+  } catch { return null; }
+}
+
+function noteHtml(data, phone, postcode, status, namesFor) {
+  const designHelp = data.page === "kitchen-design-help";
+  const fields = [
+    ["Status", status],
+    ["Enquiry type", designHelp ? "Design help" : "Worktop enquiry"],["Project stage", data.projectStage],
+    ["Project postcode", postcode || data.postcode],["Project type", data.projectType],["Material", data.material],["Style / colour", data.style],["Budget", data.budget],["Timescale", data.timescale],
+    ["Measurements / plans", data.measurements],["Existing quote", data.existingQuote],["Phone", phone],["Best time to call", data.bestTime],
+    ["Kitchen plan files", namesFor("Kitchen plan")],
+    ["Quote files", namesFor("Quote")],
+    ["Other files", namesFor("File")],
+    ["StoneMatch shortlist", data.shortlist],["Matcher primary recommendation", data.primaryMaterial || data.recommendedMaterial],["Matcher secondary recommendation", data.secondaryMaterial],
+    ["Matcher answers", data.matcherAnswers || data.answers],["Preferred edge detail", data.edgeDetail],["Build-up / fabrication preference", data.fabrication],["Enquiry page", data.page],["Lead source", data.attribution?.source],["Marketing medium", data.attribution?.medium],["Campaign", data.attribution?.campaign],["Ad / content", data.attribution?.content],["Search term", data.attribution?.term],["Landing page", data.attribution?.landingPage],["Referrer", data.attribution?.referrer],["Other notes", data.notes]
+  ];
+  return `<b>StoneMatch website enquiry</b><br><br>${fields.map(([key, value]) => `<b>${escapeHtml(key)}:</b> ${escapeHtml(value) || "—"}`).join("<br>")}`;
+}
+
+async function uploadLeadFiles(apiBase, token, leadId, files) {
+  const uploadedFiles = [];
+  for (const item of files) {
+    const filename = item.file.name || "upload";
+    const upload = new FormData();
+    upload.append("file", item.file, filename);
+    upload.append("lead_id", String(leadId));
+    const saved = await requestPipedrive(apiBase, "/api/v1/files", token, { method: "POST", body: upload });
+    if (!saved?.data?.id) throw new Error(`Pipedrive did not attach ${filename}.`);
+    uploadedFiles.push({ name: filename, kind: item.kind, id: saved.data.id });
+  }
+  return uploadedFiles;
+}
+
+function refusal(message) {
+  const error = new Error(message);
+  error.status = 400;
+  error.publicMessage = message;
+  return error;
+}
+
+async function findOrCreatePerson(apiBase, token, { name, email, phone }) {
+  let personId = null;
+  for (const term of [email, phone].filter(Boolean)) {
+    const found = await requestPipedrive(apiBase, `/api/v1/persons/search?term=${encodeURIComponent(term)}&fields=email,phone&exact_match=true&limit=1`, token, { method: "GET" });
+    personId = found?.data?.items?.[0]?.item?.id || null;
+    if (personId) break;
+  }
+  if (!personId) {
+    const personBody = { name, emails: [{ value: email, primary: true, label: "work" }] };
+    if (phone) personBody.phones = [{ value: phone, primary: true, label: "mobile" }];
+    const personResult = await requestPipedrive(apiBase, "/api/v2/persons", token, { method: "POST", body: JSON.stringify(personBody) });
+    personId = personResult?.data?.id;
+  } else if (phone) {
+    await requestPipedrive(apiBase, `/api/v2/persons/${personId}`, token, { method: "PATCH", body: JSON.stringify({ phones: [{ value: phone, primary: true, label: "mobile" }] }) });
+  }
+  if (!personId) throw new Error("Pipedrive did not return a person ID.");
+  return personId;
+}
+
+async function designLabelIds(apiBase, token) {
+  try {
+    const labels = await requestPipedrive(apiBase, "/api/v1/leadLabels", token, { method: "GET" });
+    const match = (labels?.data || []).find((label) => /design/i.test(label?.name || ""));
+    return match?.id ? [match.id] : [];
+  } catch (error) {
+    console.error(JSON.stringify({ event: "StoneMatch lead label lookup failed", message: error?.message || "Unknown error" }));
+    return [];
+  }
+}
+
+async function createPartialLead(apiBase, pipedriveToken, { data, name, email, phone, postcode }) {
+  const personId = await findOrCreatePerson(apiBase, pipedriveToken, { name, email, phone });
+  const finalTitle = finalLeadTitle(data, name, postcode);
+  const leadBody = { title: `Partial - ${finalTitle}`, person_id: personId };
+  if (data.page === "kitchen-design-help") {
+    const labelIds = await designLabelIds(apiBase, pipedriveToken);
+    if (labelIds.length) leadBody.label_ids = labelIds;
+  }
+  const leadResult = await requestPipedrive(apiBase, "/api/v1/leads", pipedriveToken, { method: "POST", body: JSON.stringify(leadBody) });
+  const leadId = leadResult?.data?.id;
+  if (!leadId) throw new Error("Pipedrive did not return a lead ID.");
+  const note = await requestPipedrive(apiBase, "/api/v1/notes", pipedriveToken, { method: "POST", body: JSON.stringify({ content: noteHtml(data, phone, postcode, "Files have not been uploaded yet.", () => ""), lead_id: leadId, pinned_to_lead_flag: 1 }) });
+  const noteId = note?.data?.id;
+  if (!noteId) throw new Error("Pipedrive did not return a note ID.");
+  const continuation = await signContinuation(pipedriveToken, { leadId, personId, noteId, page: data.page || "", finalTitle, exp: Date.now() + 48 * 60 * 60 * 1000 });
+  return { leadId, title: leadResult?.data?.title || `Partial - ${finalTitle}`, token: continuation };
+}
+
+async function completePartialLead(apiBase, pipedriveToken, env, { data, files, name, email, phone, postcode }) {
+  const claims = await readContinuation(pipedriveToken, data.token);
+  if (!claims) throw refusal("This enquiry could not be continued. Please start again.");
+  const current = await requestPipedrive(apiBase, `/api/v1/leads/${encodeURIComponent(claims.leadId)}`, pipedriveToken, { method: "GET" });
+  const currentTitle = String(current?.data?.title || "");
+  if (currentTitle !== `Partial - ${claims.finalTitle}`) throw refusal("This enquiry could not be continued. Please start again.");
+  const uploadedFiles = await uploadLeadFiles(apiBase, pipedriveToken, claims.leadId, files);
+  const namesFor = (kind) => uploadedFiles.filter((item) => item.kind === kind).map((item) => item.name).join(", ");
+  const updated = await requestPipedrive(apiBase, `/api/v1/leads/${encodeURIComponent(claims.leadId)}`, pipedriveToken, { method: "PATCH", body: JSON.stringify({ title: claims.finalTitle }) });
+  const content = noteHtml({ ...data, page: claims.page }, phone, postcode, "Details and files added.", namesFor);
+  try {
+    await requestPipedrive(apiBase, `/api/v1/notes/${encodeURIComponent(claims.noteId)}`, pipedriveToken, { method: "PUT", body: JSON.stringify({ content }) });
+  } catch (error) {
+    console.error(JSON.stringify({ event: "StoneMatch note update failed", message: error?.message || "Unknown error" }));
+    await requestPipedrive(apiBase, "/api/v1/notes", pipedriveToken, { method: "POST", body: JSON.stringify({ content, lead_id: claims.leadId, pinned_to_lead_flag: 1 }) });
+  }
+  let emailSent = false;
+  let emailError = "";
+  if (claims.page === "kitchen-design-help") {
+    const emailed = await emailDesignEnquiry(env, { data: { ...data, page: claims.page }, name, email, phone, postcode, files });
+    emailSent = emailed.emailSent;
+    emailError = emailed.emailError || "";
+  }
+  return { leadId: claims.leadId, personId: claims.personId, title: updated?.data?.title || claims.finalTitle, filesUploaded: uploadedFiles.length, uploadedFiles, emailSent, emailError };
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url), origin = request.headers.get("Origin") || "";
@@ -154,6 +313,22 @@ export default {
     if (phone && !phoneOk) return json({ ok: false, error: "Please enter a valid phone number." }, 400, origin);
     if (!postcodeOk) return json({ ok: false, error: "Please enter a valid UK postcode." }, 400, origin);
     const token = await getPipedriveToken(env); if (!token) return json({ ok: false, error: "Pipedrive is not configured." }, 503, origin);
+
+    if (data.step === "contact" || data.step === "complete") {
+      if (!phoneOk) return json({ ok: false, error: "Please enter a valid phone number." }, 400, origin);
+      try {
+        const apiBase = await getCompanyApiBase(token);
+        if (data.step === "contact") {
+          const created = await createPartialLead(apiBase, token, { data, name, email, phone, postcode });
+          return json({ ok: true, partial: true, ...created }, 201, origin);
+        }
+        const updated = await completePartialLead(apiBase, token, env, { data, files, name, email, phone, postcode });
+        return json({ ok: true, ...updated }, 200, origin);
+      } catch (error) {
+        console.error(JSON.stringify({ event: "StoneMatch partial lead failed", message: error?.message || "Unknown error", pipedrive: error?.pipedrive || null }));
+        return json({ ok: false, error: error.publicMessage || "We couldn't save your enquiry right now. Please try again." }, error.status || 502, origin);
+      }
+    }
 
     try {
       const apiBase = await getCompanyApiBase(token);
