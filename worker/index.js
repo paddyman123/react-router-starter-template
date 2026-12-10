@@ -47,6 +47,12 @@ async function getCompanyApiBase(token) {
 }
 
 function clean(value, max = 2000) { return String(value ?? "").trim().slice(0, max); }
+function nationalPhoneDigits(value) {
+  let digits = String(value ?? "").replace(/\D/g, "");
+  if (digits.startsWith("44")) digits = digits.slice(2);
+  if (digits.startsWith("0")) digits = digits.slice(1);
+  return digits;
+}
 function readable(value) { if (Array.isArray(value)) return value.map(v => typeof v === "object" ? JSON.stringify(v) : String(v)).join(", "); if (value && typeof value === "object") return Object.entries(value).map(([k,v])=>`${k}: ${Array.isArray(v)?v.join(", "):String(v)}`).join(" | "); return value; }
 function escapeHtml(value) { return clean(readable(value), 5000).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#039;"); }
 
@@ -73,8 +79,7 @@ export default {
     const allowedTypes = new Set(["application/pdf","image/jpeg","image/png","image/webp"]);
     if (files.some(f => !allowedTypes.has(f.type))) return json({ ok: false, error: "Uploads must be PDF, JPG, PNG or WEBP files." }, 400, origin);
     const name = clean(data.name, 160), email = clean(data.email, 254).toLowerCase(), phone = clean(data.phone, 80), postcode = clean(data.postcode, 20).toUpperCase();
-    // Phone is optional. The quote-check page collects email only, and does not publish or ask for a number.
-    // Other forms still send a phone; when one is present it is checked as before.
+    // Phone is the customer's number from the form. It is not required here so an older cached page can still send a lead.
     if (!name || !email || !postcode) return json({ ok: false, error: "Name, email and postcode are required." }, 400, origin);
     const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
     const postcodeOk = /^(GIR ?0AA|(?:[A-Z]{1,2}\d[A-Z\d]?|[A-Z]{1,2}\d{1,2}) ?\d[A-Z]{2})$/i.test(postcode);
@@ -100,6 +105,8 @@ export default {
         if (phone) personBody.phones = [{ value: phone, primary: true, label: "mobile" }];
         const personResult = await requestPipedrive(apiBase, "/api/v2/persons", token, { method: "POST", body: JSON.stringify(personBody) });
         personId = personResult?.data?.id;
+      } else if (phone) {
+        await requestPipedrive(apiBase, `/api/v2/persons/${personId}`, token, { method: "PATCH", body: JSON.stringify({ phones: [{ value: phone, primary: true, label: "mobile" }] }) });
       }
       if (!personId) throw new Error("Pipedrive did not return a person ID.");
       const leadResult = await requestPipedrive(apiBase, "/api/v1/leads", token, { method: "POST", body: JSON.stringify({ title: `StoneMatch - ${name} - ${postcode}`, person_id: personId }) });
@@ -107,19 +114,30 @@ export default {
 
       const fields = [
         ["Project postcode", data.postcode],["Project type", data.projectType],["Material", data.material],["Style / colour", data.style],["Budget", data.budget],["Timescale", data.timescale],
-        ["Measurements / plans", data.measurements],["Existing quote", data.existingQuote],["Best time to call", data.bestTime],
+        ["Measurements / plans", data.measurements],["Existing quote", data.existingQuote],["Phone", phone],["Best time to call", data.bestTime],
         ["StoneMatch shortlist", data.shortlist],["Matcher primary recommendation", data.primaryMaterial || data.recommendedMaterial],["Matcher secondary recommendation", data.secondaryMaterial],
         ["Matcher answers", data.matcherAnswers || data.answers],["Preferred edge detail", data.edgeDetail],["Build-up / fabrication preference", data.fabrication],["Enquiry page", data.page],["Lead source", data.attribution?.source],["Marketing medium", data.attribution?.medium],["Campaign", data.attribution?.campaign],["Ad / content", data.attribution?.content],["Search term", data.attribution?.term],["Landing page", data.attribution?.landingPage],["Referrer", data.attribution?.referrer],["Other notes", data.notes]
       ];
       const noteContent = `<b>StoneMatch website enquiry</b><br><br>${fields.map(([k,v]) => `<b>${escapeHtml(k)}:</b> ${escapeHtml(v) || "—"}`).join("<br>")}`;
       await requestPipedrive(apiBase, "/api/v1/notes", token, { method: "POST", body: JSON.stringify({ content: noteContent, lead_id: leadId, pinned_to_lead_flag: 1 }) });
+      let phoneAttached = false;
+      if (phone) {
+        try {
+          const fetched = await requestPipedrive(apiBase, `/api/v2/persons/${personId}`, token, { method: "GET" });
+          const wanted = nationalPhoneDigits(phone);
+          const lists = [fetched?.data?.phones, fetched?.data?.phone].filter(Array.isArray);
+          phoneAttached = lists.some((list) => list.some((item) => nationalPhoneDigits(item?.value || item) === wanted));
+        } catch (error) {
+          console.error(JSON.stringify({ event: "StoneMatch phone read-back failed", message: error?.message || "Unknown error" }));
+        }
+      }
       for (const file of files) {
         const upload = new FormData();
         upload.append("file", file, file.name);
         upload.append("lead_id", String(leadId));
         await requestPipedrive(apiBase, "/api/v1/files", token, { method: "POST", body: upload });
       }
-      return json({ ok: true, leadId, filesUploaded: files.length }, 201, origin);
+      return json({ ok: true, leadId, personId, phoneAttached, filesUploaded: files.length }, 201, origin);
     } catch (error) {
       console.error(JSON.stringify({ event: "StoneMatch Pipedrive submission failed", message: error?.message || "Unknown error", pipedrive: error?.pipedrive || null }));
       return json({ ok: false, error: "We couldn't save your enquiry right now. Please try again." }, 502, origin);

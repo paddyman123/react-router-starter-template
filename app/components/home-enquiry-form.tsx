@@ -1,5 +1,7 @@
 import { trackAcceptedEnquiry, trackGoogleAdsLeadConversion, useFormStart } from "../lib/enquiry-analytics";
 import { getEnquiryAttribution } from "../lib/enquiry-attribution";
+import { PhoneField } from "./phone-field";
+import { isAcceptableUkPhone } from "../lib/uk-phone";
 import { onEnquiryIntent, type EnquiryIntent } from "./enquiry-actions";
 import { useEffect, useState, type FormEvent } from "react";
 
@@ -19,6 +21,7 @@ export function HomeEnquiryForm() {
  const [intent, setIntent] = useState<EnquiryIntent>("quote");
  const [name, setName] = useState("");
  const [email, setEmail] = useState("");
+ const [phone, setPhone] = useState("");
  const [postcode, setPostcode] = useState("");
  const [material, setMaterial] = useState("Not sure yet");
  const [size, setSize] = useState("Not sure yet");
@@ -26,7 +29,7 @@ export function HomeEnquiryForm() {
  const [files, setFiles] = useState<File[]>([]);
  const [consent, setConsent] = useState(false);
  const [error, setError] = useState("");
- const [invalid, setInvalid] = useState({ name: false, email: false, postcode: false, consent: false });
+ const [invalid, setInvalid] = useState({ name: false, email: false, phone: false, postcode: false, consent: false });
  const [submitting, setSubmitting] = useState(false);
  const [submitted, setSubmitted] = useState(false);
 
@@ -39,12 +42,17 @@ export function HomeEnquiryForm() {
   const next = {
    name: !name.trim(),
    email: !EMAIL.test(email.trim()),
+   phone: !isAcceptableUkPhone(phone),
    postcode: !UK_POSTCODE.test(postcode.trim()),
    consent: !consent,
   };
   setInvalid(next);
   if (next.name || next.email) {
    setError("Please add your name and a valid email address.");
+   return;
+  }
+  if (next.phone) {
+   setError("Please add a UK phone number, with the area code. Spaces are fine.");
    return;
   }
   if (next.postcode) {
@@ -71,6 +79,7 @@ export function HomeEnquiryForm() {
    existingQuote: hasQuote ? details.trim() : "",
    name: name.trim(),
    email: email.trim(),
+   phone: phone.trim(),
    bestTime: "",
    notes: hasQuote
     ? `Homepage quote check. ${details.trim()}`.trim()
@@ -113,6 +122,7 @@ export function HomeEnquiryForm() {
     <label>Your name<input value={name} onChange={(e) => setName(e.target.value)} placeholder="Jane Smith" autoComplete="name" required aria-invalid={invalid.name} /></label>
     <label>Email<input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@email.com" autoComplete="email" required aria-invalid={invalid.email} /></label>
    </div>
+   <PhoneField value={phone} onChange={setPhone} invalid={invalid.phone} />
    <label>Project postcode<input value={postcode} onChange={(e) => setPostcode(e.target.value)} placeholder="e.g. B68 8AB" autoComplete="postal-code" required aria-invalid={invalid.postcode} /></label>
    {intent === "none" && <div className="form-row">
     <label>Material interest<select value={material} onChange={(e) => setMaterial(e.target.value)}>{materials.map((option) => <option key={option}>{option}</option>)}</select></label>
