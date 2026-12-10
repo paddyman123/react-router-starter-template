@@ -4,7 +4,7 @@ declare global {
  interface Window { gtag?: (...args: unknown[]) => void; }
 }
 
-export type EnquiryForm = "match_wizard" | "quick_quote_check" | "check_my_quote" | "no_quote" | "home";
+export type EnquiryForm = "match_wizard" | "quick_quote_check" | "check_my_quote" | "no_quote" | "home" | "kitchen_design_help";
 
 type EnquiryEvent = {
  form: EnquiryForm;

@@ -69,6 +69,57 @@ function takenFiles(form, field, kind) {
 function readable(value) { if (Array.isArray(value)) return value.map(v => typeof v === "object" ? JSON.stringify(v) : String(v)).join(", "); if (value && typeof value === "object") return Object.entries(value).map(([k,v])=>`${k}: ${Array.isArray(v)?v.join(", "):String(v)}`).join(" | "); return value; }
 function escapeHtml(value) { return clean(readable(value), 5000).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#039;"); }
 
+async function emailDesignEnquiry(env, { data, name, email, phone, postcode, files }) {
+  if (!env.EMAIL || typeof env.EMAIL.send !== "function") {
+    return { emailSent: false, emailError: "Email binding is not configured." };
+  }
+  const lines = [
+    "Kitchen design help enquiry",
+    "",
+    `Name: ${name}`,
+    `Email: ${email}`,
+    `Phone: ${phone || "—"}`,
+    `Postcode: ${postcode}`,
+    `Stage: ${data.projectStage || "—"}`,
+    `Notes: ${data.notes || "—"}`,
+    `Page: ${data.page || "—"}`,
+    "",
+    "Files:",
+    ...(files.length ? files.map((item) => `- ${item.kind}: ${item.file.name || "upload"}`) : ["- none"]),
+  ];
+  const attachments = [];
+  const totalBytes = files.reduce((total, item) => total + item.file.size, 0);
+  if (totalBytes > 0 && totalBytes <= 20 * 1024 * 1024) {
+    for (const item of files) {
+      attachments.push({
+        content: await item.file.arrayBuffer(),
+        filename: item.file.name || "upload",
+        type: item.file.type || "application/octet-stream",
+        disposition: "attachment",
+      });
+    }
+  } else if (totalBytes > 20 * 1024 * 1024) {
+    lines.push("", "The files were too large to attach to this email. They are on the Pipedrive lead.");
+  }
+  try {
+    const result = await env.EMAIL.send({
+      to: "enquiries@stonematch.co.uk",
+      from: { email: "enquiries@stonematch.co.uk", name: "StoneMatch website" },
+      replyTo: { email, name },
+      subject: `Design help - ${name} - ${postcode}`,
+      text: lines.join("\n"),
+      html: `<p>${lines.map((line) => escapeHtml(line) || "&nbsp;").join("<br>")}</p>`,
+      attachments,
+    });
+    return { emailSent: true, emailError: result?.messageId ? "" : "" };
+  } catch (error) {
+    const code = error?.code || "";
+    const message = error?.message || "Email failed";
+    console.error(JSON.stringify({ event: "StoneMatch design email failed", code, message }));
+    return { emailSent: false, emailError: String(code || message).slice(0, 180) };
+  }
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url), origin = request.headers.get("Origin") || "";
@@ -123,7 +174,18 @@ export default {
         await requestPipedrive(apiBase, `/api/v2/persons/${personId}`, token, { method: "PATCH", body: JSON.stringify({ phones: [{ value: phone, primary: true, label: "mobile" }] }) });
       }
       if (!personId) throw new Error("Pipedrive did not return a person ID.");
-      const leadResult = await requestPipedrive(apiBase, "/api/v1/leads", token, { method: "POST", body: JSON.stringify({ title: `StoneMatch - ${name} - ${postcode}`, person_id: personId }) });
+      const designHelp = data.page === "kitchen-design-help";
+      const leadBody = { title: designHelp ? `Design help - ${name} - ${postcode}` : `StoneMatch - ${name} - ${postcode}`, person_id: personId };
+      if (designHelp) {
+        try {
+          const labels = await requestPipedrive(apiBase, "/api/v1/leadLabels", token, { method: "GET" });
+          const match = (labels?.data || []).find((label) => /design/i.test(label?.name || ""));
+          if (match?.id) leadBody.label_ids = [match.id];
+        } catch (error) {
+          console.error(JSON.stringify({ event: "StoneMatch lead label lookup failed", message: error?.message || "Unknown error" }));
+        }
+      }
+      const leadResult = await requestPipedrive(apiBase, "/api/v1/leads", token, { method: "POST", body: JSON.stringify(leadBody) });
       const leadId = leadResult?.data?.id; if (!leadId) throw new Error("Pipedrive did not return a lead ID.");
 
       const uploadedFiles = [];
@@ -138,6 +200,7 @@ export default {
       }
       const namesFor = (kind) => uploadedFiles.filter((item) => item.kind === kind).map((item) => item.name).join(", ");
       const fields = [
+        ["Enquiry type", designHelp ? "Design help" : "Worktop enquiry"],["Project stage", data.projectStage],
         ["Project postcode", data.postcode],["Project type", data.projectType],["Material", data.material],["Style / colour", data.style],["Budget", data.budget],["Timescale", data.timescale],
         ["Measurements / plans", data.measurements],["Existing quote", data.existingQuote],["Phone", phone],["Best time to call", data.bestTime],
         ["Kitchen plan files", namesFor("Kitchen plan")],
@@ -159,7 +222,14 @@ export default {
           console.error(JSON.stringify({ event: "StoneMatch phone read-back failed", message: error?.message || "Unknown error" }));
         }
       }
-      return json({ ok: true, leadId, personId, phoneAttached, filesUploaded: uploadedFiles.length, uploadedFiles }, 201, origin);
+      let emailSent = false;
+      let emailError = "";
+      if (designHelp) {
+        const emailed = await emailDesignEnquiry(env, { data, name, email, phone, postcode, files });
+        emailSent = emailed.emailSent;
+        emailError = emailed.emailError || "";
+      }
+      return json({ ok: true, leadId, personId, phoneAttached, filesUploaded: uploadedFiles.length, uploadedFiles, emailSent, emailError }, 201, origin);
     } catch (error) {
       console.error(JSON.stringify({ event: "StoneMatch Pipedrive submission failed", message: error?.message || "Unknown error", pipedrive: error?.pipedrive || null }));
       return json({ ok: false, error: "We couldn't save your enquiry right now. Please try again." }, 502, origin);

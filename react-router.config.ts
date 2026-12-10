@@ -13,6 +13,7 @@ export default {
   "/",
   "/check-my-quote",
   "/no-quote",
+  "/kitchen-design-help",
   "/quote-check",
   "/how-it-works",
   "/why-stonematch",

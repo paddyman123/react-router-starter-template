@@ -22,6 +22,7 @@ export function LeadFileInput({ label, help, files, onFiles, invalid = false }: 
    onFiles(next, "");
   }} />
   <small>{help}</small>
+  {label === "Your kitchen plan" && <a className="plan-help-link" href="/kitchen-design-help/">No plan yet? Get help with your kitchen design</a>}
   {files.length > 0 && <strong>{files.length} {files.length === 1 ? "file" : "files"} ready: {files.map((file) => file.name).join(", ")}</strong>}
  </label>;
 }
