@@ -53,6 +53,19 @@ function nationalPhoneDigits(value) {
   if (digits.startsWith("0")) digits = digits.slice(1);
   return digits;
 }
+const MAX_FILE_BYTES = 10 * 1024 * 1024;
+const MAX_TOTAL_BYTES = 40 * 1024 * 1024;
+const MAX_FILE_COUNT = 8;
+const ALLOWED_FILE_TYPES = new Set(["application/pdf","image/jpeg","image/jpg","image/png","image/webp","image/heic","image/heif","image/heic-sequence","image/heif-sequence"]);
+function fileAllowed(file) {
+  const type = String(file.type || "").toLowerCase();
+  const name = String(file.name || "").toLowerCase();
+  if (ALLOWED_FILE_TYPES.has(type)) return true;
+  return (type === "" || type === "application/octet-stream") && /\.(pdf|jpe?g|png|webp|heic|heif)$/.test(name);
+}
+function takenFiles(form, field, kind) {
+  return form.getAll(field).filter((value) => value instanceof File && value.size > 0).map((file) => ({ file, kind }));
+}
 function readable(value) { if (Array.isArray(value)) return value.map(v => typeof v === "object" ? JSON.stringify(v) : String(v)).join(", "); if (value && typeof value === "object") return Object.entries(value).map(([k,v])=>`${k}: ${Array.isArray(v)?v.join(", "):String(v)}`).join(" | "); return value; }
 function escapeHtml(value) { return clean(readable(value), 5000).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#039;"); }
 
@@ -72,12 +85,13 @@ export default {
         const form = await request.formData();
         const raw = form.get("data");
         data = JSON.parse(typeof raw === "string" ? raw : "{}");
-        files = form.getAll("files").filter(v => v instanceof File && v.size > 0);
+        files = [...takenFiles(form, "plans", "Kitchen plan"), ...takenFiles(form, "quotes", "Quote"), ...takenFiles(form, "files", "File")];
       } else data = await request.json();
     } catch { return json({ ok: false, error: "Invalid request" }, 400, origin); }
-    if (files.length > 5 || files.some(f => f.size > 10 * 1024 * 1024)) return json({ ok: false, error: "Please upload no more than 5 files, with each file under 10MB." }, 400, origin);
-    const allowedTypes = new Set(["application/pdf","image/jpeg","image/png","image/webp"]);
-    if (files.some(f => !allowedTypes.has(f.type))) return json({ ok: false, error: "Uploads must be PDF, JPG, PNG or WEBP files." }, 400, origin);
+    const totalBytes = files.reduce((total, item) => total + item.file.size, 0);
+    if (files.length > MAX_FILE_COUNT || totalBytes > MAX_TOTAL_BYTES) return json({ ok: false, error: "Please send no more than 8 files, and no more than 40MB in total." }, 400, origin);
+    if (files.some((item) => item.file.size > MAX_FILE_BYTES)) return json({ ok: false, error: "Each file must be under 10MB." }, 400, origin);
+    if (files.some((item) => !fileAllowed(item.file))) return json({ ok: false, error: "Uploads must be PDF, JPG, PNG, WEBP or HEIC files." }, 400, origin);
     const name = clean(data.name, 160), email = clean(data.email, 254).toLowerCase(), phone = clean(data.phone, 80), postcode = clean(data.postcode, 20).toUpperCase();
     // Phone is the customer's number from the form. It is not required here so an older cached page can still send a lead.
     if (!name || !email || !postcode) return json({ ok: false, error: "Name, email and postcode are required." }, 400, origin);
@@ -112,9 +126,23 @@ export default {
       const leadResult = await requestPipedrive(apiBase, "/api/v1/leads", token, { method: "POST", body: JSON.stringify({ title: `StoneMatch - ${name} - ${postcode}`, person_id: personId }) });
       const leadId = leadResult?.data?.id; if (!leadId) throw new Error("Pipedrive did not return a lead ID.");
 
+      const uploadedFiles = [];
+      for (const item of files) {
+        const filename = item.file.name || "upload";
+        const upload = new FormData();
+        upload.append("file", item.file, filename);
+        upload.append("lead_id", String(leadId));
+        const saved = await requestPipedrive(apiBase, "/api/v1/files", token, { method: "POST", body: upload });
+        if (!saved?.data?.id) throw new Error(`Pipedrive did not attach ${filename}.`);
+        uploadedFiles.push({ name: filename, kind: item.kind, id: saved.data.id });
+      }
+      const namesFor = (kind) => uploadedFiles.filter((item) => item.kind === kind).map((item) => item.name).join(", ");
       const fields = [
         ["Project postcode", data.postcode],["Project type", data.projectType],["Material", data.material],["Style / colour", data.style],["Budget", data.budget],["Timescale", data.timescale],
         ["Measurements / plans", data.measurements],["Existing quote", data.existingQuote],["Phone", phone],["Best time to call", data.bestTime],
+        ["Kitchen plan files", namesFor("Kitchen plan")],
+        ["Quote files", namesFor("Quote")],
+        ["Other files", namesFor("File")],
         ["StoneMatch shortlist", data.shortlist],["Matcher primary recommendation", data.primaryMaterial || data.recommendedMaterial],["Matcher secondary recommendation", data.secondaryMaterial],
         ["Matcher answers", data.matcherAnswers || data.answers],["Preferred edge detail", data.edgeDetail],["Build-up / fabrication preference", data.fabrication],["Enquiry page", data.page],["Lead source", data.attribution?.source],["Marketing medium", data.attribution?.medium],["Campaign", data.attribution?.campaign],["Ad / content", data.attribution?.content],["Search term", data.attribution?.term],["Landing page", data.attribution?.landingPage],["Referrer", data.attribution?.referrer],["Other notes", data.notes]
       ];
@@ -131,13 +159,7 @@ export default {
           console.error(JSON.stringify({ event: "StoneMatch phone read-back failed", message: error?.message || "Unknown error" }));
         }
       }
-      for (const file of files) {
-        const upload = new FormData();
-        upload.append("file", file, file.name);
-        upload.append("lead_id", String(leadId));
-        await requestPipedrive(apiBase, "/api/v1/files", token, { method: "POST", body: upload });
-      }
-      return json({ ok: true, leadId, personId, phoneAttached, filesUploaded: files.length }, 201, origin);
+      return json({ ok: true, leadId, personId, phoneAttached, filesUploaded: uploadedFiles.length, uploadedFiles }, 201, origin);
     } catch (error) {
       console.error(JSON.stringify({ event: "StoneMatch Pipedrive submission failed", message: error?.message || "Unknown error", pipedrive: error?.pipedrive || null }));
       return json({ ok: false, error: "We couldn't save your enquiry right now. Please try again." }, 502, origin);

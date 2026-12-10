@@ -1,5 +1,7 @@
 import { trackAcceptedEnquiry, trackGoogleAdsLeadConversion, useFormStart } from "../lib/enquiry-analytics";
 import { getEnquiryAttribution } from "../lib/enquiry-attribution";
+import { LeadFileInput } from "./lead-file-input";
+import { PLAN_MISSING, QUOTE_MISSING, leadFileProblem } from "../lib/lead-files";
 import { PhoneField } from "./phone-field";
 import { isAcceptableUkPhone } from "../lib/uk-phone";
 import { onEnquiryIntent, type EnquiryIntent } from "./enquiry-actions";
@@ -26,7 +28,8 @@ export function HomeEnquiryForm() {
  const [material, setMaterial] = useState("Not sure yet");
  const [size, setSize] = useState("Not sure yet");
  const [details, setDetails] = useState("");
- const [files, setFiles] = useState<File[]>([]);
+ const [planFiles, setPlanFiles] = useState<File[]>([]);
+ const [quoteFiles, setQuoteFiles] = useState<File[]>([]);
  const [consent, setConsent] = useState(false);
  const [error, setError] = useState("");
  const [invalid, setInvalid] = useState({ name: false, email: false, phone: false, postcode: false, consent: false });
@@ -63,9 +66,23 @@ export function HomeEnquiryForm() {
    setError("Please confirm that StoneMatch may use these details to deal with your enquiry.");
    return;
   }
+  const hasQuote = intent === "quote";
+  const chosen = hasQuote ? [...planFiles, ...quoteFiles] : planFiles;
+  const fileProblem = leadFileProblem(chosen);
+  if (planFiles.length === 0) {
+   setError(PLAN_MISSING);
+   return;
+  }
+  if (hasQuote && quoteFiles.length === 0) {
+   setError(QUOTE_MISSING);
+   return;
+  }
+  if (fileProblem) {
+   setError(fileProblem);
+   return;
+  }
   setError("");
   setSubmitting(true);
-  const hasQuote = intent === "quote";
   const payload = {
    attribution,
    page: "home",
@@ -88,17 +105,18 @@ export function HomeEnquiryForm() {
   try {
    const body = new FormData();
    body.append("data", JSON.stringify(payload));
-   if (hasQuote) files.forEach((file) => body.append("files", file));
+   planFiles.forEach((file) => body.append("plans", file));
+   if (hasQuote) quoteFiles.forEach((file) => body.append("quotes", file));
    const response = await fetch(LEAD_API, { method: "POST", body });
    const result = await response.json().catch(() => ({}));
    if (!response.ok || !result.ok) throw new Error(result.error || "Submission failed");
    window.fbq?.("track", "Lead", {
     content_name: hasQuote ? "StoneMatch homepage quote check" : "StoneMatch homepage no quote",
     content_category: hasQuote ? "Existing worktop quote" : "Kitchen without a quote",
-    has_upload: hasQuote && files.length > 0,
+    has_upload: planFiles.length + (hasQuote ? quoteFiles.length : 0) > 0,
     has_existing_quote: hasQuote,
    });
-   trackAcceptedEnquiry({ form: "home", hasUpload: hasQuote && files.length > 0 });
+   trackAcceptedEnquiry({ form: "home", hasUpload: true });
    trackGoogleAdsLeadConversion();
    setSubmitted(true);
   } catch {
@@ -128,21 +146,11 @@ export function HomeEnquiryForm() {
     <label>Material interest<select value={material} onChange={(e) => setMaterial(e.target.value)}>{materials.map((option) => <option key={option}>{option}</option>)}</select></label>
     <label>Rough size<select value={size} onChange={(e) => setSize(e.target.value)}>{runs.map((option) => <option key={option}>{option}</option>)}</select></label>
    </div>}
-   {intent === "quote" && <details className="optional-details">
-    <summary>Add the quote or a photo <small>(optional)</small></summary>
-    <label><span>Anything useful from the quote</span><textarea rows={3} value={details} onChange={(e) => setDetails(e.target.value)} placeholder="Who quoted you, the material, or what wasn't clear." /></label>
-    <label className="upload-field"><span>Upload <small>(optional)</small></span><input type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp" onChange={(e) => {
-     const next = Array.from(e.target.files || []).slice(0, 5);
-     if (next.some((file) => file.size > 10 * 1024 * 1024)) {
-      setError("Each upload must be under 10MB.");
-      e.target.value = "";
-      setFiles([]);
-      return;
-     }
-     setError("");
-     setFiles(next);
-    }} /><small>PDF, JPG, PNG or WEBP · up to 5 files · 10MB each. You can send this without a file.</small>{files.length > 0 && <strong>{files.length} {files.length === 1 ? "file" : "files"} ready to send</strong>}</label>
-   </details>}
+   <LeadFileInput label="Your kitchen plan" help="A drawing, sketch with measurements or a photo of your plan is fine" files={planFiles} invalid={error === PLAN_MISSING} onFiles={(next, message) => { setPlanFiles(next); setError(message); }} />
+   {intent === "quote" && <>
+    <LeadFileInput label="Your quote(s)" help="Upload every quote you have, a photo or PDF is fine" files={quoteFiles} invalid={error === QUOTE_MISSING} onFiles={(next, message) => { setQuoteFiles(next); setError(message); }} />
+    <label><span>Anything useful from the quote <small>(optional)</small></span><textarea rows={3} value={details} onChange={(e) => setDetails(e.target.value)} placeholder="Who quoted you, the material, or what wasn't clear." /></label>
+   </>}
    <label className="consent"><input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} aria-invalid={invalid.consent} /><span>I agree that StoneMatch can use my details to respond to this enquiry and, where needed, share relevant project information with suitable suppliers to obtain options. See the <a href="/privacy/">Privacy Notice</a>.</span></label>
   </section>
   {error && <p className="wizard-error" role="alert">{error}</p>}

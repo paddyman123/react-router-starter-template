@@ -1,3 +1,5 @@
+import { LeadFileInput } from "./lead-file-input";
+import { PLAN_MISSING, QUOTE_MISSING, leadFileProblem } from "../lib/lead-files";
 import { PhoneField } from "./phone-field";
 import { isAcceptableUkPhone } from "../lib/uk-phone";
 import { trackAcceptedEnquiry, trackGoogleAdsLeadConversion, useFormStart } from "../lib/enquiry-analytics";
@@ -20,7 +22,8 @@ export function QuoteCheckForm() {
  const [quotedBy, setQuotedBy] = useState("");
  const [price, setPrice] = useState("");
  const [notes, setNotes] = useState("");
- const [files, setFiles] = useState<File[]>([]);
+ const [planFiles, setPlanFiles] = useState<File[]>([]);
+ const [quoteFiles, setQuoteFiles] = useState<File[]>([]);
  const [name, setName] = useState("");
  const [email, setEmail] = useState("");
  const [phone, setPhone] = useState("");
@@ -50,6 +53,19 @@ export function QuoteCheckForm() {
    setError("Please confirm that StoneMatch may use these details to deal with your enquiry.");
    return;
   }
+  if (planFiles.length === 0) {
+   setError(PLAN_MISSING);
+   return;
+  }
+  if (quoteFiles.length === 0) {
+   setError(QUOTE_MISSING);
+   return;
+  }
+  const fileProblem = leadFileProblem([...planFiles, ...quoteFiles]);
+  if (fileProblem) {
+   setError(fileProblem);
+   return;
+  }
   setError("");
   setSubmitting(true);
   const quoteParts = [
@@ -76,17 +92,18 @@ export function QuoteCheckForm() {
   try {
    const body = new FormData();
    body.append("data", JSON.stringify(payload));
-   files.forEach((file) => body.append("files", file));
+   planFiles.forEach((file) => body.append("plans", file));
+   quoteFiles.forEach((file) => body.append("quotes", file));
    const response = await fetch(LEAD_API, { method: "POST", body });
    const result = await response.json().catch(() => ({}));
    if (!response.ok || !result.ok) throw new Error(result.error || "Submission failed");
    window.fbq?.("track", "Lead", {
     content_name: "StoneMatch quote check",
     content_category: "Existing worktop quote",
-    has_upload: files.length > 0,
+    has_upload: true,
     has_existing_quote: true,
    });
-   trackAcceptedEnquiry({ form: "check_my_quote", hasUpload: files.length > 0 });
+   trackAcceptedEnquiry({ form: "check_my_quote", hasUpload: true });
    trackGoogleAdsLeadConversion();
    setSubmitted(true);
   } catch {
@@ -105,31 +122,22 @@ export function QuoteCheckForm() {
   <section className="wizard-step">
    <p className="eyebrow dark">For a quote you already hold</p>
    <h3>Send it before it becomes a deposit.</h3>
-   <p className="wizard-copy">Your name, email and postcode are enough to start. A photo or a few details help if you have them. You can also email the quote to enquiries@stonematch.co.uk.</p>
+   <p className="wizard-copy">Add your kitchen plan and every quote you have. A photo or PDF is fine. Extra details help if you have them, or you can email copies to enquiries@stonematch.co.uk.</p>
    <div className="form-row">
     <label>Your name<input value={name} onChange={(e) => setName(e.target.value)} placeholder="First and last name" autoComplete="name" required aria-invalid={Boolean(error) && !name.trim()} /></label>
     <label>Email<input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@email.com" autoComplete="email" required aria-invalid={Boolean(error) && !email.trim()} /></label>
    </div>
    <PhoneField value={phone} onChange={setPhone} invalid={Boolean(error) && !isAcceptableUkPhone(phone)} />
    <label>Project postcode<input value={postcode} onChange={(e) => setPostcode(e.target.value)} placeholder="e.g. B68 8AB" autoComplete="postal-code" required aria-invalid={Boolean(error) && !postcode.trim()} /></label>
+   <LeadFileInput label="Your kitchen plan" help="A drawing, sketch with measurements or a photo of your plan is fine" files={planFiles} invalid={error === PLAN_MISSING} onFiles={(next, message) => { setPlanFiles(next); setError(message); }} />
+   <LeadFileInput label="Your quote(s)" help="Upload every quote you have, a photo or PDF is fine" files={quoteFiles} invalid={error === QUOTE_MISSING} onFiles={(next, message) => { setQuoteFiles(next); setError(message); }} />
    <details className="optional-details">
-   <summary>Add the quote or extra details <small>(optional)</small></summary>
+   <summary>Add extra details <small>(optional)</small></summary>
    <div className="form-row">
     <label><span>Who the quote is from <small>(optional)</small></span><input value={quotedBy} onChange={(e) => setQuotedBy(e.target.value)} placeholder="Kitchen retailer or factory-direct fabricator" /></label>
     <label><span>Quoted price <small>(optional)</small></span><input value={price} onChange={(e) => setPrice(e.target.value)} placeholder="The total written on the quote" autoComplete="off" /></label>
    </div>
    <label><span>Details <small>(optional)</small></span><textarea rows={4} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Material, thickness, edges, cut-outs, and anything that wasn't clear." /></label>
-   <label className="upload-field"><span>Upload your quote <small>(optional)</small></span><input type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp" onChange={(e) => {
-    const next = Array.from(e.target.files || []).slice(0, 5);
-    if (next.some((file) => file.size > 10 * 1024 * 1024)) {
-     setError("Each upload must be under 10MB.");
-     e.target.value = "";
-     setFiles([]);
-     return;
-    }
-    setError("");
-    setFiles(next);
-   }} /><small>PDF, JPG, PNG or WEBP · up to 5 files · 10MB each. The check works without a file.</small>{files.length > 0 && <strong>{files.length} {files.length === 1 ? "file" : "files"} ready to send</strong>}</label>
    </details>
    <label className="consent"><input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} /><span>I agree that StoneMatch can use my details to respond to this enquiry and, where needed, share relevant project information with suitable suppliers to obtain options. See the <a href="/privacy/">Privacy Notice</a>.</span></label>
   </section>
