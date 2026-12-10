@@ -48,6 +48,7 @@
 .mobile-enquiry-bar{display:none}
 .wizard input[aria-invalid="true"],.wizard textarea[aria-invalid="true"]{border-color:#8a3b32}
 .wizard label .field-help{display:block;margin-top:6px;font-weight:500;color:var(--muted);font-size:12px;line-height:1.4}
+.plan-help-link{display:inline-block;margin-top:8px;color:#6f5528;font-weight:650;font-size:13px}
 .home-form .wizard-actions{display:block}
 .home-form .wizard-actions .button{width:100%}
 .hero-actions.equal{align-items:stretch}

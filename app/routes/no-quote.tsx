@@ -36,7 +36,7 @@ export default function NoQuote() {
 
   <footer className="landing-footer"><div className="shell">
    <p>StoneMatch · <a href="mailto:enquiries@stonematch.co.uk">enquiries@stonematch.co.uk</a></p>
-   <p><a href="/check-my-quote/">Check a quote you already hold</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/">StoneMatch home</a></p>
+   <p><a href="/kitchen-design-help/">Kitchen design help</a> · <a href="/check-my-quote/">Check a quote you already hold</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/">StoneMatch home</a></p>
    <p className="legal-note">StoneMatch is a trading name of Deakin Surfaces Limited. Registered in England and Wales. Company number 17413451.</p>
   </div></footer>
  </main>;

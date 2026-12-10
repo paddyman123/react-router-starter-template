@@ -8,6 +8,11 @@
   "observability": {
     "enabled": true
   },
+  "send_email": [
+    {
+      "name": "EMAIL"
+    }
+  ],
   "secrets_store_secrets": [
     {
       "binding": "Pipedrive",
