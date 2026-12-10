@@ -1,3 +1,5 @@
+import { PhoneField } from "./phone-field";
+import { isAcceptableUkPhone } from "../lib/uk-phone";
 import { trackAcceptedEnquiry, trackGoogleAdsLeadConversion, useFormStart } from "../lib/enquiry-analytics";
 import { getEnquiryAttribution } from "../lib/enquiry-attribution";
 import { useEffect, useState, type FormEvent } from "react";
@@ -23,6 +25,7 @@ export function NoQuoteForm() {
  const [timing, setTiming] = useState("Not sure yet");
  const [name, setName] = useState("");
  const [email, setEmail] = useState("");
+ const [phone, setPhone] = useState("");
  const [consent, setConsent] = useState(false);
  const [error, setError] = useState("");
  const [submitting, setSubmitting] = useState(false);
@@ -35,6 +38,10 @@ export function NoQuoteForm() {
   if (submitting) return;
   if (!name.trim() || !EMAIL.test(email.trim())) {
    setError("Please add your name and a valid email address.");
+   return;
+  }
+  if (!isAcceptableUkPhone(phone)) {
+   setError("Please add a UK phone number, with the area code. Spaces are fine.");
    return;
   }
   if (!UK_POSTCODE.test(postcode.trim())) {
@@ -60,6 +67,7 @@ export function NoQuoteForm() {
    existingQuote: "",
    name: name.trim(),
    email: email.trim(),
+   phone: phone.trim(),
    bestTime: "",
    notes: `No quote yet from /no-quote/. Material interest: ${material}. Rough size: ${size}. Timing: ${timing}.`,
   };
@@ -99,6 +107,7 @@ export function NoQuoteForm() {
     <label>Your name<input value={name} onChange={(e) => setName(e.target.value)} placeholder="First and last name" autoComplete="name" required aria-invalid={Boolean(error) && !name.trim()} /></label>
     <label>Email<input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@email.com" autoComplete="email" required aria-invalid={Boolean(error) && !email.trim()} /></label>
    </div>
+   <PhoneField value={phone} onChange={setPhone} invalid={Boolean(error) && !isAcceptableUkPhone(phone)} />
    <label>Project postcode<input value={postcode} onChange={(e) => setPostcode(e.target.value)} placeholder="e.g. B68 8AB" autoComplete="postal-code" required aria-invalid={Boolean(error) && !postcode.trim()} /></label>
    <div className="form-row">
     <label>Material interest<select value={material} onChange={(e) => setMaterial(e.target.value)}>{materials.map((option) => <option key={option}>{option}</option>)}</select></label>
