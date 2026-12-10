@@ -1,3 +1,5 @@
+import { LeadFileInput } from "./lead-file-input";
+import { PLAN_MISSING, leadFileProblem } from "../lib/lead-files";
 import { PhoneField } from "./phone-field";
 import { isAcceptableUkPhone } from "../lib/uk-phone";
 import { trackAcceptedEnquiry, trackGoogleAdsLeadConversion, useFormStart } from "../lib/enquiry-analytics";
@@ -23,6 +25,7 @@ export function NoQuoteForm() {
  const [material, setMaterial] = useState("Not sure yet");
  const [size, setSize] = useState("Not sure yet");
  const [timing, setTiming] = useState("Not sure yet");
+ const [planFiles, setPlanFiles] = useState<File[]>([]);
  const [name, setName] = useState("");
  const [email, setEmail] = useState("");
  const [phone, setPhone] = useState("");
@@ -52,6 +55,15 @@ export function NoQuoteForm() {
    setError("Please confirm that StoneMatch may use these details to deal with your enquiry.");
    return;
   }
+  if (planFiles.length === 0) {
+   setError(PLAN_MISSING);
+   return;
+  }
+  const fileProblem = leadFileProblem(planFiles);
+  if (fileProblem) {
+   setError(fileProblem);
+   return;
+  }
   setError("");
   setSubmitting(true);
   const payload = {
@@ -74,16 +86,17 @@ export function NoQuoteForm() {
   try {
    const body = new FormData();
    body.append("data", JSON.stringify(payload));
+   planFiles.forEach((file) => body.append("plans", file));
    const response = await fetch(LEAD_API, { method: "POST", body });
    const result = await response.json().catch(() => ({}));
    if (!response.ok || !result.ok) throw new Error(result.error || "Submission failed");
    window.fbq?.("track", "Lead", {
     content_name: "StoneMatch no quote yet",
     content_category: "Kitchen without a quote",
-    has_upload: false,
+    has_upload: true,
     has_existing_quote: false,
    });
-   trackAcceptedEnquiry({ form: "no_quote", hasUpload: false });
+   trackAcceptedEnquiry({ form: "no_quote", hasUpload: true });
    trackGoogleAdsLeadConversion();
    setSubmitted(true);
   } catch {
@@ -102,7 +115,7 @@ export function NoQuoteForm() {
   <section className="wizard-step">
    <p className="eyebrow dark">A short note is enough</p>
    <h3>Tell us about the kitchen.</h3>
-   <p className="wizard-copy">Name, email and postcode are enough. Material and size help if you already know them. "Not sure yet" is fine.</p>
+   <p className="wizard-copy">Name, email, phone and a kitchen plan are enough to start. Material and size help if you already know them. "Not sure yet" is fine.</p>
    <div className="form-row">
     <label>Your name<input value={name} onChange={(e) => setName(e.target.value)} placeholder="First and last name" autoComplete="name" required aria-invalid={Boolean(error) && !name.trim()} /></label>
     <label>Email<input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@email.com" autoComplete="email" required aria-invalid={Boolean(error) && !email.trim()} /></label>
@@ -114,6 +127,7 @@ export function NoQuoteForm() {
     <label>Rough size<select value={size} onChange={(e) => setSize(e.target.value)}>{runs.map((option) => <option key={option}>{option}</option>)}</select></label>
    </div>
    <label>Timing<select value={timing} onChange={(e) => setTiming(e.target.value)}>{timings.map((option) => <option key={option}>{option}</option>)}</select></label>
+   <LeadFileInput label="Your kitchen plan" help="A drawing, sketch with measurements or a photo of your plan is fine" files={planFiles} invalid={error === PLAN_MISSING} onFiles={(next, message) => { setPlanFiles(next); setError(message); }} />
    <label className="consent"><input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} /><span>I agree that StoneMatch can use my details to respond to this enquiry and, where needed, share relevant project information with suitable suppliers to obtain options. See the <a href="/privacy/">Privacy Notice</a>.</span></label>
   </section>
   {error && <p className="wizard-error" role="alert">{error}</p>}
