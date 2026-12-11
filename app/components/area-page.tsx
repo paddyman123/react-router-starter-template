@@ -1,4 +1,5 @@
 import { EnquiryActions } from "./enquiry-actions";
+import { RecentInstallations } from "./installations";
 import { Page } from "./site-shell";
 import type { CoverageArea } from "../data/coverage-areas";
 
@@ -70,6 +71,7 @@ export function AreaPage({ area }: { area: CoverageArea }) {
    <h2>Before you send the {area.name} kitchen.</h2>
    <div className="quote-faq">{area.faqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div>
   </div></section>
+  <RecentInstallations areaSlug={area.slug} surface="light" />
   <section className="section dark-section"><div className="shell split">
    <div><p className="eyebrow">Your kitchen</p><h2>Send the plan,<br/><em>or the quote you hold.</em></h2></div>
    <div className="reason-copy">
