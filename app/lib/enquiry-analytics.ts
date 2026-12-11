@@ -1,7 +1,11 @@
-import { useCallback, useRef } from "react";
+import { useCallback } from "react";
 
 declare global {
- interface Window { gtag?: (...args: unknown[]) => void; }
+ interface Window {
+  gtag?: (...args: unknown[]) => void;
+  __smFormStarted?: Record<string, boolean>;
+  __smFormView?: { path: string; id: number };
+ }
 }
 
 export type EnquiryForm = "match_wizard" | "quick_quote_check" | "check_my_quote" | "no_quote" | "home" | "kitchen_design_help";
@@ -62,17 +66,33 @@ export function trackCtaClick(location: string, label: string): void {
  } catch { /* A blocked tag must not stop the link. */ }
 }
 
-// First interaction with a form, once for this page view. A remount is a new page view.
+// Once per form for this page view. A later visit to the same path can fire again.
+function formStartKey(form: string) {
+ const state = window.__smFormView || (window.__smFormView = { path: window.location.pathname, id: 1 });
+ if (state.path !== window.location.pathname) {
+  state.path = window.location.pathname;
+  state.id += 1;
+ }
+ return `${state.id}|${form}`;
+}
+
+// Shared with the early listener in root.tsx so a tap before hydration still counts once.
+export function trackFormStart(form: EnquiryForm) {
+ if (typeof window === "undefined" || typeof window.gtag !== "function") return;
+ const key = formStartKey(form);
+ window.__smFormStarted = window.__smFormStarted || {};
+ if (window.__smFormStarted[key]) return;
+ window.__smFormStarted[key] = true;
+ try {
+  window.gtag("event", "form_start", {
+   send_to: GA4_MEASUREMENT_ID,
+   form_id: form,
+  });
+ } catch {
+  delete window.__smFormStarted[key];
+ }
+}
+
 export function useFormStart(form: EnquiryForm) {
- const sent = useRef(false);
- return useCallback(() => {
-  if (sent.current || typeof window === "undefined") return;
-  sent.current = true;
-  try {
-   window.gtag?.("event", "form_start", {
-    send_to: GA4_MEASUREMENT_ID,
-    form_id: form,
-   });
-  } catch { /* A blocked tag must not affect the form. */ }
- }, [form]);
+ return useCallback(() => { trackFormStart(form); }, [form]);
 }

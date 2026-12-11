@@ -3,7 +3,7 @@
 .trust{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:22px;color:#d9d4c8;font-size:13px}
 #how .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:36px}
 #how .step{background:#fff;border:1px solid #e4ddd0;padding:28px}
-#how .step>span{display:block;color:#92743e;letter-spacing:.14em;font-size:12px;font-weight:750;margin-bottom:12px}
+#how .step>span{display:block;color:#7a5a28;letter-spacing:.14em;font-size:12px;font-weight:750;margin-bottom:12px}
 #how .step h3{font-family:Georgia,serif;font-weight:400;font-size:28px;margin:0 0 10px}
 #how .step p{color:#5c5f58;line-height:1.65;margin:0}
 .hero-support{max-width:680px;color:#d7d2c8;font-size:16px;line-height:1.65;margin:26px 0 0}
@@ -12,7 +12,7 @@
 .case-photo{min-height:360px;border:2px dashed #b99555;background:repeating-linear-gradient(-45deg,#f7f3ea,#f7f3ea 14px,#efe6d4 14px,#efe6d4 28px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px;color:#6e5a32}
 .case-photo strong{letter-spacing:.2em;font-size:12px;text-transform:uppercase}
 .case-photo p{max-width:280px;font-size:14px;line-height:1.55;margin:12px 0 0}
-.case-kicker{margin:0 0 12px;letter-spacing:.16em;text-transform:uppercase;font-size:11px;font-weight:750;color:#92743e}
+.case-kicker{margin:0 0 12px;letter-spacing:.16em;text-transform:uppercase;font-size:11px;font-weight:750;color:#7a5a28}
 .case-copy>p{color:#5c5f58;line-height:1.7}
 .case-figures{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
 .case-figures div{background:#fff;border:1px solid #e4ddd0;padding:16px}
@@ -45,11 +45,11 @@
 .section-ctas .button{min-width:180px}
 .button.quiet.on-dark{color:#fff;border-color:#d5b779;background:transparent}
 .button.quiet.on-dark:hover,.button.quiet.on-dark:focus-visible{border-color:#fff}
-.mobile-enquiry-bar{display:none}
+.mobile-enquiry-bar{display:none}.mobile-enquiry-bar.is-idle{visibility:hidden;pointer-events:none}.wizard-actions+.consent{margin-top:14px}
 .wizard input[aria-invalid="true"],.wizard textarea[aria-invalid="true"]{border-color:#8a3b32}
 .wizard label .field-help{display:block;margin-top:6px;font-weight:500;color:var(--muted);font-size:12px;line-height:1.4}
 .plan-help-link{display:inline-block;margin-top:8px;color:#6f5528;font-weight:650;font-size:13px}
-.form-progress{margin:0 0 14px;letter-spacing:.14em;text-transform:uppercase;font-size:12px;font-weight:750;color:#92743e}
+.form-progress{margin:0 0 14px;letter-spacing:.14em;text-transform:uppercase;font-size:12px;font-weight:750;color:#7a5a28}
 .home-form .wizard-actions{display:block}
 .home-form .wizard-actions .button{width:100%}
 .hero-actions.equal{align-items:stretch}
@@ -99,7 +99,7 @@
 .guide-jumps a:hover,.guide-jumps a:focus-visible{border-color:#b99555;outline:none}
 .guide-steps{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
 .guide-steps article{background:#fff;border:1px solid #e4ddd0;padding:20px 22px}
-.guide-steps span{display:block;color:#92743e;letter-spacing:.14em;font-size:12px;font-weight:750;margin-bottom:10px}
+.guide-steps span{display:block;color:#7a5a28;letter-spacing:.14em;font-size:12px;font-weight:750;margin-bottom:10px}
 .guide-steps h3{font-family:Georgia,serif;font-weight:400;font-size:22px;line-height:1.25;margin:0 0 8px}
 .guide-steps p{margin:0;color:#5c5f58;font-size:14px;line-height:1.6}
 .guide-points{display:grid;gap:14px;margin-top:32px}
@@ -117,7 +117,7 @@
 .quote-checklist ol{list-style:none;margin:0;padding:0;counter-reset:check}
 .quote-checklist li{position:relative;color:#3e413c;line-height:1.55;padding:0 0 0 2em;margin:0 0 12px}
 .quote-checklist li:last-child{margin-bottom:0}
-.quote-checklist li::before{content:counter(check);counter-increment:check;position:absolute;left:0;top:0;color:#92743e;font-weight:700}
+.quote-checklist li::before{content:counter(check);counter-increment:check;position:absolute;left:0;top:0;color:#7a5a28;font-weight:700}
 .quote-checklist-actions{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-top:22px}
 .quote-checklist .button{font-family:inherit}
 .button.quiet{background:transparent;color:#111310;border:1px solid #111310}

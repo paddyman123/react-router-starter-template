@@ -1,5 +1,6 @@
 import { trackCtaClick } from "../lib/enquiry-analytics";
 import { useEffect, useState, type MouseEvent } from "react";
+import { useLocation } from "react-router";
 
 export type EnquiryIntent = "quote" | "none";
 const INTENT_EVENT = "stonematch-intent";
@@ -40,18 +41,43 @@ export function EnquiryActions({ location, tone = "light", quoteHref, noQuoteHre
  </div>;
 }
 
-export function MobileEnquiryBar() {
- const [visible, setVisible] = useState(false);
+function enquiryBarPath(pathname: string) {
+ const path = pathname.length > 1 && pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
+ return path.startsWith("/worktops-")
+  || path === "/guides"
+  || path.startsWith("/guides/")
+  || path === "/recent-installations"
+  || path.startsWith("/recent-installations/")
+  || path === "/kitchen-design-help";
+}
+
+export function MobileEnquiryBar({ mode }: { mode: "home" | "navigate" }) {
+ const [idle, setIdle] = useState(mode === "home");
  useEffect(() => {
-  const target = document.getElementById("home-enquiry");
-  if (!target) return;
-  const observer = new IntersectionObserver(([entry]) => setVisible(!entry.isIntersecting), { threshold: 0.12 });
+  const target = mode === "home"
+   ? document.getElementById("home-enquiry")
+   : document.querySelector("form.wizard, #match-wizard");
+  if (!target) {
+   setIdle(false);
+   return;
+  }
+  const observer = new IntersectionObserver(([entry]) => setIdle(entry.isIntersecting), { threshold: 0.08 });
   observer.observe(target);
   return () => observer.disconnect();
- }, []);
- if (!visible) return null;
- return <div className="mobile-enquiry-bar" role="region" aria-label="Send an enquiry">
-  <a className="button gold" href="#home-enquiry" onClick={(event) => { event.preventDefault(); trackCtaClick("sticky", "check_my_quote"); chooseEnquiryIntent("quote"); }}>Check my quote</a>
-  <a className="button quiet on-dark" href="#home-enquiry" onClick={(event) => { event.preventDefault(); trackCtaClick("sticky", "no_quote"); chooseEnquiryIntent("none"); }}>No quote yet</a>
+ }, [mode]);
+ return <div className={idle ? "mobile-enquiry-bar is-idle" : "mobile-enquiry-bar"} role="region" aria-label="Send an enquiry" aria-hidden={idle || undefined} inert={idle}>
+  {mode === "home" ? <>
+   <a className="button gold" href="#home-enquiry" onClick={(event) => { event.preventDefault(); trackCtaClick("sticky", "check_my_quote"); chooseEnquiryIntent("quote"); }}>Check my quote</a>
+   <a className="button quiet on-dark" href="#home-enquiry" onClick={(event) => { event.preventDefault(); trackCtaClick("sticky", "no_quote"); chooseEnquiryIntent("none"); }}>No quote yet</a>
+  </> : <>
+   <a className="button gold" href="/check-my-quote/" onClick={() => trackCtaClick("sticky", "check_my_quote")}>Check my quote</a>
+   <a className="button quiet on-dark" href="/no-quote/" onClick={() => trackCtaClick("sticky", "no_quote")}>No quote yet</a>
+  </>}
  </div>;
+}
+
+export function RouteMobileEnquiryBar() {
+ const { pathname } = useLocation();
+ if (!enquiryBarPath(pathname)) return null;
+ return <MobileEnquiryBar mode="navigate" />;
 }
