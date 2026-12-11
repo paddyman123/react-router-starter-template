@@ -90,6 +90,13 @@
 .quote-faq summary{cursor:pointer;font-weight:700;font-size:16px;line-height:1.4}
 .quote-faq summary:focus-visible{outline:2px solid #b99555;outline-offset:3px}
 .quote-faq p{margin:12px 0 0;color:#5c5f58;line-height:1.65}
+.compare-wrap{margin-top:28px;overflow-x:auto}
+.compare-table{width:100%;border-collapse:collapse;background:#fff}
+.compare-table caption{caption-side:bottom;text-align:left;color:#5c5f58;font-size:14px;line-height:1.5;padding-top:12px}
+.compare-table th,.compare-table td{text-align:left;vertical-align:top;padding:16px 18px;border-bottom:1px solid #e4ddd0;line-height:1.55}
+.compare-table thead th{background:#1a1d19;color:#fff;font-size:14px}
+.compare-table tbody th{width:22%;color:#6f5528;font-size:15px}
+.compare-table td{color:#3e413c;font-size:15px}
 
 .guide-prose p{max-width:720px;color:#3e413c;font-size:17px;line-height:1.7;margin:0}
 .guide-prose p+p{margin-top:16px}
@@ -162,6 +169,12 @@
  .reviews-actions .button{width:100%;text-align:center}
  .case-slot{padding:28px 18px}
  .quote-faq details{padding:16px}
+ .compare-table,.compare-table tbody,.compare-table tr,.compare-table th,.compare-table td{display:block;width:auto}
+ .compare-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ .compare-table tr{background:#fff;border:1px solid #e4ddd0;margin:0 0 12px}
+ .compare-table tbody th{width:auto;border-bottom:0;padding-bottom:4px;font-family:Georgia,serif;font-size:22px;font-weight:400;color:#111310}
+ .compare-table td{border-bottom:0;padding-top:8px}
+ .compare-table td::before{content:attr(data-label);display:block;margin-bottom:4px;color:#92743e;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
  .guide-steps{grid-template-columns:1fr}
  .guide-points h3{font-size:24px}
  .guide-points article,.quote-checklist{padding:18px}
@@ -170,4 +183,43 @@
  .quote-checklist-actions .button{width:100%}
  .quote-guide .dark-section .button{width:100%}
  .guide-jumps a{padding:10px 12px}
+}
+
+.install-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:32px}
+.install-grid:has(> :only-child){grid-template-columns:minmax(0,560px)}
+.install-card{display:flex;flex-direction:column;background:#fff;border:1px solid #e4ddd0;color:inherit;text-decoration:none;min-width:0}
+.install-card:hover{border-color:#b99555}
+.install-card:focus-visible{outline:2px solid #b99555;outline-offset:3px}
+.install-card img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;background:#eeeae1}
+.install-card-copy{display:flex;flex-direction:column;gap:8px;padding:20px 22px 24px;flex:1}
+.install-card-copy small{letter-spacing:.14em;text-transform:uppercase;color:#92743e;font-size:11px;font-weight:750}
+.install-card-copy strong{font-family:Georgia,serif;font-weight:400;font-size:clamp(26px,3vw,32px);letter-spacing:-.03em;line-height:1.1}
+.install-card-copy p{margin:0;color:#5c5f58;line-height:1.6;font-size:15px}
+.install-card-copy > span{margin-top:auto;padding-top:12px;color:#8b7042;font-weight:750;font-size:13px}
+.install-more{margin:22px 0 0}
+.install-hero,.install-gallery figure{margin:0;background:#fff;border:1px solid #e4ddd0}
+.install-hero img,.install-gallery img{width:100%;height:auto;display:block;background:#eeeae1}
+.install-hero figcaption,.install-gallery figcaption{padding:12px 14px;font-size:14px;line-height:1.5;color:#6d7069}
+.install-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.install-gallery:has(> :only-child){grid-template-columns:1fr}
+.install-spec{margin:28px 0 0;border-top:1px solid #ddd8cd}
+.install-spec div{display:grid;grid-template-columns:148px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid #ddd8cd}
+.install-spec dt{margin:0;text-transform:uppercase;letter-spacing:.14em;font-size:11px;color:#8b8e86}
+.install-spec dd{margin:0;line-height:1.6}
+.install-figure{display:flex;flex-direction:column;gap:6px;margin:18px 0 0;padding:18px 20px;background:#fff;border-left:3px solid #b99555}
+.install-figure strong{font-family:Georgia,serif;font-weight:400;font-size:clamp(40px,5vw,56px);letter-spacing:-.03em;line-height:1}
+.install-figure span{color:#6d7069;font-size:14px;line-height:1.5}
+.install-outcome{margin:16px 0 0;color:#3e413c;font-size:17px;line-height:1.65}
+.install-process{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}
+.install-process article{background:#fff;border:1px solid #e4ddd0;padding:18px}
+.install-process span{display:block;color:#92743e;letter-spacing:.14em;font-size:12px;font-weight:750;margin-bottom:10px}
+.install-process h3{font-family:Georgia,serif;font-weight:400;font-size:22px;line-height:1.2;margin:0 0 8px}
+.install-process p{margin:0;color:#5c5f58;font-size:14px;line-height:1.55}
+.install-areas{display:flex;flex-wrap:wrap;gap:8px 18px;margin:8px 0 0}
+.install-areas a{color:#f1eee7;font-size:14px;font-weight:650}
+@media(max-width:1100px){.install-process{grid-template-columns:1fr 1fr}}
+@media(max-width:800px){
+ .install-grid,.install-gallery,.install-process{grid-template-columns:1fr}
+ .install-grid:has(> :only-child){grid-template-columns:1fr}
+ .install-spec div{grid-template-columns:1fr;gap:4px}
 }

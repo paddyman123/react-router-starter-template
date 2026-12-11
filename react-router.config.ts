@@ -1,4 +1,5 @@
 import type { Config } from "@react-router/dev/config";
+import { installationPrerenderPaths } from "./app/data/installations";
 
 export default {
  ssr: false,
@@ -105,6 +106,19 @@ export default {
   "/guides/howdens-worktop-quote-comparison",
   "/guides/magnet-worktop-quote-comparison",
   "/worktops-west-midlands",
+  ...installationPrerenderPaths,
+  "/areas-we-cover",
+  "/worktops-birmingham",
+  "/worktops-wolverhampton-dudley",
+  "/worktops-worcester",
+  "/worktops-leamington-warwickshire",
+  "/worktops-cheltenham-gloucester",
+  "/worktops-leicester",
+  "/worktops-nottingham-derby",
+  "/worktops-oxford",
+  "/worktops-bristol",
+  "/worktops-telford-shrewsbury",
+  "/worktops-stafford-stoke",
   "/guides/best-worktop-for-busy-kitchen",
   "/guides/are-quartz-worktops-worth-it",
   "/guides/ogee-vs-bullnose-worktop-edge",

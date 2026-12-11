@@ -1,6 +1,7 @@
 import { EnquiryActions, MobileEnquiryBar } from "../components/enquiry-actions";
 import { trackCtaClick } from "../lib/enquiry-analytics";
 import { HomeEnquiryForm } from "../components/home-enquiry-form";
+import { RecentInstallations } from "../components/installations";
 import { Reviews } from "../components/reviews";
 import { Brand, PrimaryTabs, Footer } from "../components/site-shell";
 
@@ -12,7 +13,7 @@ const benefits = [
 
 export function Welcome({ message: _message }: { message: string }) {
  return <main>
-  <header className="site-header home-header"><nav className="nav shell home-nav"><Brand /><div className="nav-links"><a className="shortlist-nav" href="/shortlist/">Shortlist</a><a className="start-match" href="#home-enquiry" onClick={() => trackCtaClick("header", "check_my_quote")}>Check my quote</a></div></nav><div className="shell"><PrimaryTabs /></div></header>
+  <header className="site-header home-header"><nav className="nav shell home-nav"><Brand /><div className="nav-links"><a className="shortlist-nav" href="/recent-installations/">Installations</a><a className="shortlist-nav" href="/shortlist/">Shortlist</a><a className="start-match" href="#home-enquiry" onClick={() => trackCtaClick("header", "check_my_quote")}>Check my quote</a></div></nav><div className="shell"><PrimaryTabs /></div></header>
 
   <section id="top" className="hero"><div className="hero-glow" /><div className="shell hero-layout">
    <div className="hero-copy">
@@ -40,6 +41,8 @@ export function Welcome({ message: _message }: { message: string }) {
     <EnquiryActions location="why" tone="dark" />
    </div>
   </div></section>
+
+  <RecentInstallations />
 
   <section className="section light"><div className="shell split">
    <div><p className="eyebrow dark">Stone kitchen worktops</p><h2>Find the right surface.<br /><em>Then compare the finished job.</em></h2><EnquiryActions location="materials" /></div>
