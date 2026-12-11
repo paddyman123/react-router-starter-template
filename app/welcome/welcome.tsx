@@ -75,6 +75,6 @@ export function Welcome({ message: _message }: { message: string }) {
 
   <Reviews />
   <Footer />
-  <MobileEnquiryBar />
+  <MobileEnquiryBar mode="home" />
  </main>;
 }

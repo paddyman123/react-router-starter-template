@@ -3,7 +3,8 @@ import { getEnquiryAttribution } from "../lib/enquiry-attribution";
 import { completeLead, createPartialLead } from "../lib/lead-api";
 import { LeadFileInput } from "./lead-file-input";
 import { PLAN_MISSING, QUOTE_MISSING, leadFileProblem } from "../lib/lead-files";
-import { ContactFields, FormProgress } from "./contact-fields";
+import { ConsentField, ContactFields, FormProgress } from "./contact-fields";
+import { PhoneField } from "./phone-field";
 import { isAcceptableUkPhone } from "../lib/uk-phone";
 import { onEnquiryIntent, type EnquiryIntent } from "./enquiry-actions";
 import { useEffect, useState, type FormEvent } from "react";
@@ -45,7 +46,7 @@ export function HomeEnquiryForm() {
   return {
    name: !name.trim(),
    email: !EMAIL.test(email.trim()),
-   phone: !isAcceptableUkPhone(phone),
+   phone: false,
    postcode: !UK_POSTCODE.test(postcode.trim()),
    consent: !consent,
   };
@@ -53,7 +54,6 @@ export function HomeEnquiryForm() {
 
  function contactError(next: ReturnType<typeof contactInvalid>) {
   if (next.name || next.email) return "Please add your name and a valid email address.";
-  if (next.phone) return "Please add a UK phone number, with the area code. Spaces are fine.";
   if (next.postcode) return "Please add a valid UK postcode so we know where the kitchen is.";
   if (next.consent) return "Please confirm that StoneMatch may use these details to deal with your enquiry.";
   return "";
@@ -100,6 +100,11 @@ export function HomeEnquiryForm() {
  async function submit(event: FormEvent) {
   event.preventDefault();
   if (submitting || !leadToken) return;
+  if (!isAcceptableUkPhone(phone)) {
+   setInvalid((current) => ({ ...current, phone: true }));
+   setError("Please add a UK phone number, with the area code. Spaces are fine.");
+   return;
+  }
   const hasQuote = intent === "quote";
   const chosen = hasQuote ? [...planFiles, ...quoteFiles] : planFiles;
   if (planFiles.length === 0) {
@@ -147,10 +152,11 @@ export function HomeEnquiryForm() {
   return <div className="wizard-success" role="status"><span className="eyebrow dark">Enquiry received</span><h3>Thanks, {name.trim().split(" ")[0]}.</h3><p>{intent === "quote" ? "Your quote check is with StoneMatch. We'll read it and come back by email." : "Your note is with StoneMatch. We'll read the kitchen details and come back by email."}</p><div className="success-next"><strong>What happens next?</strong><span><b>1</b> We read what you sent.</span><span><b>2</b> We look at a like-for-like route for the kitchen.</span><span><b>3</b> We email you. Nothing to pay, and no obligation to go further.</span></div><p>Free for homeowners. If you already have a fair quote, we'll say so.</p></div>;
  }
 
- return <form className="wizard home-form" id="home-enquiry-form" onSubmit={step === 1 ? continueContact : submit} onFocusCapture={onFormStart} onPointerDownCapture={onFormStart} noValidate>
+ return <form className="wizard home-form" id="home-enquiry-form" data-enquiry-form="home" onSubmit={step === 1 ? continueContact : submit} onFocusCapture={onFormStart} onPointerDownCapture={onFormStart} noValidate>
   <section className="wizard-step">
    <FormProgress step={step} />
-   {step === 1 ? <ContactFields name={name} setName={setName} email={email} setEmail={setEmail} phone={phone} setPhone={setPhone} postcode={postcode} setPostcode={setPostcode} consent={consent} setConsent={setConsent} invalid={invalid} /> : <>
+   {step === 1 ? <ContactFields name={name} setName={setName} email={email} setEmail={setEmail} postcode={postcode} setPostcode={setPostcode} invalid={invalid} /> : <>
+    <PhoneField value={phone} onChange={setPhone} invalid={invalid.phone} />
     <div className="intent-choice" role="radiogroup" aria-label="Do you already have a quote?">
      <label><input type="radio" name="intent" checked={intent === "quote"} onChange={() => setIntent("quote")} />I have a quote</label>
      <label><input type="radio" name="intent" checked={intent === "none"} onChange={() => setIntent("none")} />No quote yet</label>
@@ -171,6 +177,7 @@ export function HomeEnquiryForm() {
    {step === 2 ? <button type="button" className="wizard-back" onClick={() => { setError(""); setStep(1); }}>Back</button> : <span />}
    <button type="submit" className="button gold" disabled={submitting}>{submitting ? "Saving…" : step === 1 ? "Continue" : intent === "quote" ? "Check my quote" : "Send my kitchen details"}</button>
   </div>
+  {step === 1 && <ConsentField consent={consent} setConsent={setConsent} invalid={invalid.consent} />}
   <p className="wizard-note">Free for homeowners. No obligation.</p>
  </form>;
 }

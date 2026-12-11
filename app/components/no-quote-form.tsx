@@ -1,6 +1,7 @@
 import { LeadFileInput } from "./lead-file-input";
 import { PLAN_MISSING, leadFileProblem } from "../lib/lead-files";
-import { ContactFields, FormProgress } from "./contact-fields";
+import { ConsentField, ContactFields, FormProgress } from "./contact-fields";
+import { PhoneField } from "./phone-field";
 import { isAcceptableUkPhone } from "../lib/uk-phone";
 import { trackAcceptedEnquiry, trackFormComplete, trackGoogleAdsLeadConversion, useFormStart } from "../lib/enquiry-analytics";
 import { getEnquiryAttribution } from "../lib/enquiry-attribution";
@@ -39,11 +40,10 @@ export function NoQuoteForm() {
  useEffect(() => { setAttribution(getEnquiryAttribution()); }, []);
 
  function contactInvalid() {
-  return { name: !name.trim(), email: !EMAIL.test(email.trim()), phone: !isAcceptableUkPhone(phone), postcode: !UK_POSTCODE.test(postcode.trim()), consent: !consent };
+  return { name: !name.trim(), email: !EMAIL.test(email.trim()), phone: false, postcode: !UK_POSTCODE.test(postcode.trim()), consent: !consent };
  }
  function contactError(next: ReturnType<typeof contactInvalid>) {
   if (next.name || next.email) return "Please add your name and a valid email address.";
-  if (next.phone) return "Please add a UK phone number, with the area code. Spaces are fine.";
   if (next.postcode) return "Please add a valid UK postcode so we know where the kitchen is.";
   if (next.consent) return "Please confirm that StoneMatch may use these details to deal with your enquiry.";
   return "";
@@ -76,6 +76,11 @@ export function NoQuoteForm() {
  async function submit(event: FormEvent) {
   event.preventDefault();
   if (submitting || !leadToken) return;
+  if (!isAcceptableUkPhone(phone)) {
+   setInvalid((current) => ({ ...current, phone: true }));
+   setError("Please add a UK phone number, with the area code. Spaces are fine.");
+   return;
+  }
   if (planFiles.length === 0) { setError(PLAN_MISSING); return; }
   const fileProblem = leadFileProblem(planFiles);
   if (fileProblem) { setError(fileProblem); return; }
@@ -101,7 +106,7 @@ export function NoQuoteForm() {
   return <div className="wizard-success" role="status"><span className="eyebrow dark">Enquiry received</span><h3>Thanks, {name.trim().split(" ")[0]}.</h3><p>Your note is with StoneMatch. We'll read the kitchen details and come back by email.</p><div className="success-next"><strong>What happens next?</strong><span><b>1</b> We read the postcode, material and the rough size you sent.</span><span><b>2</b> We look at suitable routes for that kind of kitchen.</span><span><b>3</b> We email you. There is nothing to pay, and no obligation to go further.</span></div></div>;
  }
 
- return <form className="wizard" id="no-quote-form" onSubmit={step === 1 ? continueContact : submit} onFocusCapture={onFormStart} onPointerDownCapture={onFormStart} noValidate>
+ return <form className="wizard" id="no-quote-form" data-enquiry-form="no_quote" onSubmit={step === 1 ? continueContact : submit} onFocusCapture={onFormStart} onPointerDownCapture={onFormStart} noValidate>
   <div className="wizard-top"><div><span>No quote yet</span><strong>{step === 1 ? "Your details" : "Your kitchen"}</strong></div></div>
   <section className="wizard-step">
    <FormProgress step={step} />
@@ -109,8 +114,9 @@ export function NoQuoteForm() {
     <p className="eyebrow dark">A short note is enough</p>
     <h3>Your details first.</h3>
     <p className="wizard-copy">We'll save these so we can come back to you, then ask for the kitchen plan.</p>
-    <ContactFields name={name} setName={setName} email={email} setEmail={setEmail} phone={phone} setPhone={setPhone} postcode={postcode} setPostcode={setPostcode} consent={consent} setConsent={setConsent} invalid={invalid} />
+    <ContactFields name={name} setName={setName} email={email} setEmail={setEmail} postcode={postcode} setPostcode={setPostcode} invalid={invalid} />
    </> : <>
+    <PhoneField value={phone} onChange={setPhone} invalid={invalid.phone} />
     <p className="eyebrow dark">A short note is enough</p>
     <h3>Tell us about the kitchen.</h3>
     <p className="wizard-copy">Material and size help if you already know them. "Not sure yet" is fine. A plan or a photo is needed.</p>
@@ -127,6 +133,7 @@ export function NoQuoteForm() {
    {step === 2 ? <button type="button" className="wizard-back" onClick={() => { setError(""); setStep(1); }}>Back</button> : <span />}
    <button type="submit" className="button gold" disabled={submitting}>{submitting ? "Saving…" : step === 1 ? "Continue" : "Send my kitchen details"}</button>
   </div>
+  {step === 1 && <ConsentField consent={consent} setConsent={setConsent} invalid={invalid.consent} />}
   <p className="wizard-note">Free for homeowners. No obligation. If you already hold a quote, use Check my quote instead.</p>
  </form>;
 }

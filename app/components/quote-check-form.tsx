@@ -1,6 +1,7 @@
 import { LeadFileInput } from "./lead-file-input";
 import { PLAN_MISSING, QUOTE_MISSING, leadFileProblem } from "../lib/lead-files";
-import { ContactFields, FormProgress } from "./contact-fields";
+import { ConsentField, ContactFields, FormProgress } from "./contact-fields";
+import { PhoneField } from "./phone-field";
 import { isAcceptableUkPhone } from "../lib/uk-phone";
 import { trackAcceptedEnquiry, trackFormComplete, trackGoogleAdsLeadConversion, useFormStart } from "../lib/enquiry-analytics";
 import { getEnquiryAttribution } from "../lib/enquiry-attribution";
@@ -37,12 +38,11 @@ export function QuoteCheckForm() {
  useEffect(() => { setAttribution(getEnquiryAttribution()); }, []);
 
  function contactInvalid() {
-  return { name: !name.trim(), email: !EMAIL.test(email.trim()), phone: !isAcceptableUkPhone(phone), postcode: !UK_POSTCODE.test(postcode.trim()), consent: !consent };
+  return { name: !name.trim(), email: !EMAIL.test(email.trim()), phone: false, postcode: !UK_POSTCODE.test(postcode.trim()), consent: !consent };
  }
 
  function contactError(next: ReturnType<typeof contactInvalid>) {
   if (next.name || next.email) return "Please add your name and a valid email address.";
-  if (next.phone) return "Please add a UK phone number, with the area code. Spaces are fine.";
   if (next.postcode) return "Please add a valid UK postcode so we know where the kitchen is.";
   if (next.consent) return "Please confirm that StoneMatch may use these details to deal with your enquiry.";
   return "";
@@ -76,6 +76,11 @@ export function QuoteCheckForm() {
  async function submit(event: FormEvent) {
   event.preventDefault();
   if (submitting || !leadToken) return;
+  if (!isAcceptableUkPhone(phone)) {
+   setInvalid((current) => ({ ...current, phone: true }));
+   setError("Please add a UK phone number, with the area code. Spaces are fine.");
+   return;
+  }
   if (planFiles.length === 0) { setError(PLAN_MISSING); return; }
   if (quoteFiles.length === 0) { setError(QUOTE_MISSING); return; }
   const fileProblem = leadFileProblem([...planFiles, ...quoteFiles]);
@@ -96,7 +101,7 @@ export function QuoteCheckForm() {
   return <div className="wizard-success" role="status"><span className="eyebrow dark">Quote check received</span><h3>Thanks, {name.trim().split(" ")[0]}.</h3><p>Your quote is with StoneMatch. We'll compare it like for like and come back by email with a straight answer.</p><div className="success-next"><strong>What happens next?</strong><span><b>1</b> We read who quoted you, any price you shared, and any file you attached.</span><span><b>2</b> We compare the material, specification, fabrication and fitting.</span><span><b>3</b> We email you whether the quote holds up, before you pay a deposit.</span></div><p>Free. No obligation. If your current quote is already the best deal, we'll tell you.</p></div>;
  }
 
- return <form className="wizard" id="quote-check-form" onSubmit={step === 1 ? continueContact : submit} onFocusCapture={onFormStart} onPointerDownCapture={onFormStart} noValidate>
+ return <form className="wizard" id="quote-check-form" data-enquiry-form="check_my_quote" onSubmit={step === 1 ? continueContact : submit} onFocusCapture={onFormStart} onPointerDownCapture={onFormStart} noValidate>
   <div className="wizard-top"><div><span>Quote check</span><strong>{step === 1 ? "Your details" : "Your plan and quotes"}</strong></div></div>
   <section className="wizard-step">
    <FormProgress step={step} />
@@ -104,8 +109,9 @@ export function QuoteCheckForm() {
     <p className="eyebrow dark">For a quote you already hold</p>
     <h3>Your details first.</h3>
     <p className="wizard-copy">We'll save these so we can come back to you, then ask for the plan and quotes.</p>
-    <ContactFields name={name} setName={setName} email={email} setEmail={setEmail} phone={phone} setPhone={setPhone} postcode={postcode} setPostcode={setPostcode} consent={consent} setConsent={setConsent} invalid={invalid} />
+    <ContactFields name={name} setName={setName} email={email} setEmail={setEmail} postcode={postcode} setPostcode={setPostcode} invalid={invalid} />
    </> : <>
+    <PhoneField value={phone} onChange={setPhone} invalid={invalid.phone} />
     <p className="eyebrow dark">For a quote you already hold</p>
     <h3>Add the plan and the quotes.</h3>
     <p className="wizard-copy">A photo or PDF is fine. Extra details help if you have them, or you can email copies to enquiries@stonematch.co.uk.</p>
@@ -126,6 +132,7 @@ export function QuoteCheckForm() {
    {step === 2 ? <button type="button" className="wizard-back" onClick={() => { setError(""); setStep(1); }}>Back</button> : <span />}
    <button type="submit" className="button gold" disabled={submitting}>{submitting ? "Saving…" : step === 1 ? "Continue" : "Check my quote"}</button>
   </div>
+  {step === 1 && <ConsentField consent={consent} setConsent={setConsent} invalid={invalid.consent} />}
   <p className="wizard-note">Free for homeowners. No obligation. If the quote is already the best deal, we'll tell you.</p>
  </form>;
 }
