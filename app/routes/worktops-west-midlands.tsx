@@ -1,4 +1,5 @@
 import { EnquiryActions } from "../components/enquiry-actions";
+import { RecentInstallations } from "../components/installations";
 import { Page } from "../components/site-shell";
 
 const canonical = "https://stonematch.co.uk/worktops-west-midlands/";
@@ -65,6 +66,7 @@ export default function WestMidlands() {
    <h2>The region, in short.</h2>
    <div className="quote-faq">{faqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div>
   </div></section>
+  <RecentInstallations areaSlug="worktops-west-midlands" />
   <section className="section dark-section"><div className="shell split">
    <div><p className="eyebrow">Next</p><h2>Send the plan<br/><em>and the postcode.</em></h2></div>
    <div className="reason-copy">

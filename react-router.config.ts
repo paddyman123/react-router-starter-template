@@ -1,4 +1,5 @@
 import type { Config } from "@react-router/dev/config";
+import { installationPrerenderPaths } from "./app/data/installations";
 
 export default {
  ssr: false,
@@ -105,6 +106,7 @@ export default {
   "/guides/howdens-worktop-quote-comparison",
   "/guides/magnet-worktop-quote-comparison",
   "/worktops-west-midlands",
+  ...installationPrerenderPaths,
   "/areas-we-cover",
   "/worktops-birmingham",
   "/worktops-wolverhampton-dudley",
