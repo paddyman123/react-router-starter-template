@@ -1,8 +1,78 @@
+import { EnquiryActions } from "../components/enquiry-actions";
 import { Page } from "../components/site-shell";
-const breadcrumbSchema={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://stonematch.co.uk/"},{"@type":"ListItem","position":2,"name":"Stone Worktops West Midlands","item":"https://stonematch.co.uk/worktops-west-midlands/"}]};
-export function meta(){return [{tagName:"link",rel:"canonical",href:"https://stonematch.co.uk/worktops-west-midlands/"},{title:"Quartz & Porcelain Worktops West Midlands | StoneMatch"},{name:"description",content:"Planning new quartz, porcelain, granite or marble worktops in the West Midlands? StoneMatch helps homeowners compare materials, specifications, quotes and suitable fabrication routes."}]}
-export default function WestMidlands(){return <Page><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(breadcrumbSchema)}}/>
-<section className="page-hero"><div className="shell narrow"><p className="eyebrow">StoneMatch · West Midlands</p><h1>Stone worktops in the West Midlands.<br/><em>Compare before you commit.</em></h1><p className="lead">Planning a kitchen in Birmingham, Dudley, Solihull, Wolverhampton, Sutton Coldfield or the surrounding West Midlands? StoneMatch helps you compare quartz, porcelain and natural stone options alongside the complete installed specification.</p><a className="button gold" href="/check-my-quote/">Compare my worktop quote →</a></div></section>
-<section className="section light"><div className="shell"><p className="eyebrow dark">Independent worktop guidance</p><h2>Choose the right stone.<br/><em>Then compare the right price.</em></h2><div className="material-choices"><div className="material-choice dark"><small>Quartz</small><strong>Versatile & practical</strong><span>Compare colours, thicknesses, edge details and complete installed specifications.</span></div><div className="material-choice"><small>Porcelain</small><strong>Performance & design</strong><span>Explore slim profiles, heat resistance and technically suitable mitred or built-up details.</span></div><div className="material-choice"><small>Natural stone</small><strong>Unique by nature</strong><span>For granite and marble, exact slab selection, pattern and natural variation should form part of the buying decision.</span></div><div className="material-choice"><small>Already quoted?</small><strong>StoneMatch it</strong><span>Upload the kitchen plan and existing quote so we can compare the complete project rather than one headline number.</span></div></div></div></section>
-<section className="section cream-band"><div className="shell split"><div><p className="eyebrow dark">West Midlands projects</p><h2>Local enough to understand<br/><em>the complete job.</em></h2></div><div className="reason-copy dark-copy"><p>StoneMatch focuses on matching the project to suitable fabrication and installation routes, considering material, location, access, specification and value.</p><p>We don't assume the cheapest quotation is the best one. We compare what's actually included and help you understand where your money is going.</p><a className="text-link" href="/guides/how-to-compare-worktop-quotes/">How to compare worktop quotes →</a></div></div></section>
-<section className="section dark-section"><div className="shell split"><div><p className="eyebrow">Your next step</p><h2>Already have a kitchen plan?<br/><em>Send it over.</em></h2></div><div className="reason-copy"><p>Tell us your preferred material, upload your plan and include any existing worktop quotation. We'll use that information to understand the project and look for a suitable better-value route.</p><a className="button gold" href="/check-my-quote/">Upload my plan or quote →</a></div></div></section><section className="section light"><div className="shell split"><div><p className="eyebrow dark">StoneMatch guides</p><h2>Research before<br/><em>you commit.</em></h2></div><div className="reason-copy dark-copy"><p><a className="text-link" href="/guides/quartz-vs-porcelain-worktops/">Quartz vs Porcelain →</a></p><p><a className="text-link" href="/guides/how-much-do-quartz-worktops-cost/">Quartz worktop costs explained →</a></p><p><a className="text-link" href="/guides/how-to-compare-worktop-quotes/">How to compare worktop quotes →</a></p></div></div></section></Page>}
+
+const canonical = "https://stonematch.co.uk/worktops-west-midlands/";
+const title = "Quartz & Porcelain Worktops in the West Midlands | StoneMatch";
+const description = "Quartz and porcelain worktops across the West Midlands. Birmingham, the Black Country and the towns around them each have a page. Send the plan and the postcode.";
+
+const faqs: [string, string][] = [
+ ["Which West Midlands towns have their own page?", "Birmingham, Solihull and Sutton Coldfield have one page. Wolverhampton, Dudley and the Black Country have another. Worcester, Warwickshire, Shropshire and Staffordshire are separate pages, linked from the areas we cover."],
+ ["Is the West Midlands page enough on its own?", "It explains the region. If you know the town, the town page is the better place to start, because the access and the neighbouring areas are written for that place."],
+ ["What do I send?", "The kitchen plan and the postcode. A quote you already hold can come with it. If you have no plan, use kitchen design help."],
+ ["How does the work happen?", "StoneMatch matches the plan to a fabricator who covers the postcode. If you accept the quote, the deposit on it is taken and the worktops are laser-templated once the units are fixed, then fabricated and fitted."],
+];
+
+const faqSchema = {
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })),
+};
+
+const places: [string, string, string][] = [
+ ["Birmingham", "/worktops-birmingham/", "Birmingham, Solihull and Sutton Coldfield."],
+ ["Black Country", "/worktops-wolverhampton-dudley/", "Wolverhampton, Dudley, and nearby towns such as West Bromwich, Walsall and Stourbridge."],
+ ["Worcestershire", "/worktops-worcester/", "Worcester and the county, with Hereford mentioned there."],
+ ["All areas", "/areas-we-cover/", "The full list, including Oxford, Bristol, Leicester and Nottingham."],
+];
+
+export function meta() {
+ return [
+  { tagName: "link", rel: "canonical", href: canonical },
+  { title },
+  { name: "description", content: description },
+  { property: "og:title", content: title },
+  { property: "og:description", content: description },
+  { property: "og:url", content: canonical },
+ ];
+}
+
+export default function WestMidlands() {
+ return <Page>
+  <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://stonematch.co.uk/" }, { "@type": "ListItem", position: 2, name: "Areas we cover", item: "https://stonematch.co.uk/areas-we-cover/" }, { "@type": "ListItem", position: 3, name: "West Midlands", item: canonical }] }) }} />
+  <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+  <section className="page-hero"><div className="shell narrow">
+   <p className="eyebrow">StoneMatch · West Midlands</p>
+   <h1>Stone worktops in the West Midlands.</h1>
+   <p className="lead">Birmingham, Solihull, Sutton Coldfield, Wolverhampton and Dudley are all in this region, and they now have their own pages. This one is the overview: quartz, porcelain, and how a plan becomes a fitted worktop.</p>
+   <EnquiryActions location="worktops-west-midlands" tone="dark" quoteHref="/check-my-quote/" noQuoteHref="/no-quote/" />
+  </div></section>
+  <section className="section light"><div className="shell">
+   <p className="eyebrow dark">Start with the town</p>
+   <h2>The West Midlands,<br/><em>then the page that fits.</em></h2>
+   <div className="material-choices">{places.map(([name, href, copy]) => <a className="material-choice" href={href} key={href}><strong>{name}</strong><span>{copy}</span><small>Read the page →</small></a>)}</div>
+  </div></section>
+  <section className="section cream-band"><div className="shell">
+   <p className="eyebrow dark">Quartz and porcelain</p>
+   <h2>Choose the surface.<br/><em>Then match the fabricator.</em></h2>
+   <div className="guide-steps">
+    <article><span>Quartz</span><h3>Colour you can repeat</h3><p>A practical indoor worktop for a West Midlands kitchen that wants one colour across the tops and splashback, without a sealing routine. Thickness and edge still have to suit the units.</p></article>
+    <article><span>Porcelain</span><h3>Heat and a slimmer edge</h3><p>Compare porcelain when the hob, a slim profile, or a built-up island is the reason for the material. It is fabricated differently from quartz.</p></article>
+   </div>
+   <p className="guide-further"><a href="/guides/quartz-vs-porcelain-worktops/">Quartz vs porcelain</a> · <a href="/guides/quartz-vs-granite-worktops/">Quartz vs granite</a> · <a href="/guides/worktop-edge-profiles/">Edge profiles</a> · <a href="/guides/how-much-do-quartz-worktops-cost/">What changes a quartz quote</a></p>
+  </div></section>
+  <section className="section light"><div className="shell narrow">
+   <p className="eyebrow dark">Questions</p>
+   <h2>The region, in short.</h2>
+   <div className="quote-faq">{faqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div>
+  </div></section>
+  <section className="section dark-section"><div className="shell split">
+   <div><p className="eyebrow">Next</p><h2>Send the plan<br/><em>and the postcode.</em></h2></div>
+   <div className="reason-copy">
+    <p>We match the kitchen to a fabricator who covers that postcode. Templating waits until the units are fixed and you have accepted a quote.</p>
+    <EnquiryActions location="worktops-west-midlands-close" tone="dark" quoteHref="/check-my-quote/" noQuoteHref="/no-quote/" />
+    <p><a className="text-link" href="/kitchen-design-help/">No kitchen plan yet? Get help with the design first.</a></p>
+    <p><a className="text-link" href="/areas-we-cover/">All areas we cover</a></p>
+   </div>
+  </div></section>
+ </Page>;
+}
