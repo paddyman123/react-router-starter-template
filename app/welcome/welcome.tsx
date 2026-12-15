@@ -1,5 +1,6 @@
 import { EnquiryActions, MobileEnquiryBar } from "../components/enquiry-actions";
 import { trackCtaClick } from "../lib/enquiry-analytics";
+import { ChristmasClosureNotice } from "../components/christmas-closure-notice";
 import { HomeEnquiryForm } from "../components/home-enquiry-form";
 import { RecentInstallations } from "../components/installations";
 import { Reviews } from "../components/reviews";
@@ -17,6 +18,7 @@ export function Welcome({ message: _message }: { message: string }) {
 
   <section id="top" className="hero"><div className="hero-glow" /><div className="shell hero-layout">
    <div className="hero-copy">
+    <ChristmasClosureNotice variant="hero" />
     <p className="eyebrow">Free for homeowners</p>
     <h1>Check your worktop quote.<br /><em>Before you pay a deposit.</em></h1>
     <p className="lead">Free, like for like, and no obligation.</p>
