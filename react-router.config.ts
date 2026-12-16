@@ -1,5 +1,6 @@
 import type { Config } from "@react-router/dev/config";
 import { installationPrerenderPaths } from "./app/data/installations";
+import { projectPrerenderPaths } from "./app/data/projects";
 
 export default {
  ssr: false,
@@ -107,6 +108,7 @@ export default {
   "/guides/magnet-worktop-quote-comparison",
   "/worktops-west-midlands",
   ...installationPrerenderPaths,
+  ...projectPrerenderPaths,
   "/areas-we-cover",
   "/worktops-birmingham",
   "/worktops-wolverhampton-dudley",
