@@ -48,6 +48,8 @@ function enquiryBarPath(pathname: string) {
   || path.startsWith("/guides/")
   || path === "/recent-installations"
   || path.startsWith("/recent-installations/")
+  || path === "/projects"
+  || path.startsWith("/projects/")
   || path === "/kitchen-design-help";
 }
 
