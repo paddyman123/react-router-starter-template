@@ -1,5 +1,6 @@
 import { LeadFileInput } from "./lead-file-input";
 import { PLAN_MISSING, leadFileProblem } from "../lib/lead-files";
+import { ChristmasClosureNotice } from "./christmas-closure-notice";
 import { ConsentField, ContactFields, FormProgress } from "./contact-fields";
 import { PhoneField } from "./phone-field";
 import { isAcceptableUkPhone } from "../lib/uk-phone";
@@ -107,6 +108,7 @@ export function NoQuoteForm() {
  }
 
  return <form className="wizard" id="no-quote-form" data-enquiry-form="no_quote" onSubmit={step === 1 ? continueContact : submit} onFocusCapture={onFormStart} onPointerDownCapture={onFormStart} noValidate>
+  <ChristmasClosureNotice />
   <div className="wizard-top"><div><span>No quote yet</span><strong>{step === 1 ? "Your details" : "Your kitchen"}</strong></div></div>
   <section className="wizard-step">
    <FormProgress step={step} />

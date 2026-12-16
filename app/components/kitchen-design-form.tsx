@@ -3,6 +3,7 @@ import { getEnquiryAttribution } from "../lib/enquiry-attribution";
 import { completeLead, createPartialLead } from "../lib/lead-api";
 import { LeadFileInput } from "./lead-file-input";
 import { leadFileProblem } from "../lib/lead-files";
+import { ChristmasClosureNotice } from "./christmas-closure-notice";
 import { ConsentField, ContactFields, FormProgress } from "./contact-fields";
 import { PhoneField } from "./phone-field";
 import { isAcceptableUkPhone } from "../lib/uk-phone";
@@ -103,6 +104,7 @@ export function KitchenDesignForm() {
  }
 
  return <form className="wizard" id="kitchen-design-form" data-enquiry-form="kitchen_design_help" onSubmit={step === 1 ? continueContact : submit} onFocusCapture={onFormStart} onPointerDownCapture={onFormStart} noValidate>
+  <ChristmasClosureNotice />
   <div className="wizard-top"><div><span>Design help</span><strong>{step === 1 ? "Your details" : "Your kitchen"}</strong></div></div>
   <section className="wizard-step">
    <FormProgress step={step} />

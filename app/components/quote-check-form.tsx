@@ -1,5 +1,6 @@
 import { LeadFileInput } from "./lead-file-input";
 import { PLAN_MISSING, QUOTE_MISSING, leadFileProblem } from "../lib/lead-files";
+import { ChristmasClosureNotice } from "./christmas-closure-notice";
 import { ConsentField, ContactFields, FormProgress } from "./contact-fields";
 import { PhoneField } from "./phone-field";
 import { isAcceptableUkPhone } from "../lib/uk-phone";
@@ -102,6 +103,7 @@ export function QuoteCheckForm() {
  }
 
  return <form className="wizard" id="quote-check-form" data-enquiry-form="check_my_quote" onSubmit={step === 1 ? continueContact : submit} onFocusCapture={onFormStart} onPointerDownCapture={onFormStart} noValidate>
+  <ChristmasClosureNotice />
   <div className="wizard-top"><div><span>Quote check</span><strong>{step === 1 ? "Your details" : "Your plan and quotes"}</strong></div></div>
   <section className="wizard-step">
    <FormProgress step={step} />

@@ -217,6 +217,16 @@
 .install-process p{margin:0;color:#5c5f58;font-size:14px;line-height:1.55}
 .install-areas{display:flex;flex-wrap:wrap;gap:8px 18px;margin:8px 0 0}
 .install-areas a{color:#f1eee7;font-size:14px;font-weight:650}
+
+.closure-notice{margin:0 0 14px;padding:10px 12px;background:#faf6ed;border:1px solid #e4ddd0;border-left:3px solid #b99555;color:#1a1d19;font-size:13px;line-height:1.45}
+.hero-form-card .closure-notice{margin:2px 0 8px;padding:8px 10px;font-size:12.5px}
+.closure-hero{display:none}
+@media(min-width:901px){
+ .closure-hero{display:block;margin:0 0 14px;max-width:36em;color:#f4f0e8;font-size:14px;line-height:1.45}
+}
+@media(max-width:700px){
+ .closure-notice{margin-bottom:12px;padding:8px 10px;font-size:12.5px}
+}
 @media(max-width:1100px){.install-process{grid-template-columns:1fr 1fr}}
 @media(max-width:800px){
  .install-grid,.install-gallery,.install-process{grid-template-columns:1fr}

@@ -3,6 +3,7 @@ import { getEnquiryAttribution } from "../lib/enquiry-attribution";
 import { completeLead, createPartialLead } from "../lib/lead-api";
 import { LeadFileInput } from "./lead-file-input";
 import { PLAN_MISSING, QUOTE_MISSING, leadFileProblem } from "../lib/lead-files";
+import { ChristmasClosureNotice } from "./christmas-closure-notice";
 import { ConsentField, ContactFields, FormProgress } from "./contact-fields";
 import { PhoneField } from "./phone-field";
 import { isAcceptableUkPhone } from "../lib/uk-phone";
@@ -153,6 +154,7 @@ export function HomeEnquiryForm() {
  }
 
  return <form className="wizard home-form" id="home-enquiry-form" data-enquiry-form="home" onSubmit={step === 1 ? continueContact : submit} onFocusCapture={onFormStart} onPointerDownCapture={onFormStart} noValidate>
+  <ChristmasClosureNotice />
   <section className="wizard-step">
    <FormProgress step={step} />
    {step === 1 ? <ContactFields name={name} setName={setName} email={email} setEmail={setEmail} postcode={postcode} setPostcode={setPostcode} invalid={invalid} /> : <>
