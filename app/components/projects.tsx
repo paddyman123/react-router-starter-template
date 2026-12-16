@@ -56,17 +56,13 @@ function ProjectLinks({ item, includeHub }: { item: Project; includeHub?: boolea
 function ProjectMedia({ item, play }: { item: Project; play?: boolean }) {
  return <figure className="project-frame">
   <ProjectVideo item={item} play={play} />
-  <figcaption>{item.video.caption}</figcaption>
+  {item.video.caption && <figcaption>{item.video.caption}</figcaption>}
  </figure>;
 }
 
 function ProjectStory({ item, includeHub }: { item: Project; includeHub?: boolean }) {
  return <div className="project-copy">
   <p>{item.body}</p>
-  <blockquote className="project-words">
-   <p>{item.words}</p>
-   <cite>StoneMatch</cite>
-  </blockquote>
   <ProjectLinks item={item} includeHub={includeHub} />
  </div>;
 }
@@ -209,10 +205,6 @@ export function ProjectsHub() {
      <h2>{item.title}</h2>
      <p className="section-intro">{item.summary}</p>
      <p>{item.body}</p>
-     <blockquote className="project-words">
-      <p>{item.words}</p>
-      <cite>StoneMatch</cite>
-     </blockquote>
      <p className="project-links"><a className="text-link" href={projectHref(item.slug)}>This project</a>{item.related.map((link) => <a key={link.href} className="text-link" href={link.href}>{link.label}</a>)}</p>
     </div>
    </div></section>

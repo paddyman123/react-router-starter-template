@@ -14,7 +14,7 @@ export type ProjectVideo = {
  width: number;
  height: number;
  alt: string;
- caption: string;
+ caption?: string;
 };
 
 export type Project = {
@@ -25,8 +25,6 @@ export type Project = {
  eyebrow: string;
  summary: string;
  body: string;
- /** The owner's own description of the job. */
- words: string;
  specs: ProjectSpec[];
  video: ProjectVideo;
  related: ProjectLink[];
@@ -51,26 +49,24 @@ export const projects: Project[] = [
   slug: "sapienstone-fior-di-viola",
   title: "SapienStone Fior di Viola.",
   metaTitle: "SapienStone Fior di Viola Porcelain | StoneMatch",
-  metaDescription: "SapienStone Fior di Viola porcelain with a double bullnose edge, 40mm thick. A partner fabricator's job for a high-end showroom, with the veining running through the edge.",
-  eyebrow: "Partner fabricator · High-end showroom",
+  metaDescription: "SapienStone Fior di Viola porcelain with a 40mm double bullnose edge. The purple, grey and brown veining flows through the side.",
+  eyebrow: "Porcelain",
   summary: "A partner fabricator's job for a high-end showroom. The worktop is SapienStone Fior di Viola porcelain, with a double bullnose edge at 40mm thick.",
-  body: "The showroom kitchen has pale grey and taupe cabinets with gold handles. The island worktop is white, with bold purple, grey and brown veining, an undermount sink and a gold bridge tap. A matching full-height splashback sits behind the worktop.",
-  words: "Notice the pattern flows through the side. This is the beauty of 4D porcelain. This was one of our partners' jobs for a high-end showroom.",
+  body: "Look at the edge. The purple and grey veining flows through the side of the 40mm double bullnose with no break. This is the beauty of 4D porcelain.",
   specs: [
    { label: "Stone", value: "SapienStone Fior di Viola porcelain" },
    { label: "Edge", value: "Double bullnose, 40mm thick" },
+   { label: "Worktop", value: "White, with bold purple, grey and brown veining" },
    { label: "Splashback", value: "Matching full-height splashback" },
    { label: "Sink", value: "Undermount sink with a gold bridge tap" },
    { label: "Cabinets", value: "Pale grey and taupe, with gold handles" },
-   { label: "Job", value: "A partner fabricator's job for a high-end showroom" },
   ],
   video: {
    src: "/projects/sapienstone-fior-di-viola.mp4",
    poster: "/projects/sapienstone-fior-di-viola.webp",
    width: 720,
    height: 1280,
-   alt: "Showroom kitchen island in SapienStone Fior di Viola porcelain. A white worktop with bold purple, grey and brown veining, a double bullnose edge, an undermount sink and a gold bridge tap. Pale grey and taupe cabinets with gold handles, and a matching full-height splashback.",
-   caption: "The camera pans along the rounded edge. The veining carries over the curve with no break.",
+   alt: "SapienStone Fior di Viola porcelain island worktop with a 40mm double bullnose edge. The purple, grey and brown veining flows through the side.",
   },
   related: [
    { href: "/materials/porcelain/brands/sapienstone/", label: "SapienStone porcelain" },
@@ -85,7 +81,7 @@ export const projectsHubPath = "/projects";
 
 export const projectsHubTitle = "Projects | StoneMatch";
 
-export const projectsHubDescription = "Standout worktop jobs, including SapienStone Fior di Viola porcelain with a double bullnose edge, 40mm thick, on a partner fabricator's job for a high-end showroom.";
+export const projectsHubDescription = "Standout worktop jobs, including SapienStone Fior di Viola porcelain with a 40mm double bullnose edge.";
 
 export const projectsHubCanonical = "https://stonematch.co.uk/projects/";
 
