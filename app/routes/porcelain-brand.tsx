@@ -9,7 +9,7 @@ const brandImages:Record<string,BrandImage[]>={};
 const inspirationLinks:Record<string,{href:string;label:string}>={
  dekton:{href:"https://www.cosentino.com/en-gb/dekton/worktops/",label:"See official Dekton worktop inspiration"},
  infinity:{href:"https://www.infinitysurfaces.it/en/",label:"Explore official Infinity surfaces"},
- marazzi:{href:"https://www.marazzi.it/en/",label:"Explore official Marazzi collections"},
+ marazzi:{href:"https://www.marazzi.it/the-top/",label:"Explore official Marazzi collections"},
  "atlas-plan":{href:"https://www.atlasplan.com/",label:"Explore official Atlas Plan surfaces"},
  uniceramica:{href:"https://uniceramica.co.uk/",label:"Explore official Uniceramica collection"},
  xtone:{href:"https://www.xtone-surface.com/",label:"Explore official XTONE surfaces"},

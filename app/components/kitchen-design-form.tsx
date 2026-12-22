@@ -104,7 +104,7 @@ export function KitchenDesignForm() {
  }
 
  return <form className="wizard" id="kitchen-design-form" data-enquiry-form="kitchen_design_help" onSubmit={step === 1 ? continueContact : submit} onFocusCapture={onFormStart} onPointerDownCapture={onFormStart} noValidate>
-  <ChristmasClosureNotice />
+  <ChristmasClosureNotice variant="design" />
   <div className="wizard-top"><div><span>Design help</span><strong>{step === 1 ? "Your details" : "Your kitchen"}</strong></div></div>
   <section className="wizard-step">
    <FormProgress step={step} />
@@ -114,7 +114,7 @@ export function KitchenDesignForm() {
     <p className="wizard-copy">We'll save these so we can come back to you, then ask for a plan or a photo of the room.</p>
     <ContactFields name={name} setName={setName} email={email} setEmail={setEmail} postcode={postcode} setPostcode={setPostcode} invalid={invalid} />
    </> : <>
-    <PhoneField value={phone} onChange={setPhone} invalid={invalid.phone} />
+    <PhoneField value={phone} onChange={setPhone} invalid={invalid.phone} help="So your design partner can arrange a free measure" />
     <p className="eyebrow dark">A sketch is enough</p>
     <h3>Tell us where you are with the design.</h3>
     <p className="wizard-copy">A sketch, a plan, or a photo of the room. We'll use them to introduce you to a design partner.</p>
