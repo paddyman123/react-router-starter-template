@@ -205,6 +205,30 @@ function refusal(message) {
   return error;
 }
 
+function personPhones(person) {
+  const lists = [person?.phones, person?.phone].filter(Array.isArray);
+  for (const list of lists) {
+    const phones = list.map((item) => {
+      const value = typeof item === "object" ? item?.value : item;
+      if (!value) return null;
+      return { value: String(value), primary: Boolean(item?.primary), label: item?.label || "work" };
+    }).filter(Boolean);
+    if (phones.length) return phones;
+  }
+  return [];
+}
+
+async function attachPersonPhone(apiBase, token, personId, phone) {
+  if (!phone) return;
+  const fetched = await requestPipedrive(apiBase, `/api/v2/persons/${personId}`, token, { method: "GET" });
+  const existing = personPhones(fetched?.data);
+  const wanted = nationalPhoneDigits(phone);
+  if (existing.some((item) => nationalPhoneDigits(item.value) === wanted)) return;
+  const phones = existing.map((item) => ({ value: item.value, primary: item.primary, label: item.label }));
+  phones.push({ value: phone, primary: phones.every((item) => !item.primary), label: "mobile" });
+  await requestPipedrive(apiBase, `/api/v2/persons/${personId}`, token, { method: "PATCH", body: JSON.stringify({ phones }) });
+}
+
 async function findOrCreatePerson(apiBase, token, { name, email, phone }) {
   let personId = null;
   for (const term of [email, phone].filter(Boolean)) {
@@ -259,9 +283,7 @@ async function completePartialLead(apiBase, pipedriveToken, env, { data, files, 
   const current = await requestPipedrive(apiBase, `/api/v1/leads/${encodeURIComponent(claims.leadId)}`, pipedriveToken, { method: "GET" });
   const currentTitle = String(current?.data?.title || "");
   if (currentTitle !== `Partial - ${claims.finalTitle}`) throw refusal("This enquiry could not be continued. Please start again.");
-  if (phone) {
-    await requestPipedrive(apiBase, `/api/v2/persons/${claims.personId}`, pipedriveToken, { method: "PATCH", body: JSON.stringify({ phones: [{ value: phone, primary: true, label: "mobile" }] }) });
-  }
+  if (phone) await attachPersonPhone(apiBase, pipedriveToken, claims.personId, phone);
   const uploadedFiles = await uploadLeadFiles(apiBase, pipedriveToken, claims.leadId, files);
   const namesFor = (kind) => uploadedFiles.filter((item) => item.kind === kind).map((item) => item.name).join(", ");
   const updated = await requestPipedrive(apiBase, `/api/v1/leads/${encodeURIComponent(claims.leadId)}`, pipedriveToken, { method: "PATCH", body: JSON.stringify({ title: claims.finalTitle }) });
