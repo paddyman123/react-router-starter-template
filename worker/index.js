@@ -259,6 +259,9 @@ async function completePartialLead(apiBase, pipedriveToken, env, { data, files, 
   const current = await requestPipedrive(apiBase, `/api/v1/leads/${encodeURIComponent(claims.leadId)}`, pipedriveToken, { method: "GET" });
   const currentTitle = String(current?.data?.title || "");
   if (currentTitle !== `Partial - ${claims.finalTitle}`) throw refusal("This enquiry could not be continued. Please start again.");
+  if (phone) {
+    await requestPipedrive(apiBase, `/api/v2/persons/${claims.personId}`, pipedriveToken, { method: "PATCH", body: JSON.stringify({ phones: [{ value: phone, primary: true, label: "mobile" }] }) });
+  }
   const uploadedFiles = await uploadLeadFiles(apiBase, pipedriveToken, claims.leadId, files);
   const namesFor = (kind) => uploadedFiles.filter((item) => item.kind === kind).map((item) => item.name).join(", ");
   const updated = await requestPipedrive(apiBase, `/api/v1/leads/${encodeURIComponent(claims.leadId)}`, pipedriveToken, { method: "PATCH", body: JSON.stringify({ title: claims.finalTitle }) });
@@ -315,7 +318,9 @@ export default {
     const token = await getPipedriveToken(env); if (!token) return json({ ok: false, error: "Pipedrive is not configured." }, 503, origin);
 
     if (data.step === "contact" || data.step === "complete") {
-      if (!phoneOk) return json({ ok: false, error: "Please enter a valid phone number." }, 400, origin);
+      // Step 1 no longer collects a phone. Step 2 still requires a valid one.
+      if (data.step === "complete" && !phoneOk) return json({ ok: false, error: "Please enter a valid phone number." }, 400, origin);
+      if (data.step === "contact" && phone && !phoneOk) return json({ ok: false, error: "Please enter a valid phone number." }, 400, origin);
       try {
         const apiBase = await getCompanyApiBase(token);
         if (data.step === "contact") {
