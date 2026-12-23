@@ -14,7 +14,7 @@ const benefits = [
 
 export function Welcome({ message: _message }: { message: string }) {
  return <main>
-  <header className="site-header home-header"><nav className="nav shell home-nav"><Brand /><div className="nav-links"><a className="shortlist-nav" href="/recent-installations/">Installations</a><a className="shortlist-nav" href="/shortlist/">Shortlist</a><a className="start-match" href="#home-enquiry" onClick={() => trackCtaClick("header", "check_my_quote")}>Check my quote</a></div></nav><div className="shell"><PrimaryTabs /></div></header>
+  <header className="site-header home-header"><nav className="nav shell home-nav"><Brand /><div className="nav-links"><a className="shortlist-nav" href="/recent-installations/">Installations</a><a className="shortlist-nav" href="/projects/">Projects</a><a className="shortlist-nav" href="/shortlist/">Shortlist</a><a className="start-match" href="#home-enquiry" onClick={() => trackCtaClick("header", "check_my_quote")}>Check my quote</a></div></nav><div className="shell"><PrimaryTabs /></div></header>
 
   <section id="top" className="hero"><div className="hero-glow" /><div className="shell hero-layout">
    <div className="hero-copy">
@@ -51,6 +51,7 @@ export function Welcome({ message: _message }: { message: string }) {
    <div className="reason-copy dark-copy">
     <p><a className="text-link" href="/materials/quartz/">Quartz worktops →</a><br />Explore engineered stone designs, brands and the details that affect your quotation.</p>
     <p><a className="text-link" href="/materials/porcelain/">Porcelain worktops →</a><br />Compare porcelain and sintered surfaces, thicknesses and fabrication options.</p>
+    <p><a className="text-link" href="/projects/">Projects →</a><br />Standout worktop jobs, including a SapienStone porcelain with a double bullnose edge.</p>
     <p><a className="text-link" href="/materials/granite/">Granite worktops →</a><br />Choose natural stone by the exact slab and confirm the complete installed specification.</p>
     <p><a className="text-link" href="/materials/marble/">Marble worktops →</a><br />Explore individual natural slabs and understand care and finish before you order.</p>
     <p>Not sure where to start? <a href="/worktop-matcher/">Use the Worktop Matcher</a>, or read <a href="/guides/how-to-compare-worktop-quotes/">what to include when comparing worktop quotes</a>.</p>
