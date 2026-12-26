@@ -2,10 +2,10 @@ import { CatalogueBreadcrumbs, CatalogueBuyingGuides } from "../components/catal
 import { ColourGallery } from "../components/colour-gallery";
 import { GuideFaq, faqSchema } from "../components/guide-faq";
 import { Page } from "../components/site-shell";
-import { coloursByBrand } from "../data/brand-colours";
+import { brandColourItemList, coloursByBrand } from "../data/brand-colours";
 import { getQuartzBrand, quartzBrands } from "../data/quartz-brands";
 import { imageSize } from "../lib/image-size";
-import { pageMeta } from "../lib/page-meta";
+import { jsonLd, pageMeta } from "../lib/page-meta";
 
 type BrandImage = { src: string; alt: string; label: string; width?: number; height?: number };
 const partnerImages: BrandImage[] = [
@@ -55,7 +55,14 @@ export default function QuartzBrand({ params }: { params: { slug?: string } }) {
 	const slabImages = brand.slug === "eclos" || brand.slug === "silestone" || brand.slug === "caesarstone" ? coloursByBrand[brand.slug] : [];
 	const images = brand.slug === "partner-range" ? partnerImages : [];
 	const inspiration = inspirationLinks[brand.slug];
-	const related = quartzBrands.filter((item) => item.slug !== "partner-range" && item.slug !== brand.slug).slice(0, 6);
+	const related = quartzBrands.filter((item) => item.slug !== "partner-range" && item.slug !== brand.slug);
+	const galleryCanonical = `https://stonematch.co.uk/materials/quartz/brands/${brand.slug}/`;
+	const gallerySchema = slabImages.length > 0
+		? {
+			"@context": "https://schema.org",
+			"@graph": [brandColourItemList(slabImages, `${brand.name} colours`, galleryCanonical)],
+		}
+		: null;
 	const faqs: [string, string][] = isEclos
 		? [
 			["What is Eclos?", "Eclos is Cosentino's inlayered mineral surface. INLAYR technology builds veins, gradients and texture through the thickness of the slab, so the design is visible on the face and on cut edges."],
@@ -73,6 +80,7 @@ export default function QuartzBrand({ params }: { params: { slug?: string } }) {
 	return (
 		<Page>
 			<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(faqs)) }} />
+			{gallerySchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(gallerySchema) }} />}
 			<CatalogueBreadcrumbs items={[{ name: "Home", href: "/" }, { name: "Materials", href: "/materials/" }, { name: "Quartz", href: "/materials/quartz/" }, { name: brand.name, href: `/materials/quartz/brands/${brand.slug}/` }]} />
 			<section className="page-hero brand-hero">
 				<div className="shell narrow">

@@ -2,9 +2,9 @@ import { CatalogueBreadcrumbs, CatalogueBuyingGuides } from "../components/catal
 import { ColourGallery } from "../components/colour-gallery";
 import { GuideFaq, faqSchema } from "../components/guide-faq";
 import { Page } from "../components/site-shell";
-import { coloursByBrand } from "../data/brand-colours";
+import { brandColourItemList, coloursByBrand } from "../data/brand-colours";
 import { getPorcelainBrand, porcelainBrands } from "../data/porcelain-brands";
-import { pageMeta } from "../lib/page-meta";
+import { jsonLd, pageMeta } from "../lib/page-meta";
 
 const brandImages = coloursByBrand;
 const inspirationLinks: Record<string, { href: string; label: string }> = {
@@ -44,7 +44,14 @@ export default function PorcelainBrand({ params }: { params: { slug?: string } }
 	if (!brand) return <Page><section className="page-hero"><div className="shell narrow"><p className="eyebrow">Porcelain catalogue</p><h1>Brand not found.</h1><a className="button gold" href="/materials/porcelain/">Back to Porcelain →</a></div></section></Page>;
 	const images = brand.slug === "dekton" ? brandImages.dekton : [];
 	const inspiration = inspirationLinks[brand.slug];
-	const related = porcelainBrands.filter((item) => item.slug !== "partner-range" && item.slug !== brand.slug).slice(0, 6);
+	const related = porcelainBrands.filter((item) => item.slug !== "partner-range" && item.slug !== brand.slug);
+	const galleryCanonical = `https://stonematch.co.uk/materials/porcelain/brands/${brand.slug}/`;
+	const gallerySchema = images.length > 0
+		? {
+			"@context": "https://schema.org",
+			"@graph": [brandColourItemList(images, `${brand.name} colours`, galleryCanonical)],
+		}
+		: null;
 	const faqs: [string, string][] = [
 		[`What should I check before choosing ${brand.name}?`, `${brand.summary} Confirm the exact colour, finish and thickness against the current sample or slab before you order.`],
 		[`Which finishes and thicknesses does ${brand.name} offer?`, `Published finishes: ${brand.finishes}. Published thicknesses: ${brand.thicknesses}. Availability still varies by colour, so StoneMatch confirms the selected design before quotation.`],
@@ -57,6 +64,7 @@ export default function PorcelainBrand({ params }: { params: { slug?: string } }
 	return (
 		<Page>
 			<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(faqs)) }} />
+			{gallerySchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(gallerySchema) }} />}
 			<CatalogueBreadcrumbs items={[{ name: "Home", href: "/" }, { name: "Materials", href: "/materials/" }, { name: "Porcelain", href: "/materials/porcelain/" }, { name: brand.name, href: `/materials/porcelain/brands/${brand.slug}/` }]} />
 			<section className="page-hero brand-hero">
 				<div className="shell narrow">

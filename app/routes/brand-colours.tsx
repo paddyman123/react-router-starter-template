@@ -1,8 +1,8 @@
 import { CatalogueBreadcrumbs } from "../components/catalogue-navigation";
 import { ColourGallery } from "../components/colour-gallery";
 import { Page } from "../components/site-shell";
-import { brandColours } from "../data/brand-colours";
-import { pageMeta } from "../lib/page-meta";
+import { brandColourItemList, brandColours } from "../data/brand-colours";
+import { jsonLd, pageMeta } from "../lib/page-meta";
 
 const canonical = "https://stonematch.co.uk/materials/brand-colours/";
 const title = "Brand Worktop Colours | Eclos, Silestone, Dekton & Caesarstone | StoneMatch";
@@ -23,25 +23,18 @@ export default function BrandColours() {
 				description,
 				publisher: { "@id": "https://stonematch.co.uk/#organization" },
 			},
-			{
-				"@type": "BreadcrumbList",
-				itemListElement: [
-					{ "@type": "ListItem", position: 1, name: "Home", item: "https://stonematch.co.uk/" },
-					{ "@type": "ListItem", position: 2, name: "Materials", item: "https://stonematch.co.uk/materials/" },
-					{ "@type": "ListItem", position: 3, name: "Brand colours", item: canonical },
-				],
-			},
+			brandColourItemList(brandColours, "Brand worktop colours", canonical),
 		],
 	};
 	return (
 		<Page>
-			<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+			<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schema) }} />
 			<CatalogueBreadcrumbs items={[{ name: "Home", href: "/" }, { name: "Materials", href: "/materials/" }, { name: "Brand colours", href: "/materials/brand-colours/" }]} />
 			<section className="page-hero">
 				<div className="shell narrow">
 					<p className="eyebrow">StoneMatch brand catalogues</p>
 					<h1>Search brand worktop colours.<br /><em>Then compare the installed job.</em></h1>
-					<p className="lead">Browse the current UK colour catalogues for Eclos, Silestone, Dekton and Caesarstone. Filter by brand, colour, finish or collection, open a slab, then let StoneMatch compare the complete installed specification.</p>
+					<p className="lead">Browse the current UK colour catalogues for Eclos, Silestone, Dekton and Caesarstone. Filter by brand, colour, finish or collection, open a colour page, then let StoneMatch compare the complete installed specification.</p>
 					<div className="hero-actions">
 						<a className="button gold" href="/check-my-quote/">Check my quote →</a>
 						<a className="text-link light-link" href="/materials/">Back to materials →</a>

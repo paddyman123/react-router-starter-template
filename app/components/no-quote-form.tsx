@@ -38,7 +38,14 @@ export function NoQuoteForm() {
  const [submitting, setSubmitting] = useState(false);
  const [submitted, setSubmitted] = useState(false);
 
- useEffect(() => { setAttribution(getEnquiryAttribution()); }, []);
+ const [requestedColour, setRequestedColour] = useState("");
+ useEffect(() => {
+  setAttribution(getEnquiryAttribution());
+  const colour = new URLSearchParams(window.location.search).get("colour")?.trim() || "";
+  setRequestedColour(colour);
+  if (/porcelain|dekton/i.test(colour)) setMaterial("Porcelain");
+  else if (colour) setMaterial("Quartz");
+ }, []);
 
  function contactInvalid() {
   return { name: !name.trim(), email: !EMAIL.test(email.trim()), phone: false, postcode: !UK_POSTCODE.test(postcode.trim()), consent: !consent };
@@ -94,7 +101,7 @@ export function NoQuoteForm() {
     material,
     timescale: timing,
     measurements: size,
-    notes: `No quote yet from /no-quote/. Material interest: ${material}. Rough size: ${size}. Timing: ${timing}.`,
+    notes: `No quote yet from /no-quote/. Material interest: ${material}. Rough size: ${size}. Timing: ${timing}.${requestedColour ? ` Requested colour: ${requestedColour}.` : ""}`,
    }, planFiles);
    trackFormComplete("no_quote");
    setSubmitted(true);
