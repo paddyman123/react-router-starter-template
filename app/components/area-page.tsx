@@ -59,7 +59,7 @@ export function AreaPage({ area }: { area: CoverageArea }) {
     <article><span>Quartz</span><h3>A consistent indoor worktop</h3><p>{area.quartz}</p></article>
     <article><span>Porcelain</span><h3>Heat, slim edges, large format</h3><p>{area.porcelain}</p></article>
    </div>
-   <p className="guide-further"><a href="/guides/quartz-vs-porcelain-worktops/">Compare quartz and porcelain</a>, then read <a href="/guides/20mm-vs-30mm-quartz-worktops/">quartz thickness</a> and <a href="/guides/worktop-edge-profiles/">edge profiles</a>. <a href="/guides/how-much-do-quartz-worktops-cost/">What changes a quartz quote</a> is the same list a porcelain quote should answer: thickness, edge, cut-outs, templating and fitting.</p>
+   <p className="guide-further"><a href="/guides/quartz-vs-porcelain-worktops/">Compare quartz and porcelain</a>, then read <a href="/guides/20mm-vs-30mm-quartz-worktops/">quartz thickness</a>, <a href="/guides/worktop-edge-profiles/">edge profiles</a> and <a href="/guides/how-to-compare-worktop-quotes/">how to compare worktop quotes</a>. <a href="/guides/how-much-do-quartz-worktops-cost/">What changes a quartz quote</a> is the same list a porcelain quote should answer: thickness, edge, cut-outs, templating and fitting.</p>
   </div></section>
   <section className="section light"><div className="shell">
    <p className="eyebrow dark">How StoneMatch works here</p>

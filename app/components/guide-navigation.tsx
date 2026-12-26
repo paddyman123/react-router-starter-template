@@ -27,9 +27,9 @@ const groups = {
  ],
  design: [
   ["Plan sink cut-outs and drainer grooves", "/guides/sink-cut-outs-drainer-grooves/"],
+  ["Compare ogee and bullnose edges", "/guides/ogee-vs-bullnose-worktop-edge/"],
+  ["Compare a stone splashback with tiles", "/guides/stone-splashback-vs-tiles/"],
   ["Check island sizes and overhangs", "/guides/kitchen-island-worktop-overhangs/"],
-  ["Understand joins and slab layout", "/guides/worktop-joins-slab-layout/"],
-  ["Waterfall ends and mitred build-ups", "/guides/waterfall-ends-mitred-build-ups/"],
  ],
  fitting: [
   ["Prepare for worktop templating", "/guides/kitchen-worktop-templating/"],

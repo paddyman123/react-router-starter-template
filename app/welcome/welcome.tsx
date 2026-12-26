@@ -63,6 +63,9 @@ export function Welcome({ message: _message }: { message: string }) {
     <p>Material · Thickness · Edge detail · Finish · Fabrication · Installation.</p>
     <p>StoneMatch helps you get the specification right before comparing the price, so you know where it's worth spending extra and where it isn't.</p>
     <p><a className="text-link" href="/guides/worktop-edge-profiles/">Explore worktop edge profiles →</a></p>
+    <p><a className="text-link" href="/guides/20mm-vs-30mm-quartz-worktops/">20mm vs 30mm quartz worktops →</a></p>
+    <p><a className="text-link" href="/guides/porcelain-worktops-pros-cons/">Porcelain worktops pros and cons →</a></p>
+    <p><a className="text-link" href="/materials/quartz/">Quartz brands and Partner Range →</a></p>
     <EnquiryActions location="guidance" />
    </div>
   </div></section>

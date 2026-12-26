@@ -3,10 +3,11 @@ import { RecentInstallations } from "../components/installations";
 import { Page } from "../components/site-shell";
 
 const canonical = "https://stonematch.co.uk/worktops-west-midlands/";
-const title = "Quartz & Porcelain Worktops in the West Midlands | StoneMatch";
-const description = "Quartz and porcelain worktops across the West Midlands. Birmingham, the Black Country and the towns around them each have a page. Send the plan and the postcode.";
+const title = "Quartz Worktops West Midlands | Birmingham & Black Country | StoneMatch";
+const description = "Quartz and porcelain worktops across the West Midlands, including Birmingham, Solihull, Wolverhampton and Dudley. Send the kitchen plan and postcode for a matched quote.";
 
 const faqs: [string, string][] = [
+ ["Do you cover quartz worktops across the West Midlands?", "Yes. This page is the regional overview for quartz and porcelain worktops. Birmingham, Solihull and Sutton Coldfield have one page. Wolverhampton, Dudley and the Black Country have another. Send the postcode with the plan."],
  ["Which West Midlands towns have their own page?", "Birmingham, Solihull and Sutton Coldfield have one page. Wolverhampton, Dudley and the Black Country have another. Worcester, Warwickshire, Shropshire and Staffordshire are separate pages, linked from the areas we cover."],
  ["Is the West Midlands page enough on its own?", "It explains the region. If you know the town, the town page is the better place to start, because the access and the neighbouring areas are written for that place."],
  ["What do I send?", "The kitchen plan and the postcode. A quote you already hold can come with it. If you have no plan, use kitchen design help."],
@@ -43,8 +44,8 @@ export default function WestMidlands() {
   <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
   <section className="page-hero"><div className="shell narrow">
    <p className="eyebrow">StoneMatch · West Midlands</p>
-   <h1>Stone worktops in the West Midlands.</h1>
-   <p className="lead">Birmingham, Solihull, Sutton Coldfield, Wolverhampton and Dudley are all in this region, and they now have their own pages. This one is the overview: quartz, porcelain, and how a plan becomes a fitted worktop.</p>
+   <h1>Quartz worktops in the West Midlands.</h1>
+   <p className="lead">Birmingham, Solihull, Sutton Coldfield, Wolverhampton and Dudley are all in this region, and they have their own pages. This one is the West Midlands overview: quartz, porcelain, kitchen worktops, and how a plan becomes a fitted job.</p>
    <EnquiryActions location="worktops-west-midlands" tone="dark" quoteHref="/check-my-quote/" noQuoteHref="/no-quote/" />
   </div></section>
   <section className="section light"><div className="shell">
@@ -59,7 +60,7 @@ export default function WestMidlands() {
     <article><span>Quartz</span><h3>Colour you can repeat</h3><p>A practical indoor worktop for a West Midlands kitchen that wants one colour across the tops and splashback, without a sealing routine. Thickness and edge still have to suit the units.</p></article>
     <article><span>Porcelain</span><h3>Heat and a slimmer edge</h3><p>Compare porcelain when the hob, a slim profile, or a built-up island is the reason for the material. It is fabricated differently from quartz.</p></article>
    </div>
-   <p className="guide-further"><a href="/guides/quartz-vs-porcelain-worktops/">Quartz vs porcelain</a> · <a href="/guides/quartz-vs-granite-worktops/">Quartz vs granite</a> · <a href="/guides/worktop-edge-profiles/">Edge profiles</a> · <a href="/guides/how-much-do-quartz-worktops-cost/">What changes a quartz quote</a></p>
+   <p className="guide-further"><a href="/guides/quartz-vs-porcelain-worktops/">Quartz vs porcelain</a> · <a href="/guides/quartz-vs-granite-worktops/">Quartz vs granite</a> · <a href="/guides/20mm-vs-30mm-quartz-worktops/">20mm vs 30mm quartz</a> · <a href="/guides/worktop-edge-profiles/">Edge profiles</a> · <a href="/guides/how-to-compare-worktop-quotes/">Compare worktop quotes</a> · <a href="/guides/how-much-do-quartz-worktops-cost/">What changes a quartz quote</a></p>
   </div></section>
   <section className="section light"><div className="shell narrow">
    <p className="eyebrow dark">Questions</p>
