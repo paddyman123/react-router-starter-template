@@ -52,6 +52,8 @@ export function Welcome({ message: _message }: { message: string }) {
     <p><a className="text-link" href="/materials/quartz/">Quartz worktops →</a><br />Explore engineered stone designs, brands and the details that affect your quotation.</p>
     <p><a className="text-link" href="/materials/quartz/brands/eclos/">Eclos worktops →</a><br />Cosentino's inlayered mineral surface, with official Eclectic Veins slab photography.</p>
     <p><a className="text-link" href="/materials/quartz/brands/silestone/">Silestone →</a> · <a className="text-link" href="/materials/quartz/brands/caesarstone/">Caesarstone →</a> · <a className="text-link" href="/materials/porcelain/brands/dekton/">Dekton →</a></p>
+    <p><a className="text-link" href="/materials/brand-colours/">Search brand colours →</a><br />Open dedicated pages for the current UK Eclos, Silestone, Dekton and Caesarstone catalogues.</p>
+    <p><a className="text-link" href="/materials/quartz/brands/nile-quartz/">Nile Quartz →</a> · <a className="text-link" href="/materials/quartz/brands/unistone-bqs/">Unistone / BQS →</a> · <a className="text-link" href="/materials/quartz/partner-range/london-grey/">London Grey →</a></p>
     <p><a className="text-link" href="/materials/porcelain/">Porcelain worktops →</a><br />Compare porcelain and sintered surfaces, thicknesses and fabrication options.</p>
     <p><a className="text-link" href="/materials/granite/">Granite worktops →</a><br />Choose natural stone by the exact slab and confirm the complete installed specification.</p>
     <p><a className="text-link" href="/materials/marble/">Marble worktops →</a><br />Explore individual natural slabs and understand care and finish before you order.</p>

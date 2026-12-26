@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://stonematch.co.uk/sitemap.xml
+Sitemap: https://stonematch.co.uk/image-sitemap.xml

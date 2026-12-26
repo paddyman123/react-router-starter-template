@@ -36,7 +36,11 @@ export function QuoteCheckForm() {
  const [submitting, setSubmitting] = useState(false);
  const [submitted, setSubmitted] = useState(false);
 
- useEffect(() => { setAttribution(getEnquiryAttribution()); }, []);
+ useEffect(() => {
+  setAttribution(getEnquiryAttribution());
+  const colour = new URLSearchParams(window.location.search).get("colour")?.trim();
+  if (colour) setNotes((current) => current || `Requested colour: ${colour}`);
+ }, []);
 
  function contactInvalid() {
   return { name: !name.trim(), email: !EMAIL.test(email.trim()), phone: false, postcode: !UK_POSTCODE.test(postcode.trim()), consent: !consent };

@@ -1,4 +1,5 @@
 import type { Config } from "@react-router/dev/config";
+import { brandColourPrerenderPaths } from "./app/data/brand-colours";
 import { installationPrerenderPaths } from "./app/data/installations";
 
 export default {
@@ -79,6 +80,7 @@ export default {
   "/materials/quartz/brands/worldwide-stone",
   "/materials/quartz/brands/nile-quartz",
   "/materials/quartz/brands/unistone-bqs",
+  ...brandColourPrerenderPaths,
   "/materials/porcelain",
   "/materials/porcelain/partner-range",
   "/materials/porcelain/brands/dekton",

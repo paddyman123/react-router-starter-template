@@ -193,7 +193,7 @@ export function ColourGallery({
 							const label = [colour.code, colour.name].filter(Boolean).join(" ");
 							return (
 								<article className="colour-gallery-card" key={`${colour.brand}-${colour.slug}`} hidden={!visible}>
-									<button type="button" className="colour-gallery-open" onClick={() => setActiveIndex(index)}>
+									<a className="colour-gallery-open" href={colour.href}>
 										<img
 											src={colour.src}
 											alt={colour.alt}
@@ -206,8 +206,11 @@ export function ColourGallery({
 											<small>{showBrandFilter ? `${colour.brandName} · ${colour.collection}` : colour.collection}</small>
 											<strong>{label}</strong>
 											<em>{[colour.tone, colour.finishes.join(" · "), colour.style].filter(Boolean).join(" · ")}</em>
-											<b>View slab →</b>
+											<b>View colour →</b>
 										</span>
+									</a>
+									<button type="button" className="colour-gallery-preview" onClick={() => setActiveIndex(index)}>
+										Quick preview
 									</button>
 								</article>
 							);
@@ -246,7 +249,8 @@ export function ColourGallery({
 									Next
 								</button>
 							</div>
-							<a className="button gold" href="/check-my-quote/">Check a quote for this colour →</a>
+							<a className="button gold" href={active.href}>Open colour page →</a>
+							<a className="text-link" href="/check-my-quote/">Check a quote for this colour →</a>
 						</div>
 					</div>
 				</div>

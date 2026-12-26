@@ -32,7 +32,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Eclos Lumer Glossy slab",
 		width: 960,
 		height: 464,
-		href: "/materials/quartz/brands/eclos/",
+		href: "/materials/quartz/brands/eclos/lumer/",
 	},
 	{
 		brand: "eclos",
@@ -49,7 +49,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Eclos Veilr Smooth slab",
 		width: 960,
 		height: 464,
-		href: "/materials/quartz/brands/eclos/",
+		href: "/materials/quartz/brands/eclos/veilr/",
 	},
 	{
 		brand: "eclos",
@@ -66,7 +66,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Eclos Vancor Smooth slab",
 		width: 960,
 		height: 464,
-		href: "/materials/quartz/brands/eclos/",
+		href: "/materials/quartz/brands/eclos/vancor/",
 	},
 	{
 		brand: "eclos",
@@ -83,7 +83,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Eclos Legnd Smooth slab",
 		width: 960,
 		height: 464,
-		href: "/materials/quartz/brands/eclos/",
+		href: "/materials/quartz/brands/eclos/legnd/",
 	},
 	{
 		brand: "eclos",
@@ -100,7 +100,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Eclos Phantome Smooth slab",
 		width: 960,
 		height: 464,
-		href: "/materials/quartz/brands/eclos/",
+		href: "/materials/quartz/brands/eclos/phantome/",
 	},
 	{
 		brand: "eclos",
@@ -117,7 +117,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Eclos Sandr Smooth slab",
 		width: 960,
 		height: 464,
-		href: "/materials/quartz/brands/eclos/",
+		href: "/materials/quartz/brands/eclos/sandr/",
 	},
 	{
 		brand: "eclos",
@@ -134,7 +134,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Eclos Landr Glossy slab",
 		width: 960,
 		height: 464,
-		href: "/materials/quartz/brands/eclos/",
+		href: "/materials/quartz/brands/eclos/landr/",
 	},
 	{
 		brand: "eclos",
@@ -151,7 +151,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Eclos Wondr Glossy slab",
 		width: 960,
 		height: 464,
-		href: "/materials/quartz/brands/eclos/",
+		href: "/materials/quartz/brands/eclos/wondr/",
 	},
 	{
 		brand: "eclos",
@@ -168,7 +168,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Eclos Ivora Smooth slab",
 		width: 960,
 		height: 464,
-		href: "/materials/quartz/brands/eclos/",
+		href: "/materials/quartz/brands/eclos/ivora/",
 	},
 	{
 		brand: "eclos",
@@ -185,7 +185,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Eclos Tajnar Glossy slab",
 		width: 960,
 		height: 464,
-		href: "/materials/quartz/brands/eclos/",
+		href: "/materials/quartz/brands/eclos/tajnar/",
 	},
 	{
 		brand: "silestone",
@@ -202,7 +202,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Silestone Taj Luum Polished slab",
 		width: 960,
 		height: 450,
-		href: "/materials/quartz/brands/silestone/",
+		href: "/materials/quartz/brands/silestone/taj-luum/",
 	},
 	{
 		brand: "silestone",
@@ -219,7 +219,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Silestone Clay Veil Suede slab",
 		width: 960,
 		height: 464,
-		href: "/materials/quartz/brands/silestone/",
+		href: "/materials/quartz/brands/silestone/clay-veil/",
 	},
 	{
 		brand: "silestone",
@@ -236,7 +236,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Silestone Soft Sand Polished · Suede slab",
 		width: 960,
 		height: 464,
-		href: "/materials/quartz/brands/silestone/",
+		href: "/materials/quartz/brands/silestone/soft-sand/",
 	},
 	{
 		brand: "silestone",
@@ -253,7 +253,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Silestone Calacatta Tova Polished slab",
 		width: 960,
 		height: 464,
-		href: "/materials/quartz/brands/silestone/",
+		href: "/materials/quartz/brands/silestone/calacatta-tova/",
 	},
 	{
 		brand: "silestone",
@@ -270,7 +270,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Silestone Bronze Rivers Polished slab",
 		width: 960,
 		height: 464,
-		href: "/materials/quartz/brands/silestone/",
+		href: "/materials/quartz/brands/silestone/bronze-rivers/",
 	},
 	{
 		brand: "silestone",
@@ -287,7 +287,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Silestone Persian White Polished · Suede slab",
 		width: 960,
 		height: 464,
-		href: "/materials/quartz/brands/silestone/",
+		href: "/materials/quartz/brands/silestone/persian-white/",
 	},
 	{
 		brand: "silestone",
@@ -304,7 +304,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Silestone Motion Grey Polished · Suede slab",
 		width: 960,
 		height: 464,
-		href: "/materials/quartz/brands/silestone/",
+		href: "/materials/quartz/brands/silestone/motion-grey/",
 	},
 	{
 		brand: "silestone",
@@ -321,7 +321,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Silestone Linen Cream Polished · Suede slab",
 		width: 960,
 		height: 464,
-		href: "/materials/quartz/brands/silestone/",
+		href: "/materials/quartz/brands/silestone/linen-cream/",
 	},
 	{
 		brand: "silestone",
@@ -338,7 +338,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Silestone Siberian Polished slab",
 		width: 960,
 		height: 464,
-		href: "/materials/quartz/brands/silestone/",
+		href: "/materials/quartz/brands/silestone/siberian/",
 	},
 	{
 		brand: "silestone",
@@ -355,7 +355,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Silestone Blanc Élysée Polished · Suede slab",
 		width: 960,
 		height: 464,
-		href: "/materials/quartz/brands/silestone/",
+		href: "/materials/quartz/brands/silestone/blanc-elysee/",
 	},
 	{
 		brand: "silestone",
@@ -372,7 +372,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Silestone Jardin Emerald Polished · Suede slab",
 		width: 960,
 		height: 600,
-		href: "/materials/quartz/brands/silestone/",
+		href: "/materials/quartz/brands/silestone/jardin-emerald/",
 	},
 	{
 		brand: "silestone",
@@ -389,7 +389,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Silestone Rivière Rose Polished slab",
 		width: 960,
 		height: 464,
-		href: "/materials/quartz/brands/silestone/",
+		href: "/materials/quartz/brands/silestone/riviere-rose/",
 	},
 	{
 		brand: "silestone",
@@ -406,7 +406,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Silestone Coral Clay Colour Qx (Mocha Haze) Polished · Suede slab",
 		width: 960,
 		height: 472,
-		href: "/materials/quartz/brands/silestone/",
+		href: "/materials/quartz/brands/silestone/coral-clay-colour-qx-mocha-haze/",
 	},
 	{
 		brand: "silestone",
@@ -423,7 +423,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Silestone Ffrom02 Suede slab",
 		width: 960,
 		height: 464,
-		href: "/materials/quartz/brands/silestone/",
+		href: "/materials/quartz/brands/silestone/ffrom02/",
 	},
 	{
 		brand: "silestone",
@@ -440,7 +440,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Silestone Ffrom03 Suede slab",
 		width: 960,
 		height: 464,
-		href: "/materials/quartz/brands/silestone/",
+		href: "/materials/quartz/brands/silestone/ffrom03/",
 	},
 	{
 		brand: "silestone",
@@ -457,7 +457,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Silestone Raw D Suede slab",
 		width: 960,
 		height: 464,
-		href: "/materials/quartz/brands/silestone/",
+		href: "/materials/quartz/brands/silestone/raw-d/",
 	},
 	{
 		brand: "silestone",
@@ -474,7 +474,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Silestone Raw A Suede slab",
 		width: 960,
 		height: 464,
-		href: "/materials/quartz/brands/silestone/",
+		href: "/materials/quartz/brands/silestone/raw-a/",
 	},
 	{
 		brand: "silestone",
@@ -491,7 +491,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Silestone Ffrom01 Suede slab",
 		width: 960,
 		height: 464,
-		href: "/materials/quartz/brands/silestone/",
+		href: "/materials/quartz/brands/silestone/ffrom01/",
 	},
 	{
 		brand: "silestone",
@@ -508,7 +508,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Silestone Romantic Ash Suede N-Boost · Polished N-Boost slab",
 		width: 960,
 		height: 476,
-		href: "/materials/quartz/brands/silestone/",
+		href: "/materials/quartz/brands/silestone/romantic-ash/",
 	},
 	{
 		brand: "silestone",
@@ -525,7 +525,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Silestone Bohemian Flame Suede slab",
 		width: 960,
 		height: 456,
-		href: "/materials/quartz/brands/silestone/",
+		href: "/materials/quartz/brands/silestone/bohemian-flame/",
 	},
 	{
 		brand: "silestone",
@@ -542,7 +542,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Silestone Victorian Silver Polished slab",
 		width: 960,
 		height: 452,
-		href: "/materials/quartz/brands/silestone/",
+		href: "/materials/quartz/brands/silestone/victorian-silver/",
 	},
 	{
 		brand: "silestone",
@@ -559,7 +559,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Silestone Versailles Ivory Polished slab",
 		width: 960,
 		height: 470,
-		href: "/materials/quartz/brands/silestone/",
+		href: "/materials/quartz/brands/silestone/versailles-ivory/",
 	},
 	{
 		brand: "silestone",
@@ -576,7 +576,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Silestone Parisien Bleu Polished slab",
 		width: 960,
 		height: 454,
-		href: "/materials/quartz/brands/silestone/",
+		href: "/materials/quartz/brands/silestone/parisien-bleu/",
 	},
 	{
 		brand: "silestone",
@@ -593,7 +593,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Silestone Brass Relish Suede slab",
 		width: 960,
 		height: 458,
-		href: "/materials/quartz/brands/silestone/",
+		href: "/materials/quartz/brands/silestone/brass-relish/",
 	},
 	{
 		brand: "silestone",
@@ -610,7 +610,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Silestone Lime Delight Suede slab",
 		width: 960,
 		height: 462,
-		href: "/materials/quartz/brands/silestone/",
+		href: "/materials/quartz/brands/silestone/lime-delight/",
 	},
 	{
 		brand: "silestone",
@@ -627,7 +627,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Silestone Cinder Craze Suede slab",
 		width: 960,
 		height: 458,
-		href: "/materials/quartz/brands/silestone/",
+		href: "/materials/quartz/brands/silestone/cinder-craze/",
 	},
 	{
 		brand: "silestone",
@@ -644,7 +644,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Silestone Concrete Pulse Suede slab",
 		width: 960,
 		height: 466,
-		href: "/materials/quartz/brands/silestone/",
+		href: "/materials/quartz/brands/silestone/concrete-pulse/",
 	},
 	{
 		brand: "silestone",
@@ -661,7 +661,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Silestone Ethereal Haze Polished slab",
 		width: 960,
 		height: 614,
-		href: "/materials/quartz/brands/silestone/",
+		href: "/materials/quartz/brands/silestone/ethereal-haze/",
 	},
 	{
 		brand: "silestone",
@@ -678,7 +678,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Silestone Ethereal Noctis Polished slab",
 		width: 960,
 		height: 462,
-		href: "/materials/quartz/brands/silestone/",
+		href: "/materials/quartz/brands/silestone/ethereal-noctis/",
 	},
 	{
 		brand: "silestone",
@@ -695,7 +695,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Silestone Ethereal Glow Polished · Suede slab",
 		width: 960,
 		height: 440,
-		href: "/materials/quartz/brands/silestone/",
+		href: "/materials/quartz/brands/silestone/ethereal-glow/",
 	},
 	{
 		brand: "silestone",
@@ -712,7 +712,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Silestone Poblenou Suede slab",
 		width: 960,
 		height: 444,
-		href: "/materials/quartz/brands/silestone/",
+		href: "/materials/quartz/brands/silestone/poblenou/",
 	},
 	{
 		brand: "silestone",
@@ -729,7 +729,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Silestone Nolita Suede slab",
 		width: 960,
 		height: 470,
-		href: "/materials/quartz/brands/silestone/",
+		href: "/materials/quartz/brands/silestone/nolita/",
 	},
 	{
 		brand: "silestone",
@@ -746,7 +746,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Silestone Lusso Polished slab",
 		width: 960,
 		height: 436,
-		href: "/materials/quartz/brands/silestone/",
+		href: "/materials/quartz/brands/silestone/lusso/",
 	},
 	{
 		brand: "silestone",
@@ -763,7 +763,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Silestone Miami White Polished · Suede slab",
 		width: 960,
 		height: 434,
-		href: "/materials/quartz/brands/silestone/",
+		href: "/materials/quartz/brands/silestone/miami-white/",
 	},
 	{
 		brand: "silestone",
@@ -780,7 +780,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Silestone Miami Vena Polished · Suede slab",
 		width: 960,
 		height: 520,
-		href: "/materials/quartz/brands/silestone/",
+		href: "/materials/quartz/brands/silestone/miami-vena/",
 	},
 	{
 		brand: "silestone",
@@ -797,7 +797,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Silestone Lagoon Polished · Suede slab",
 		width: 960,
 		height: 466,
-		href: "/materials/quartz/brands/silestone/",
+		href: "/materials/quartz/brands/silestone/lagoon/",
 	},
 	{
 		brand: "silestone",
@@ -814,7 +814,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Silestone Desert Silver Polished · Suede slab",
 		width: 960,
 		height: 436,
-		href: "/materials/quartz/brands/silestone/",
+		href: "/materials/quartz/brands/silestone/desert-silver/",
 	},
 	{
 		brand: "silestone",
@@ -831,7 +831,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Silestone Night Tebas18 Polished · Suede slab",
 		width: 960,
 		height: 466,
-		href: "/materials/quartz/brands/silestone/",
+		href: "/materials/quartz/brands/silestone/night-tebas18/",
 	},
 	{
 		brand: "silestone",
@@ -848,7 +848,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Silestone White Arabesque Polished slab",
 		width: 960,
 		height: 470,
-		href: "/materials/quartz/brands/silestone/",
+		href: "/materials/quartz/brands/silestone/white-arabesque/",
 	},
 	{
 		brand: "silestone",
@@ -865,7 +865,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Silestone Pearl Jasmine Polished · Suede slab",
 		width: 960,
 		height: 482,
-		href: "/materials/quartz/brands/silestone/",
+		href: "/materials/quartz/brands/silestone/pearl-jasmine/",
 	},
 	{
 		brand: "silestone",
@@ -882,7 +882,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Silestone Et Marquina Suede N-Boost · Polished N-Boost slab",
 		width: 960,
 		height: 464,
-		href: "/materials/quartz/brands/silestone/",
+		href: "/materials/quartz/brands/silestone/et-marquina/",
 	},
 	{
 		brand: "silestone",
@@ -899,7 +899,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Silestone Charcoal Soapstone Polished · Suede slab",
 		width: 960,
 		height: 448,
-		href: "/materials/quartz/brands/silestone/",
+		href: "/materials/quartz/brands/silestone/charcoal-soapstone/",
 	},
 	{
 		brand: "silestone",
@@ -916,7 +916,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Silestone Et Calacatta Gold Polished · Suede slab",
 		width: 960,
 		height: 466,
-		href: "/materials/quartz/brands/silestone/",
+		href: "/materials/quartz/brands/silestone/et-calacatta-gold/",
 	},
 	{
 		brand: "silestone",
@@ -933,7 +933,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Silestone Et Statuario Polished · Suede slab",
 		width: 960,
 		height: 476,
-		href: "/materials/quartz/brands/silestone/",
+		href: "/materials/quartz/brands/silestone/et-statuario/",
 	},
 	{
 		brand: "silestone",
@@ -950,7 +950,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Silestone Snowy Ibiza Polished · Suede slab",
 		width: 960,
 		height: 462,
-		href: "/materials/quartz/brands/silestone/",
+		href: "/materials/quartz/brands/silestone/snowy-ibiza/",
 	},
 	{
 		brand: "silestone",
@@ -967,7 +967,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Silestone Ariel Polished · Suede slab",
 		width: 960,
 		height: 464,
-		href: "/materials/quartz/brands/silestone/",
+		href: "/materials/quartz/brands/silestone/ariel/",
 	},
 	{
 		brand: "silestone",
@@ -984,7 +984,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Silestone Blanco Maple Polished · Suede slab",
 		width: 960,
 		height: 466,
-		href: "/materials/quartz/brands/silestone/",
+		href: "/materials/quartz/brands/silestone/blanco-maple/",
 	},
 	{
 		brand: "silestone",
@@ -1001,7 +1001,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Silestone Blanco Norte14 Polished · Suede slab",
 		width: 960,
 		height: 466,
-		href: "/materials/quartz/brands/silestone/",
+		href: "/materials/quartz/brands/silestone/blanco-norte14/",
 	},
 	{
 		brand: "silestone",
@@ -1018,7 +1018,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Silestone White Storm14 Polished slab",
 		width: 960,
 		height: 466,
-		href: "/materials/quartz/brands/silestone/",
+		href: "/materials/quartz/brands/silestone/white-storm14/",
 	},
 	{
 		brand: "silestone",
@@ -1035,7 +1035,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Silestone Stellar Blanco13 Polished · Suede slab",
 		width: 960,
 		height: 466,
-		href: "/materials/quartz/brands/silestone/",
+		href: "/materials/quartz/brands/silestone/stellar-blanco13/",
 	},
 	{
 		brand: "silestone",
@@ -1052,7 +1052,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Silestone Lyra Polished slab",
 		width: 960,
 		height: 466,
-		href: "/materials/quartz/brands/silestone/",
+		href: "/materials/quartz/brands/silestone/lyra/",
 	},
 	{
 		brand: "silestone",
@@ -1069,7 +1069,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Silestone Gris Expo Volcano · Polished · Suede slab",
 		width: 960,
 		height: 466,
-		href: "/materials/quartz/brands/silestone/",
+		href: "/materials/quartz/brands/silestone/gris-expo/",
 	},
 	{
 		brand: "silestone",
@@ -1086,7 +1086,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Silestone Marengo Polished · Suede slab",
 		width: 960,
 		height: 466,
-		href: "/materials/quartz/brands/silestone/",
+		href: "/materials/quartz/brands/silestone/marengo/",
 	},
 	{
 		brand: "dekton",
@@ -1103,7 +1103,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Talma Matte slab",
 		width: 960,
 		height: 474,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/talma/",
 	},
 	{
 		brand: "dekton",
@@ -1120,7 +1120,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Akara Matte slab",
 		width: 960,
 		height: 474,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/akara/",
 	},
 	{
 		brand: "dekton",
@@ -1137,7 +1137,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Kobuk Velvet slab",
 		width: 960,
 		height: 436,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/kobuk/",
 	},
 	{
 		brand: "dekton",
@@ -1154,7 +1154,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Nordal Velvet slab",
 		width: 960,
 		height: 480,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/nordal/",
 	},
 	{
 		brand: "dekton",
@@ -1171,7 +1171,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Grekk Matte slab",
 		width: 960,
 		height: 474,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/grekk/",
 	},
 	{
 		brand: "dekton",
@@ -1188,7 +1188,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Borealis Polished slab",
 		width: 960,
 		height: 432,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/borealis/",
 	},
 	{
 		brand: "dekton",
@@ -1205,7 +1205,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Evok Matte slab",
 		width: 960,
 		height: 438,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/evok/",
 	},
 	{
 		brand: "dekton",
@@ -1222,7 +1222,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Keena Matte slab",
 		width: 960,
 		height: 426,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/keena/",
 	},
 	{
 		brand: "dekton",
@@ -1239,7 +1239,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Thala Matte slab",
 		width: 960,
 		height: 432,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/thala/",
 	},
 	{
 		brand: "dekton",
@@ -1256,7 +1256,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Kedar Matte slab",
 		width: 960,
 		height: 420,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/kedar/",
 	},
 	{
 		brand: "dekton",
@@ -1273,7 +1273,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Zira Matte slab",
 		width: 960,
 		height: 432,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/zira/",
 	},
 	{
 		brand: "dekton",
@@ -1290,7 +1290,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Nara Velvet slab",
 		width: 960,
 		height: 432,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/nara/",
 	},
 	{
 		brand: "dekton",
@@ -1307,7 +1307,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Nebu Matte slab",
 		width: 960,
 		height: 432,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/nebu/",
 	},
 	{
 		brand: "dekton",
@@ -1324,7 +1324,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Ava Matte slab",
 		width: 960,
 		height: 432,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/ava/",
 	},
 	{
 		brand: "dekton",
@@ -1341,7 +1341,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Trevi Matte slab",
 		width: 960,
 		height: 432,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/trevi/",
 	},
 	{
 		brand: "dekton",
@@ -1358,7 +1358,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Polar Matte · Grip+ slab",
 		width: 960,
 		height: 432,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/polar/",
 	},
 	{
 		brand: "dekton",
@@ -1375,7 +1375,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Adia Matte slab",
 		width: 960,
 		height: 432,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/adia/",
 	},
 	{
 		brand: "dekton",
@@ -1392,7 +1392,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Sabbia Matte · Grip+ slab",
 		width: 960,
 		height: 432,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/sabbia/",
 	},
 	{
 		brand: "dekton",
@@ -1409,7 +1409,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Avorio Matte slab",
 		width: 960,
 		height: 436,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/avorio/",
 	},
 	{
 		brand: "dekton",
@@ -1426,7 +1426,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Grigio Matte · Grip+ slab",
 		width: 960,
 		height: 428,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/grigio/",
 	},
 	{
 		brand: "dekton",
@@ -1443,7 +1443,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Sandik Grip+ · Velvet slab",
 		width: 960,
 		height: 432,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/sandik/",
 	},
 	{
 		brand: "dekton",
@@ -1460,7 +1460,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Grafite Matte · Grip+ slab",
 		width: 960,
 		height: 434,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/grafite/",
 	},
 	{
 		brand: "dekton",
@@ -1477,7 +1477,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Marmorio Matte · Grip+ slab",
 		width: 960,
 		height: 484,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/marmorio/",
 	},
 	{
 		brand: "dekton",
@@ -1494,7 +1494,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Nebbia Matte · Grip+ slab",
 		width: 960,
 		height: 438,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/nebbia/",
 	},
 	{
 		brand: "dekton",
@@ -1511,7 +1511,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Ceppo Matte slab",
 		width: 960,
 		height: 438,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/ceppo/",
 	},
 	{
 		brand: "dekton",
@@ -1528,7 +1528,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Dunna Polished slab",
 		width: 960,
 		height: 434,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/dunna/",
 	},
 	{
 		brand: "dekton",
@@ -1545,7 +1545,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Salina Polished slab",
 		width: 960,
 		height: 424,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/salina/",
 	},
 	{
 		brand: "dekton",
@@ -1562,7 +1562,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Marina Velvet slab",
 		width: 960,
 		height: 426,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/marina/",
 	},
 	{
 		brand: "dekton",
@@ -1579,7 +1579,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Albarium Matte · Grip+ slab",
 		width: 960,
 		height: 440,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/albarium/",
 	},
 	{
 		brand: "dekton",
@@ -1596,7 +1596,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Awake Polished slab",
 		width: 960,
 		height: 440,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/awake/",
 	},
 	{
 		brand: "dekton",
@@ -1613,7 +1613,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Somnia Matte slab",
 		width: 960,
 		height: 428,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/somnia/",
 	},
 	{
 		brand: "dekton",
@@ -1630,7 +1630,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Trance Polished slab",
 		width: 960,
 		height: 430,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/trance/",
 	},
 	{
 		brand: "dekton",
@@ -1647,7 +1647,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Neural Velvet slab",
 		width: 960,
 		height: 446,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/neural/",
 	},
 	{
 		brand: "dekton",
@@ -1664,7 +1664,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Lucid Polished slab",
 		width: 960,
 		height: 438,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/lucid/",
 	},
 	{
 		brand: "dekton",
@@ -1681,7 +1681,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Morpheus Velvet slab",
 		width: 960,
 		height: 440,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/morpheus/",
 	},
 	{
 		brand: "dekton",
@@ -1698,7 +1698,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Reverie Velvet slab",
 		width: 960,
 		height: 440,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/reverie/",
 	},
 	{
 		brand: "dekton",
@@ -1715,7 +1715,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Argentium Matte · Grip+ slab",
 		width: 960,
 		height: 432,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/argentium/",
 	},
 	{
 		brand: "dekton",
@@ -1732,7 +1732,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Umber Matte slab",
 		width: 960,
 		height: 430,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/umber/",
 	},
 	{
 		brand: "dekton",
@@ -1749,7 +1749,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Nacre Grip+ · Velvet slab",
 		width: 960,
 		height: 440,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/nacre/",
 	},
 	{
 		brand: "dekton",
@@ -1766,7 +1766,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Kovik Matte slab",
 		width: 960,
 		height: 440,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/kovik/",
 	},
 	{
 		brand: "dekton",
@@ -1783,7 +1783,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Helena Polished slab",
 		width: 960,
 		height: 440,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/helena/",
 	},
 	{
 		brand: "dekton",
@@ -1800,7 +1800,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Khalo Polished slab",
 		width: 960,
 		height: 440,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/khalo/",
 	},
 	{
 		brand: "dekton",
@@ -1817,7 +1817,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Aeris Matte · Grip+ slab",
 		width: 960,
 		height: 440,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/aeris/",
 	},
 	{
 		brand: "dekton",
@@ -1834,7 +1834,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Rem Velvet slab",
 		width: 960,
 		height: 432,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/rem/",
 	},
 	{
 		brand: "dekton",
@@ -1851,7 +1851,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Laurent Matte slab",
 		width: 960,
 		height: 416,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/laurent/",
 	},
 	{
 		brand: "dekton",
@@ -1868,7 +1868,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Eter Matte slab",
 		width: 960,
 		height: 440,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/eter/",
 	},
 	{
 		brand: "dekton",
@@ -1885,7 +1885,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Taga Polished slab",
 		width: 960,
 		height: 438,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/taga/",
 	},
 	{
 		brand: "dekton",
@@ -1902,7 +1902,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Moone Matte slab",
 		width: 960,
 		height: 466,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/moone/",
 	},
 	{
 		brand: "dekton",
@@ -1919,7 +1919,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Arga Polished slab",
 		width: 960,
 		height: 424,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/arga/",
 	},
 	{
 		brand: "dekton",
@@ -1936,7 +1936,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Bromo Matte slab",
 		width: 960,
 		height: 434,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/bromo/",
 	},
 	{
 		brand: "dekton",
@@ -1953,7 +1953,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Lunar Matte · Grip+ slab",
 		width: 960,
 		height: 444,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/lunar/",
 	},
 	{
 		brand: "dekton",
@@ -1970,7 +1970,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Kreta Matte · Grip+ slab",
 		width: 960,
 		height: 434,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/kreta/",
 	},
 	{
 		brand: "dekton",
@@ -1987,7 +1987,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Laos Matte slab",
 		width: 960,
 		height: 428,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/laos/",
 	},
 	{
 		brand: "dekton",
@@ -2004,7 +2004,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Kira Matte slab",
 		width: 960,
 		height: 440,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/kira/",
 	},
 	{
 		brand: "dekton",
@@ -2021,7 +2021,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Soke Matte slab",
 		width: 960,
 		height: 426,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/soke/",
 	},
 	{
 		brand: "dekton",
@@ -2038,7 +2038,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Natura Polished slab",
 		width: 960,
 		height: 438,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/natura/",
 	},
 	{
 		brand: "dekton",
@@ -2055,7 +2055,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Halo Polished slab",
 		width: 960,
 		height: 466,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/halo/",
 	},
 	{
 		brand: "dekton",
@@ -2072,7 +2072,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Entzo Matte slab",
 		width: 960,
 		height: 440,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/entzo/",
 	},
 	{
 		brand: "dekton",
@@ -2089,7 +2089,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Trilium Matte slab",
 		width: 960,
 		height: 436,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/trilium/",
 	},
 	{
 		brand: "dekton",
@@ -2106,7 +2106,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Kelya Matte slab",
 		width: 960,
 		height: 434,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/kelya/",
 	},
 	{
 		brand: "dekton",
@@ -2123,7 +2123,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Bergen Polished slab",
 		width: 960,
 		height: 428,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/bergen/",
 	},
 	{
 		brand: "dekton",
@@ -2140,7 +2140,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Domoos Matte slab",
 		width: 960,
 		height: 466,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/domoos/",
 	},
 	{
 		brand: "dekton",
@@ -2157,7 +2157,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Aura Matte slab",
 		width: 960,
 		height: 440,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/aura/",
 	},
 	{
 		brand: "dekton",
@@ -2174,7 +2174,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Danae Matte · Grip+ slab",
 		width: 960,
 		height: 466,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/danae/",
 	},
 	{
 		brand: "dekton",
@@ -2191,7 +2191,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Zenith Matte slab",
 		width: 960,
 		height: 960,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/zenith/",
 	},
 	{
 		brand: "dekton",
@@ -2208,7 +2208,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Dekton Sirius Matte slab",
 		width: 960,
 		height: 960,
-		href: "/materials/porcelain/brands/dekton/",
+		href: "/materials/porcelain/brands/dekton/sirius/",
 	},
 	{
 		brand: "caesarstone",
@@ -2225,7 +2225,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 4044 Airy Concrete Rough Concrete slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/4044-airy-concrete/",
 	},
 	{
 		brand: "caesarstone",
@@ -2242,7 +2242,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 410 Aluminous Ultra Rough slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/410-aluminous/",
 	},
 	{
 		brand: "caesarstone",
@@ -2259,7 +2259,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 8250 Andes Trail Polished slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/8250-andes-trail/",
 	},
 	{
 		brand: "caesarstone",
@@ -2276,7 +2276,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 536 Antikella Honed slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/536-antikella/",
 	},
 	{
 		brand: "caesarstone",
@@ -2293,7 +2293,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 5171 Arabetto Polished slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/5171-arabetto/",
 	},
 	{
 		brand: "caesarstone",
@@ -2310,7 +2310,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 505 Archetta Honed slab",
 		width: 960,
 		height: 446,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/505-archetta/",
 	},
 	{
 		brand: "caesarstone",
@@ -2327,7 +2327,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 5112 Aterra Blanca Polished slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/5112-aterra-blanca/",
 	},
 	{
 		brand: "caesarstone",
@@ -2344,7 +2344,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 544 Auralux Stone slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/544-auralux/",
 	},
 	{
 		brand: "caesarstone",
@@ -2361,7 +2361,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 6131 Bianco Drift Polished slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/6131-bianco-drift/",
 	},
 	{
 		brand: "caesarstone",
@@ -2378,7 +2378,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 5810 Black Tempal Natural slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/5810-black-tempal/",
 	},
 	{
 		brand: "caesarstone",
@@ -2395,7 +2395,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 5310 Brillianza Polished slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/5310-brillianza/",
 	},
 	{
 		brand: "caesarstone",
@@ -2412,7 +2412,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 5105 Calacatta Dreamwave Polished slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/5105-calacatta-dreamwave/",
 	},
 	{
 		brand: "caesarstone",
@@ -2429,7 +2429,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 5116 Calacatta Nectar Polished slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/5116-calacatta-nectar/",
 	},
 	{
 		brand: "caesarstone",
@@ -2446,7 +2446,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 5131 Calacatta Nuvo Polished slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/5131-calacatta-nuvo/",
 	},
 	{
 		brand: "caesarstone",
@@ -2463,7 +2463,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 5115 Calacatta Stillstorm Polished slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/5115-calacatta-stillstorm/",
 	},
 	{
 		brand: "caesarstone",
@@ -2480,7 +2480,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 8104 Calacatta Thyme Polished slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/8104-calacatta-thyme/",
 	},
 	{
 		brand: "caesarstone",
@@ -2497,7 +2497,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 503 Circa Silk slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/503-circa/",
 	},
 	{
 		brand: "caesarstone",
@@ -2514,7 +2514,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 4130 Clamshell Polished slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/4130-clamshell/",
 	},
 	{
 		brand: "caesarstone",
@@ -2531,7 +2531,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 4011 Cloudburst Concrete Rough Concrete slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/4011-cloudburst-concrete/",
 	},
 	{
 		brand: "caesarstone",
@@ -2548,7 +2548,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 411 Concrita Ultra Rough slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/411-concrita/",
 	},
 	{
 		brand: "caesarstone",
@@ -2565,7 +2565,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 5820 Darcrest Honed slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/5820-darcrest/",
 	},
 	{
 		brand: "caesarstone",
@@ -2582,7 +2582,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 582 Dolcivio Silk slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/582-dolcivio/",
 	},
 	{
 		brand: "caesarstone",
@@ -2599,7 +2599,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 5140 Dreamy Carrara Honed slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/5140-dreamy-carrara/",
 	},
 	{
 		brand: "caesarstone",
@@ -2616,7 +2616,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 5151 Empira White Polished slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/5151-empira-white/",
 	},
 	{
 		brand: "caesarstone",
@@ -2633,7 +2633,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 514 Emprada Ultra Rough slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/514-emprada/",
 	},
 	{
 		brand: "caesarstone",
@@ -2650,7 +2650,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 545 Fossillia Honed slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/545-fossillia/",
 	},
 	{
 		brand: "caesarstone",
@@ -2667,7 +2667,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 4001 Fresh Concrete Concrete slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/4001-fresh-concrete/",
 	},
 	{
 		brand: "caesarstone",
@@ -2684,7 +2684,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 5141 Frosty Carrina Polished slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/5141-frosty-carrina/",
 	},
 	{
 		brand: "caesarstone",
@@ -2701,7 +2701,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 510 Impermia Honed slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/510-impermia/",
 	},
 	{
 		brand: "caesarstone",
@@ -2718,7 +2718,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 508 Isobellia Silk slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/508-isobellia/",
 	},
 	{
 		brand: "caesarstone",
@@ -2735,7 +2735,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 3100 Jet Black Polished slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/3100-jet-black/",
 	},
 	{
 		brand: "caesarstone",
@@ -2752,7 +2752,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 531 Libretta Honed slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/531-libretta/",
 	},
 	{
 		brand: "caesarstone",
@@ -2769,7 +2769,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 516 Locura Honed slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/516-locura/",
 	},
 	{
 		brand: "caesarstone",
@@ -2786,7 +2786,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 5000 London Grey Polished slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/5000-london-grey/",
 	},
 	{
 		brand: "caesarstone",
@@ -2803,7 +2803,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 581 Lucillia Silk slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/581-lucillia/",
 	},
 	{
 		brand: "caesarstone",
@@ -2820,7 +2820,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 504 Lumena Honed slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/504-lumena/",
 	},
 	{
 		brand: "caesarstone",
@@ -2837,7 +2837,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 5444 Lunar Frost slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/5444-lunar-frost/",
 	},
 	{
 		brand: "caesarstone",
@@ -2854,7 +2854,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 507 Marbannova Silk slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/507-marbannova/",
 	},
 	{
 		brand: "caesarstone",
@@ -2871,7 +2871,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 543 Marenstone Stone slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/543-marenstone/",
 	},
 	{
 		brand: "caesarstone",
@@ -2888,7 +2888,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 506 Mirabel Silk slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/506-mirabel/",
 	},
 	{
 		brand: "caesarstone",
@@ -2905,7 +2905,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 4141 Misty Carrera Polished slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/4141-misty-carrera/",
 	},
 	{
 		brand: "caesarstone",
@@ -2922,7 +2922,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 8151 Moonflow Polished slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/8151-moonflow/",
 	},
 	{
 		brand: "caesarstone",
@@ -2939,7 +2939,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 6046 Moorland Fog Polished slab",
 		width: 960,
 		height: 446,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/6046-moorland-fog/",
 	},
 	{
 		brand: "caesarstone",
@@ -2956,7 +2956,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 542 Mosstone Stone slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/542-mosstone/",
 	},
 	{
 		brand: "caesarstone",
@@ -2973,7 +2973,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 6141 Ocean Foam Polished slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/6141-ocean-foam/",
 	},
 	{
 		brand: "caesarstone",
@@ -2990,7 +2990,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 8477 Ocean Sage Natural slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/8477-ocean-sage/",
 	},
 	{
 		brand: "caesarstone",
@@ -3007,7 +3007,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 509 Onyxa Honed slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/509-onyxa/",
 	},
 	{
 		brand: "caesarstone",
@@ -3024,7 +3024,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 4101 Organic Dawn Polished slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/4101-organic-dawn/",
 	},
 	{
 		brand: "caesarstone",
@@ -3041,7 +3041,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 4201 Organic Dune Polished slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/4201-organic-dune/",
 	},
 	{
 		brand: "caesarstone",
@@ -3058,7 +3058,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 4401 Organic Dusk Polished slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/4401-organic-dusk/",
 	},
 	{
 		brand: "caesarstone",
@@ -3075,7 +3075,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 4600 Organic White Polished slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/4600-organic-white/",
 	},
 	{
 		brand: "caesarstone",
@@ -3092,7 +3092,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 4043 Primordia Rough Concrete slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/4043-primordia/",
 	},
 	{
 		brand: "caesarstone",
@@ -3109,7 +3109,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 1141 Pure White Polished slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/1141-pure-white/",
 	},
 	{
 		brand: "caesarstone",
@@ -3126,7 +3126,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 4004 Raw Concrete Concrete slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/4004-raw-concrete/",
 	},
 	{
 		brand: "caesarstone",
@@ -3143,7 +3143,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 4033 Rugged Concrete Rough Concrete slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/4033-rugged-concrete/",
 	},
 	{
 		brand: "caesarstone",
@@ -3160,7 +3160,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 8252 Sedara Polished slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/8252-sedara/",
 	},
 	{
 		brand: "caesarstone",
@@ -3177,7 +3177,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 4230 Shitake Polished slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/4230-shitake/",
 	},
 	{
 		brand: "caesarstone",
@@ -3194,7 +3194,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 550 Silvax Stone slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/550-silvax/",
 	},
 	{
 		brand: "caesarstone",
@@ -3211,7 +3211,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 502 Sleet Silk slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/502-sleet/",
 	},
 	{
 		brand: "caesarstone",
@@ -3228,7 +3228,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 511 Smokestone Ultra Rough slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/511-smokestone/",
 	},
 	{
 		brand: "caesarstone",
@@ -3245,7 +3245,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 2141 Snow Polished slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/2141-snow/",
 	},
 	{
 		brand: "caesarstone",
@@ -3262,7 +3262,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 501 Snowdrift Silk slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/501-snowdrift/",
 	},
 	{
 		brand: "caesarstone",
@@ -3279,7 +3279,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 5113 Solenna Polished slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/5113-solenna/",
 	},
 	{
 		brand: "caesarstone",
@@ -3296,7 +3296,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 5031 Statuario Maximus Polished slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/5031-statuario-maximus/",
 	},
 	{
 		brand: "caesarstone",
@@ -3313,7 +3313,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 513 Striata Ultra Rough slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/513-striata/",
 	},
 	{
 		brand: "caesarstone",
@@ -3330,7 +3330,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 5212 Taj Royale Polished slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/5212-taj-royale/",
 	},
 	{
 		brand: "caesarstone",
@@ -3347,7 +3347,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 4023 Topus Concrete Rough Concrete slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/4023-topus-concrete/",
 	},
 	{
 		brand: "caesarstone",
@@ -3364,7 +3364,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 512 Transcenda Ultra Rough slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/512-transcenda/",
 	},
 	{
 		brand: "caesarstone",
@@ -3381,7 +3381,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 551 Travina Stone slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/551-travina/",
 	},
 	{
 		brand: "caesarstone",
@@ -3398,7 +3398,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 5100 Vanilla Noir Polished slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/5100-vanilla-noir/",
 	},
 	{
 		brand: "caesarstone",
@@ -3415,7 +3415,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 5143 White Attica Polished slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/5143-white-attica/",
 	},
 	{
 		brand: "caesarstone",
@@ -3432,7 +3432,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 413 White Ciment Ultra Rough slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/413-white-ciment/",
 	},
 	{
 		brand: "caesarstone",
@@ -3449,7 +3449,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 110 Whitenna Honed slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/110-whitenna/",
 	},
 	{
 		brand: "caesarstone",
@@ -3466,7 +3466,7 @@ export const brandColours: BrandColour[] = [
 		alt: "Caesarstone 6338 Woodlands Polished slab",
 		width: 960,
 		height: 308,
-		href: "/materials/quartz/brands/caesarstone/",
+		href: "/materials/quartz/brands/caesarstone/6338-woodlands/",
 	},
 ];
 
@@ -3476,4 +3476,69 @@ export const coloursByBrand = {
 	dekton: brandColours.filter((colour) => colour.brand === "dekton"),
 	caesarstone: brandColours.filter((colour) => colour.brand === "caesarstone"),
 };
+
+export const SITE_ORIGIN = "https://stonematch.co.uk";
+
+export const brandColourPrerenderPaths = brandColours.map((colour) => colour.href.replace(/\/$/, ""));
+
+export function brandColourLabel(colour: BrandColour) {
+	return [colour.code, colour.name].filter(Boolean).join(" ");
+}
+
+export function brandPagePath(colour: BrandColour) {
+	return colour.brand === "dekton"
+		? "/materials/porcelain/brands/dekton/"
+		: `/materials/quartz/brands/${colour.brand}/`;
+}
+
+export function brandCategoryPath(colour: BrandColour) {
+	return colour.brand === "dekton" ? "/materials/porcelain/" : "/materials/quartz/";
+}
+
+export function brandCategoryName(colour: BrandColour) {
+	return colour.brand === "dekton" ? "Porcelain" : "Quartz";
+}
+
+export function brandColourTitle(colour: BrandColour) {
+	return `${colour.brandName} ${brandColourLabel(colour)} Worktop | ${colour.collection} | StoneMatch`;
+}
+
+export function brandColourDescription(colour: BrandColour) {
+	const finish = colour.finishes.length
+		? `${colour.finishes.join(" and ")} finish`
+		: "finish confirmed against the current slab";
+	return `${colour.brandName} ${brandColourLabel(colour)} ${colour.material.toLowerCase()} worktop from the ${colour.collection} collection. ${colour.tone} colour family, ${finish}, ${colour.style} style. Compare the complete installed quote with StoneMatch.`;
+}
+
+export function brandColourEnquiryHref(colour: BrandColour) {
+	const colourName = `${colour.brandName} ${brandColourLabel(colour)}`;
+	return `/check-my-quote/?colour=${encodeURIComponent(colourName)}`;
+}
+
+export function getBrandColour(brand: string, slug: string) {
+	return brandColours.find((colour) => colour.brand === brand && colour.slug === slug);
+}
+
+export function relatedBrandColours(colour: BrandColour, limit = 6) {
+	const sameBrand = brandColours.filter((item) => item.brand === colour.brand && item.slug !== colour.slug);
+	const sameCollection = sameBrand.filter((item) => item.collection === colour.collection);
+	const sameTone = sameBrand.filter((item) => item.collection !== colour.collection && item.tone === colour.tone);
+	const rest = sameBrand.filter((item) => item.collection !== colour.collection && item.tone !== colour.tone);
+	return [...sameCollection, ...sameTone, ...rest].slice(0, limit);
+}
+
+export function brandColourItemList(colours: BrandColour[], name: string, url: string) {
+	return {
+		"@type": "ItemList",
+		name,
+		url,
+		numberOfItems: colours.length,
+		itemListElement: colours.map((colour, index) => ({
+			"@type": "ListItem",
+			position: index + 1,
+			url: `${SITE_ORIGIN}${colour.href}`,
+			name: `${colour.brandName} ${brandColourLabel(colour)}`,
+		})),
+	};
+}
 
