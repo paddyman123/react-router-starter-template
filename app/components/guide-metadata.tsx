@@ -1,14 +1,19 @@
-type GuideMetadataProps = { title: string; canonical: string };
+type GuideMetadataProps = { title: string; canonical: string; description?: string };
 
-export function GuideMetadata({ title, canonical }: GuideMetadataProps) {
+export function GuideMetadata({ title, canonical, description }: GuideMetadataProps) {
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "Article",
         headline: title,
+        ...(description ? { description } : {}),
         mainEntityOfPage: canonical,
+        inLanguage: "en-GB",
+        dateModified: "2026-12-26",
+        author: { "@id": "https://stonematch.co.uk/#organization" },
         publisher: { "@id": "https://stonematch.co.uk/#organization" },
+        image: "https://stonematch.co.uk/og-image.jpg",
       },
       {
         "@type": "BreadcrumbList",

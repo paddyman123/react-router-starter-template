@@ -23,7 +23,10 @@ const faqSchema = {
 const places: [string, string, string][] = [
  ["Birmingham", "/worktops-birmingham/", "Birmingham, Solihull and Sutton Coldfield."],
  ["Black Country", "/worktops-wolverhampton-dudley/", "Wolverhampton, Dudley, and nearby towns such as West Bromwich, Walsall and Stourbridge."],
- ["Worcestershire", "/worktops-worcester/", "Worcester and the county, with Hereford mentioned there."],
+ ["Worcestershire", "/worktops-worcester/", "Worcester, Kidderminster and the county, with Hereford mentioned there."],
+ ["Warwickshire", "/worktops-leamington-warwickshire/", "Royal Leamington Spa, Warwick, Kenilworth and Stratford-upon-Avon."],
+ ["Staffordshire", "/worktops-stafford-stoke/", "Stafford, Stoke-on-Trent, Lichfield and Cannock."],
+ ["Shropshire", "/worktops-telford-shrewsbury/", "Telford, Shrewsbury, Oswestry and Bridgnorth."],
  ["All areas", "/areas-we-cover/", "The full list, including Oxford, Bristol, Leicester and Nottingham."],
 ];
 

@@ -1,8 +1,10 @@
 import { Page } from "../components/site-shell";
+import { breadcrumbList, jsonLd, pageMeta } from "../lib/page-meta";
 
-export function meta(){return [{tagName:"link",rel:"canonical",href:"https://stonematch.co.uk/why-stonematch/"},{title:"Why StoneMatch? | Smarter Worktop Buying"},{name:"description",content:"Why StoneMatch exists: experienced stone industry guidance to help homeowners choose the right worktop, compare like-for-like and avoid overpaying."}]}
+export function meta(){return pageMeta("https://stonematch.co.uk/why-stonematch/","Why StoneMatch? | Smarter Worktop Buying","Why StoneMatch exists: experienced stone industry guidance to help homeowners choose the right worktop, compare like-for-like and avoid overpaying.")}
 
 export default function WhyStoneMatch(){return <Page>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLd(breadcrumbList([{name:"Home",item:"https://stonematch.co.uk/"},{name:"Why StoneMatch",item:"https://stonematch.co.uk/why-stonematch/"}]))}}/>
 <section className="page-hero"><div className="shell narrow"><p className="eyebrow">Why StoneMatch?</p><h1>The worktop you want.<br/><em>Without overpaying.</em></h1><p className="lead">StoneMatch uses stone-industry knowledge and a network of suitable suppliers and fabricators to help homeowners find better-value ways to buy their worktops.</p></div></section>
 
 <section className="section light"><div className="shell split"><div><p className="eyebrow dark">Why we do it</p><h2>Buying worktops should be exciting.<br/><em>Not confusing.</em></h2></div><div className="reason-copy dark-copy"><p>For most homeowners, a stone worktop is a significant purchase. Yet quotations can be difficult to compare and the cheapest headline price is not always the best deal.</p><p>Different materials, thicknesses, edge details, cut-outs, fabrication, templating and installation can all change what you're actually getting for your money.</p><p><strong>StoneMatch exists to help you get more value for your money.</strong> We help you understand the complete proposition so you can make the right choice without overpaying.</p></div></div></section>

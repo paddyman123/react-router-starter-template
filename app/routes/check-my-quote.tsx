@@ -2,7 +2,7 @@ import { NoQuoteForm } from "../components/no-quote-form";
 import { QuoteCheckForm } from "../components/quote-check-form";
 import { Reviews } from "../components/reviews";
 import { Brand } from "../components/site-shell";
-import { localBusinessSchema } from "../lib/local-business";
+import { localBusinessSchema, quoteCheckServiceSchema } from "../lib/local-business";
 
 const title = "Check My Worktop Quote Before You Pay the Deposit | StoneMatch";
 const description = "Got a quartz or porcelain worktop quote? StoneMatch will check it free, like for like, before you pay a deposit. No obligation.";
@@ -57,6 +57,7 @@ export function meta() {
 export default function CheckMyQuote() {
  return <main className="landing">
   <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }} />
+  <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(quoteCheckServiceSchema) }} />
   <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
   <header className="landing-header"><div className="shell landing-nav"><Brand /><a className="landing-home" href="/">Back to StoneMatch</a></div></header>
 

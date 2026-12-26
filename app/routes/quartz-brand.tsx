@@ -2,6 +2,7 @@ import { CatalogueBreadcrumbs, CatalogueBuyingGuides } from "../components/catal
 import { GuideFaq, faqSchema } from "../components/guide-faq";
 import { Page } from "../components/site-shell";
 import { getQuartzBrand, quartzBrands } from "../data/quartz-brands";
+import { pageMeta } from "../lib/page-meta";
 
 type BrandImage = { src: string; alt: string; label: string };
 const partnerImages: BrandImage[] = [
@@ -34,11 +35,11 @@ function brandDescription(brand: NonNullable<ReturnType<typeof getQuartzBrand>>)
 export function meta({ params }: { params: { slug?: string } }) {
 	const brand = getQuartzBrand(params.slug || "");
 	const slug = params.slug || "";
-	return [
-		{ tagName: "link", rel: "canonical", href: `https://stonematch.co.uk/materials/quartz/brands/${slug}/` },
-		{ title: brand ? brandTitle(brand.name, brand.slug) : "Quartz Brand Worktops | StoneMatch" },
-		{ name: "description", content: brand ? brandDescription(brand) : "Explore quartz brands with StoneMatch." },
-	];
+	return pageMeta(
+		`https://stonematch.co.uk/materials/quartz/brands/${slug}/`,
+		brand ? brandTitle(brand.name, brand.slug) : "Quartz Brand Worktops | StoneMatch",
+		brand ? brandDescription(brand) : "Explore quartz brands with StoneMatch.",
+	);
 }
 
 export default function QuartzBrand({ params }: { params: { slug?: string } }) {

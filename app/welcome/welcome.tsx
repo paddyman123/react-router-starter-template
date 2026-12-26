@@ -54,6 +54,7 @@ export function Welcome({ message: _message }: { message: string }) {
     <p><a className="text-link" href="/materials/granite/">Granite worktops →</a><br />Choose natural stone by the exact slab and confirm the complete installed specification.</p>
     <p><a className="text-link" href="/materials/marble/">Marble worktops →</a><br />Explore individual natural slabs and understand care and finish before you order.</p>
     <p>Not sure where to start? <a href="/worktop-matcher/">Use the Worktop Matcher</a>, or read <a href="/guides/how-to-compare-worktop-quotes/">what to include when comparing worktop quotes</a>.</p>
+    <p><a className="text-link" href="/areas-we-cover/">Areas we cover →</a> Birmingham, the Black Country, Oxford, Bristol, Nottingham, Derby and the other towns on the fabricator map.</p>
    </div>
   </div></section>
 
