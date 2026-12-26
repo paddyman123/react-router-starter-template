@@ -43,8 +43,8 @@ export default function AreasWeCover() {
    <p className="eyebrow dark">Towns and cities</p>
    <h2>Choose the area<br/><em>the kitchen is in.</em></h2>
    <div className="material-choices">
-    <a className="material-choice dark" href="/worktops-west-midlands/"><strong>West Midlands</strong><span>The overview for the region, with links to Birmingham and the Black Country.</span><small>Read the page →</small></a>
-    {coverageAreas.map((area) => <a className="material-choice" href={`/${area.slug}/`} key={area.slug}><strong>{area.name}</strong><span>{area.short}</span><small>Read the page →</small></a>)}
+    <a className="material-choice dark" href="/worktops-west-midlands/"><strong>West Midlands</strong><span>Quartz worktops across the region, with links to Birmingham and the Black Country.</span><small>Read the page →</small></a>
+    {coverageAreas.map((area) => <a className="material-choice" href={`/${area.slug}/`} key={area.slug}><strong>{area.slug === "worktops-bristol" ? "Bristol, Nailsea and Bath" : area.slug === "worktops-cheltenham-gloucester" ? "Cheltenham, Gloucester and Gloucestershire" : area.name}</strong><span>{area.short}</span><small>Read the page →</small></a>)}
    </div>
   </div></section>
   <section className="section cream-band"><div className="shell narrow">
