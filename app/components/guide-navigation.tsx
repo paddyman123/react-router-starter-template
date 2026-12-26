@@ -31,6 +31,7 @@ const groups = {
   ["Compare ogee and bullnose edges", "/guides/ogee-vs-bullnose-worktop-edge/"],
   ["Compare a stone splashback with tiles", "/guides/stone-splashback-vs-tiles/"],
   ["Check island sizes and overhangs", "/guides/kitchen-island-worktop-overhangs/"],
+  ["Understand waterfall ends and mitred build-ups", "/guides/waterfall-ends-mitred-build-ups/"],
  ],
  fitting: [
   ["Prepare for worktop templating", "/guides/kitchen-worktop-templating/"],

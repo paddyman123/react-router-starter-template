@@ -20,6 +20,7 @@ const faqs: [string, string][] = [
 	["Which edge suits a 30mm worktop?", "On 30mm quartz, granite or marble, a double bevel is usually enough because the thickness already looks substantial. An ogee is the more decorative choice for traditional or luxury kitchens."],
 	["Can porcelain have the same edges as quartz?", "Not always. Porcelain is often kept slim with a double bevel, or built up with a mitred edge when a thicker look is wanted. A quartz profile should not be copied onto porcelain without checking that the material and the fabricator can do it well."],
 	["How should the edge appear on a quote?", "The quote should name the profile, not just say “standard” or “feature”. Thickness and edge belong together, because a 20mm bullnose and a 30mm bullnose are not the same detail."],
+	["What is a mitred waterfall end panel?", "A waterfall end continues the worktop down the side of an island with a mitred joint. A true waterfall end panel means the stone's patternation or veining runs continuously down the mitred end panel. Most end panels are around 900mm long, so an island needs to be around 2250mm to achieve a continuous waterfall effect from a single slab. Longer islands require an extra slab and a lot of care from the fabricator."],
 ];
 
 export function meta() {
@@ -78,7 +79,16 @@ export default function EdgeDetails() {
 						<p><a className="text-link" href="/guides/how-much-do-quartz-worktops-cost/">See how the edge affects a quartz worktop price →</a></p>
 						<p><a className="text-link" href="/guides/quartz-vs-porcelain-worktops/">How the edge differs on quartz and porcelain →</a></p>
 						<p><a className="text-link" href="/guides/porcelain-worktops-pros-cons/">Porcelain worktops: pros and cons →</a></p>
+						<p><a className="text-link" href="/guides/waterfall-ends-mitred-build-ups/">Mitred waterfall end panels →</a></p>
 					</div>
+				</div>
+			</section>
+			<section className="section light">
+				<div className="shell narrow">
+					<p className="eyebrow dark">Island ends</p>
+					<h2>Mitred waterfall <em>end panels.</em></h2>
+					<p className="section-intro">A waterfall end is a separate detail from the worktop edge profile. The surface continues down the end of the island with a mitred joint. A true waterfall end panel means the stone's patternation or veining runs continuously down that mitred end panel. Most end panels are around 900mm long, so an island needs to be around 2250mm to achieve a continuous waterfall effect from a single slab. Longer islands require an extra slab and a lot of care from the fabricator to achieve the true continuous waterfall effect. If you are planning a waterfall island, send your kitchen plan or existing quote. StoneMatch can match you with a fabricator experienced in mitred waterfall joints.</p>
+					<p><a className="text-link" href="/guides/waterfall-ends-mitred-build-ups/">Read the waterfall ends guide →</a></p>
 				</div>
 			</section>
 			<GuideFaq faqs={faqs} heading="Worktop edge profiles." />
