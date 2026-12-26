@@ -21,6 +21,7 @@ export default {
   "/why-stonematch",
   "/about",
   "/materials",
+  "/materials/brand-colours",
   "/materials/quartz",
   "/materials/quartz/partner-range",
   "/materials/quartz/partner-range/bianco-galaxy",

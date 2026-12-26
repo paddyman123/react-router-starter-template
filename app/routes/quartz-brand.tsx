@@ -1,8 +1,8 @@
-import { BrandSlabGallery } from "../components/brand-slab-gallery";
 import { CatalogueBreadcrumbs, CatalogueBuyingGuides } from "../components/catalogue-navigation";
+import { ColourGallery } from "../components/colour-gallery";
 import { GuideFaq, faqSchema } from "../components/guide-faq";
 import { Page } from "../components/site-shell";
-import { quartzBrandSlabs } from "../data/brand-slabs";
+import { coloursByBrand } from "../data/brand-colours";
 import { getQuartzBrand, quartzBrands } from "../data/quartz-brands";
 import { imageSize } from "../lib/image-size";
 import { pageMeta } from "../lib/page-meta";
@@ -52,7 +52,7 @@ export default function QuartzBrand({ params }: { params: { slug?: string } }) {
 	const brand = getQuartzBrand(params.slug || "");
 	if (!brand) return <Page><section className="page-hero"><div className="shell narrow"><p className="eyebrow">StoneMatch Quartz</p><h1>Brand not found.</h1><a className="button gold" href="/materials/quartz/">Back to quartz →</a></div></section></Page>;
 	const isEclos = brand.slug === "eclos";
-	const slabImages = quartzBrandSlabs[brand.slug] || [];
+	const slabImages = brand.slug === "eclos" || brand.slug === "silestone" || brand.slug === "caesarstone" ? coloursByBrand[brand.slug] : [];
 	const images = brand.slug === "partner-range" ? partnerImages : [];
 	const inspiration = inspirationLinks[brand.slug];
 	const related = quartzBrands.filter((item) => item.slug !== "partner-range" && item.slug !== brand.slug).slice(0, 6);
@@ -100,13 +100,24 @@ export default function QuartzBrand({ params }: { params: { slug?: string } }) {
 					</div>
 				</section>
 			)}
-			<BrandSlabGallery
-				images={slabImages}
-				eyebrow="Official slab photography"
-				heading={isEclos ? "Eclectic Veins, in the slab." : `See ${brand.name} slabs.`}
-				note={`Approved ${brand.name} slab photography from the manufacturer. Colour and pattern can vary between slabs and production batches; StoneMatch confirms the exact selected surface before ordering.`}
+			<ColourGallery
+				colours={slabImages}
+				eyebrow="Official UK colour catalogue"
+				heading={isEclos ? "Eclectic Veins, in the slab." : `${brand.name} colours.`}
+				note={`Approved ${brand.name} slab photography from the manufacturer’s current UK catalogue. Colour and pattern can vary between slabs and production batches; StoneMatch confirms the exact selected surface before ordering.`}
 				priorityFirst
 			/>
+			{slabImages.length > 0 && (
+				<section className="section cream-band">
+					<div className="shell split">
+						<div><p className="eyebrow dark">All brand colours</p><h2>Compare more than one <em>catalogue.</em></h2></div>
+						<div className="reason-copy dark-copy">
+							<p>Search Eclos, Silestone, Dekton and Caesarstone together if you already know the look you want.</p>
+							<p><a className="text-link" href="/materials/brand-colours/">Search all brand colours →</a></p>
+						</div>
+					</div>
+				</section>
+			)}
 			{isEclos && (
 				<section className="section cream-band">
 					<div className="shell">
