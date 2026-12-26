@@ -1,6 +1,7 @@
 import { EnquiryActions } from "../components/enquiry-actions";
 import { Page } from "../components/site-shell";
 import { coverageAreas } from "../data/coverage-areas";
+import { breadcrumbList, jsonLd } from "../lib/page-meta";
 
 const canonical = "https://stonematch.co.uk/areas-we-cover/";
 const title = "Worktop Areas We Cover | StoneMatch";
@@ -32,6 +33,7 @@ export function meta() {
 
 export default function AreasWeCover() {
  return <Page>
+  <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbList([{ name: "Home", item: "https://stonematch.co.uk/" }, { name: "Areas we cover", item: canonical }])) }} />
   <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
   <section className="page-hero"><div className="shell narrow">
    <p className="eyebrow">StoneMatch · Coverage</p>
@@ -54,6 +56,7 @@ export default function AreasWeCover() {
     <p>Hereford is next to Worcestershire and Gloucestershire. Use the <a href="/worktops-worcester/">Worcester</a> or <a href="/worktops-cheltenham-gloucester/">Cheltenham and Gloucester</a> page, and put Hereford on the form.</p>
     <p>Northampton sits by Warwickshire and Leicestershire. Start from <a href="/worktops-leamington-warwickshire/">Leamington and Warwickshire</a> or <a href="/worktops-leicester/">Leicester</a>.</p>
     <p>Swindon sits between Oxford, the Cotswolds and Bristol. The <a href="/worktops-oxford/">Oxford</a>, <a href="/worktops-cheltenham-gloucester/">Cheltenham and Gloucester</a> and <a href="/worktops-bristol/">Bristol</a> pages all say so. The postcode is what we check.</p>
+    <p>Birmingham, Wolverhampton, Worcester, Warwickshire, Staffordshire, Shropshire, Leicester, Nottingham, Derby and Oxford each have a page on the grid above. Use the town page when you know it. The <a href="/worktops-west-midlands/">West Midlands</a> page is the regional overview.</p>
    </div>
   </div></section>
   <section className="section light"><div className="shell narrow">

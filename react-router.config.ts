@@ -10,6 +10,7 @@ export default {
 "/guides/quartz-worktop-prices",
 "/guides/choosing-natural-stone-slabs",
 "/guides/marble-granite-worktop-quotes",
+"/guides/granite-and-marble-worktop-care",
 
   "/",
   "/check-my-quote",
@@ -132,6 +133,7 @@ export default {
   "/guides/kitchen-island-worktop-overhangs",
   "/guides/stone-worktop-installation",
   "/guides/quartz-worktop-care",
-  "/guides/porcelain-worktop-care"
+  "/guides/porcelain-worktop-care",
+  "/guides/granite-and-marble-worktop-care"
 ]
 } satisfies Config;

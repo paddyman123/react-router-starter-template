@@ -3,6 +3,7 @@ const groups = {
  natural: [
   ["Choose and reserve your exact stone slabs", "/guides/choosing-natural-stone-slabs/"],
   ["Compare Marble and Granite quotations", "/guides/marble-granite-worktop-quotes/"],
+  ["Care for Granite and Marble worktops", "/guides/granite-and-marble-worktop-care/"],
   ["Compare Quartz and Granite", "/guides/quartz-vs-granite-worktops/"],
   ["Plan joins and slab layout", "/guides/worktop-joins-slab-layout/"],
  ],
@@ -36,6 +37,7 @@ const groups = {
   ["Prepare for installation and handover", "/guides/stone-worktop-installation/"],
   ["Read Quartz cleaning and care advice", "/guides/quartz-worktop-care/"],
   ["Read Porcelain cleaning and care advice", "/guides/porcelain-worktop-care/"],
+  ["Read Granite and Marble care advice", "/guides/granite-and-marble-worktop-care/"],
  ],
 };
 export function GuideNavigation() {

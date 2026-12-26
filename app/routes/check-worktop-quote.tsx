@@ -1,10 +1,13 @@
+import { GuideMetadata } from "../components/guide-metadata";
 import { GuideNavigation } from "../components/guide-navigation";
 import { Page } from "../components/site-shell";
 import { MatchWizard } from "../components/match-wizard";
+import { pageMeta } from "../lib/page-meta";
 
-export function meta(){return [{tagName:"link",rel:"canonical",href:"https://stonematch.co.uk/guides/check-my-worktop-quote/"},{title:"Save Money on Your Worktop Quote | StoneMatch"},{name:"description",content:"Already have a kitchen worktop quote or kitchen plan? Send it to StoneMatch and see whether we can find a better-value route for the complete installed job."}]}
+export function meta(){return pageMeta("https://stonematch.co.uk/guides/check-my-worktop-quote/","Check a Worktop Quote Before You Pay a Deposit | StoneMatch","Already have a kitchen worktop quote or kitchen plan? Send it to StoneMatch and see whether we can find a better-value route for the complete installed job.")}
 
 export default function CheckWorktopQuote(){return <Page>
+<GuideMetadata title="Check a Worktop Quote Before You Pay a Deposit" canonical="https://stonematch.co.uk/guides/check-my-worktop-quote/" description="Already have a kitchen worktop quote or kitchen plan? Send it to StoneMatch and see whether we can find a better-value route for the complete installed job." />
 <section className="page-hero"><div className="shell narrow">
 <p className="eyebrow">Your StoneMatch Saving</p>
 <h1>Already got a worktop quote?<br/><em>See if we can beat the value.</em></h1>

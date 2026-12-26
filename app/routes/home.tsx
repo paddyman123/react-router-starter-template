@@ -1,5 +1,5 @@
 import type { Route } from "./+types/home";
-import { localBusinessSchema } from "../lib/local-business";
+import { localBusinessSchema, quoteCheckServiceSchema } from "../lib/local-business";
 import { Welcome } from "../welcome/welcome";
 
 const title = "Check Your Worktop Quote Before You Pay a Deposit | StoneMatch";
@@ -18,6 +18,7 @@ export function meta({}: Route.MetaArgs) {
 export default function Home() {
 	return <>
 		<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }} />
+		<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(quoteCheckServiceSchema) }} />
 		<Welcome message="" />
 	</>;
 }
