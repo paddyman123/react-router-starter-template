@@ -1,12 +1,12 @@
-import { BrandSlabGallery } from "../components/brand-slab-gallery";
 import { CatalogueBreadcrumbs, CatalogueBuyingGuides } from "../components/catalogue-navigation";
+import { ColourGallery } from "../components/colour-gallery";
 import { GuideFaq, faqSchema } from "../components/guide-faq";
 import { Page } from "../components/site-shell";
-import { porcelainBrandSlabs } from "../data/brand-slabs";
+import { coloursByBrand } from "../data/brand-colours";
 import { getPorcelainBrand, porcelainBrands } from "../data/porcelain-brands";
 import { pageMeta } from "../lib/page-meta";
 
-const brandImages = porcelainBrandSlabs;
+const brandImages = coloursByBrand;
 const inspirationLinks: Record<string, { href: string; label: string }> = {
 	dekton: { href: "https://www.cosentino.com/en-gb/dekton/worktops/", label: "See official Dekton worktop inspiration" },
 	infinity: { href: "https://www.infinitysurfaces.it/en/", label: "Explore official Infinity surfaces" },
@@ -42,7 +42,7 @@ export function meta({ params }: { params: { slug?: string } }) {
 export default function PorcelainBrand({ params }: { params: { slug?: string } }) {
 	const brand = getPorcelainBrand(params.slug || "");
 	if (!brand) return <Page><section className="page-hero"><div className="shell narrow"><p className="eyebrow">Porcelain catalogue</p><h1>Brand not found.</h1><a className="button gold" href="/materials/porcelain/">Back to Porcelain →</a></div></section></Page>;
-	const images = brandImages[brand.slug] || [];
+	const images = brand.slug === "dekton" ? brandImages.dekton : [];
 	const inspiration = inspirationLinks[brand.slug];
 	const related = porcelainBrands.filter((item) => item.slug !== "partner-range" && item.slug !== brand.slug).slice(0, 6);
 	const faqs: [string, string][] = [
@@ -69,17 +69,28 @@ export default function PorcelainBrand({ params }: { params: { slug?: string } }
 					</div>
 				</div>
 			</section>
-			<BrandSlabGallery
-				images={images}
-				eyebrow="See the surface"
-				heading="Official slab photography."
-				note="Approved manufacturer slab photography. Colour and pattern can vary between slabs and production batches; StoneMatch confirms the exact selected surface before ordering."
+			<ColourGallery
+				colours={images}
+				eyebrow="Official UK colour catalogue"
+				heading="Dekton colours."
+				note="Approved Dekton slab photography from Cosentino’s current UK catalogue. Colour and pattern can vary between slabs and production batches; StoneMatch confirms the exact selected surface before ordering."
 				priorityFirst
 			/>
+			{images.length > 0 && (
+				<section className="section cream-band">
+					<div className="shell split">
+						<div><p className="eyebrow dark">All brand colours</p><h2>Compare more than one <em>catalogue.</em></h2></div>
+						<div className="reason-copy dark-copy">
+							<p>Search Eclos, Silestone, Dekton and Caesarstone together if you already know the look you want.</p>
+							<p><a className="text-link" href="/materials/brand-colours/">Search all brand colours →</a></p>
+						</div>
+					</div>
+				</section>
+			)}
 			<section className="section light">
 				<div className="shell colour-layout">
 					<div className="colour-visual">
-						{images[0] ? <figure className="brand-feature-image"><img src={images[0].src} alt={images[0].alt} width={images[0].width} height={images[0].height} decoding="async" /><figcaption>{images[0].label}</figcaption></figure> : <div className="brand-inspiration-panel"><small>OFFICIAL BRAND COLLECTION</small><h3>Explore {brand.name}<br />from the source.</h3><p>StoneMatch links to the manufacturer's current collection rather than displaying an unrelated slab or installation. Choose the colour you like and we will compare the complete installed option.</p>{inspiration && <a className="button gold" href={inspiration.href} target="_blank" rel="noreferrer">{inspiration.label} ↗</a>}</div>}
+						{images[0] ? <figure className="brand-feature-image"><img src={images[0].src} alt={images[0].alt} width={images[0].width} height={images[0].height} decoding="async" /><figcaption>{images[0].name}{images[0].finishes.length ? ` · ${images[0].finishes.join(" · ")}` : ""}</figcaption></figure> : <div className="brand-inspiration-panel"><small>OFFICIAL BRAND COLLECTION</small><h3>Explore {brand.name}<br />from the source.</h3><p>StoneMatch links to the manufacturer's current collection rather than displaying an unrelated slab or installation. Choose the colour you like and we will compare the complete installed option.</p>{inspiration && <a className="button gold" href={inspiration.href} target="_blank" rel="noreferrer">{inspiration.label} ↗</a>}</div>}
 						<p className="image-note">Choose the exact colour from the current manufacturer collection and StoneMatch will confirm its live specification before ordering.</p>
 					</div>
 					<div className="colour-spec">
